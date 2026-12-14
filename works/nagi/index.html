@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NAGI COFFEEは、自家焙煎珈琲と季節の焼き菓子を楽しむ架空のカフェ。コンセプト、メニュー、店舗情報をご紹介するデモサイトです。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#211a15">
+  <title>NAGI COFFEE | 自家焙煎珈琲と焼き菓子</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label="NAGI COFFEE トップ">NAGI<span> COFFEE</span></a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>メニュー<span aria-hidden="true"></span></button>
+    <nav id="navigation" aria-label="メインナビゲーション">
+      <a href="#concept">コンセプト</a>
+      <a href="#menu">メニュー</a>
+      <a class="nav-visit" href="#shop">店舗情報 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">自家焙煎珈琲と焼き菓子</p>
+        <h1 id="hero-title">一杯の、<br>静けさを。</h1>
+        <p class="hero-sub">豆を焙煎し、一杯ずつ丁寧に。<br>香りがほどけるまで、ひと休み。</p>
+        <div class="hero-actions">
+          <a class="button" href="#menu">お品書きを見る <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#shop">営業時間・アクセス <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-demo">架空店舗の制作ポートフォリオです。<br>珈琲と焙煎豆の画像はAI生成のイメージです。</p>
+      </div>
+      <div class="hero-visual">
+        <!-- 写真を差し替える際は src・alt・width・height を更新。トリミング位置はCSSで調整。 -->
+        <img src="images/hero-coffee.webp" alt="木のテーブルに置かれた陶器のカップから珈琲の湯気が立ち上り、そばに焙煎豆が散らばっている" width="1672" height="941" fetchpriority="high">
+      </div>
+    </section>
+    <section class="wrap concept section" id="concept" aria-labelledby="concept-title">
+      <div class="concept-visual">
+        <!-- 推奨構図は横長。写真に合わせて alt と実寸も更新。 -->
+        <img src="images/concept-beans.webp" alt="斜めから光が差す木のテーブルに広がる、つやのある焙煎豆" width="1402" height="1122" loading="lazy" decoding="async">
+      </div>
+      <div class="concept-copy">
+        <p class="eyebrow">CONCEPT</p>
+        <h2 id="concept-title">日々のあいだに、<br>凪のひととき。</h2>
+        <p>湯を注ぐと、焙煎した豆の香りがゆっくりと立ち上ります。ご注文をいただいてから淹れる一杯に、珈琲の余韻を引き立てる季節の焼き菓子を。</p>
+        <p>本を開く朝も、誰かと話したい午後も。木のぬくもりのある店内で、自分のペースでお過ごしください。</p>
+      </div>
+    </section>
+    <section class="menu section" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">MENU</p>
+          <h2 id="menu-title">お品書き</h2>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-list">
+            <h3>珈琲 <span>COFFEE</span></h3>
+            <dl>
+              <div><dt>凪ブレンド</dt><dd class="price">¥580</dd><dd>カカオの香ばしさと、丸みのある余韻。</dd></div>
+              <div><dt>季節のシングルオリジン</dt><dd class="price">¥680</dd><dd>季節ごとに選ぶ、産地の個性が伝わる一杯。</dd></div>
+              <div><dt>カフェラテ</dt><dd class="price">¥650</dd><dd>エスプレッソに、なめらかなミルクを重ねて。</dd></div>
+            </dl>
+          </div>
+          <div class="menu-list">
+            <h3>焼き菓子 <span>BAKED GOODS</span></h3>
+            <dl>
+              <div><dt>バスクチーズケーキ</dt><dd class="price">¥620</dd><dd>香ばしい焼き目と、とろりとした口どけ。</dd></div>
+              <div><dt>発酵バターのスコーン</dt><dd class="price">¥380</dd><dd>さっくり焼き上げた生地に、季節のジャムを添えて。</dd></div>
+              <div><dt>レモンケーキ</dt><dd class="price">¥450</dd><dd>レモンの香りが広がる、しっとりとした生地。</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="menu-end">
+          <p class="menu-note">価格は税込です。</p>
+          <a class="text-link" href="#shop">営業時間・アクセス <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="shop section" id="shop" aria-labelledby="shop-title">
+      <div class="wrap shop-layout">
+        <div class="shop-heading">
+          <p class="eyebrow">SHOP INFORMATION</p>
+          <h2 id="shop-title">営業時間・<wbr><span>アクセス</span></h2>
+          <p class="demo">架空店舗のデモサイトです。実際の店舗はありません。</p>
+        </div>
+        <dl class="shop-details">
+          <div><dt>店名</dt><dd>NAGI COFFEE（ナギ コーヒー）</dd></div>
+          <div><dt>所在地</dt><dd>東京都 凪町 1-2-3（架空の住所）</dd></div>
+          <div><dt>営業時間</dt><dd>10:00〜18:00（L.O. 17:30）</dd></div>
+          <div><dt>定休日</dt><dd>水曜日</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="brand">NAGI<span> COFFEE</span></span>
+    <small>架空店舗のデモサイト</small>
+    <a href="#top">ページ上部へ</a>
+  </footer>
+</body>
+</html>

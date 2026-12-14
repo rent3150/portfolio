@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月乃庵｜案A 月影（QA指摘修正版）※架空の宿</title>
+<meta name="description" content="架空の宿「月乃庵」のファーストビュー比較用モック。案A 月影・QA指摘修正版。写真はAIによる生成画像です。">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../lib/gsap-3.15.1/gsap.min.js"></script>
+<script defer src="../../lib/gsap-3.15.1/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --night:#141A2E; --moon:#E9E4D6; --lamp:#C89B5A; --ink-soft:rgba(233,228,214,.86);
+  --mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --gothic:"Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);color:var(--moon);caret-color:var(--lamp);scrollbar-color:#3A4260 var(--night)}
+body{font-family:var(--gothic);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.3em}
+::selection{background:rgba(200,155,90,.45);color:#fff}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--moon);color:var(--night);padding:10px 16px;font-size:14px}
+.skip:focus{top:12px}
+
+/* ===== FV（PC・タブレット） ===== */
+.fv{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+/* 画像が読めなくても夜藍の地で文字が読める */
+.fv__photo{position:absolute;inset:0;z-index:-3;display:block;background:var(--night)}
+.fv__photo img{width:100%;height:100%;object-fit:cover;object-position:44% 60%;display:block;color:transparent}
+/* 装飾の層（GSAPが動かすのはここ・写真・時刻だけ） */
+.fv__dusk,.fv__night,.fv__late{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.fv__dusk{background:linear-gradient(180deg,rgba(226,140,60,.85) 0%,rgba(170,96,70,.5) 45%,rgba(40,30,46,.25) 100%);mix-blend-mode:soft-light;opacity:0}
+.fv__night{background:linear-gradient(180deg,rgba(10,14,32,.55) 0%,rgba(20,26,46,.15) 40%,rgba(10,14,32,.7) 100%)}
+.fv__late{background:radial-gradient(120% 80% at 50% 8%,rgba(10,14,32,0) 30%,rgba(6,9,22,.75) 100%);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .fv__dusk{opacity:1}
+  .js .fv__night{opacity:0}
+}
+/* 文字の可読性を写真に左右させない陰り（下・左・上） */
+.fv::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(10,14,32,.86),rgba(10,14,32,0) 48%),
+             linear-gradient(90deg,rgba(10,14,32,.55),rgba(10,14,32,0) 30%),
+             linear-gradient(180deg,rgba(10,14,32,.6),rgba(10,14,32,0) 18%)}
+
+.fv__head{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(20px,4vw,56px)}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mincho);font-size:15px;letter-spacing:.4em;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:clamp(4px,1.6vw,24px);list-style:none;padding:0}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;letter-spacing:.2em;text-decoration:none;color:var(--ink-soft);white-space:nowrap}
+.nav a:hover{color:var(--moon);text-decoration:underline}
+
+.fv__body{position:absolute;inset:0;pointer-events:none}
+.fv__body a{pointer-events:auto}
+.fv__title{position:absolute;top:50%;right:clamp(28px,9vw,150px);transform:translateY(-55%);display:flex;flex-direction:row-reverse;align-items:flex-start;gap:clamp(18px,2.4vw,36px)}
+.fv__title>*{writing-mode:vertical-rl}
+.fv__name{font-family:var(--mincho);font-weight:500;font-size:clamp(56px,7vw,96px);letter-spacing:.32em;line-height:1;text-shadow:0 2px 24px rgba(6,9,22,.55)}
+.fv__copy{font-family:var(--mincho);font-size:clamp(17px,1.5vw,22px);letter-spacing:.42em;line-height:1.4;margin-top:4.2em;color:var(--moon);text-shadow:0 1px 14px rgba(6,9,22,.8)}
+
+/* 時刻の添え書き（装飾。読み上げ対象外） */
+.fv__time{position:absolute;left:clamp(20px,4vw,56px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mincho);font-size:14px;letter-spacing:.45em;color:var(--moon);display:flex;gap:14px;align-items:flex-start;text-shadow:0 1px 10px rgba(6,9,22,.9)}
+.fv__time b{font-weight:400;color:#E2B97A}
+.fv__time::before{content:"";width:1px;height:56px;background:rgba(200,155,90,.7);margin-bottom:6px}
+
+.fv__foot{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,4.5vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.fv__lead{font-size:16px;line-height:1.75;letter-spacing:.06em;color:var(--moon)}
+.nw{display:inline-block}
+.cta{display:inline-flex;align-items:center;margin-top:18px;padding:0 28px;border:1px solid rgba(200,155,90,.9);font-family:var(--mincho);font-size:15px;letter-spacing:.24em;text-decoration:none;min-height:48px;white-space:nowrap;background:rgba(10,14,32,.35)}
+.cta:hover{background:rgba(200,155,90,.2)}
+.cta:active{transform:translateY(1px)}
+.notice{font-size:12px;line-height:1.6;letter-spacing:.04em;color:var(--moon);text-align:right;text-shadow:0 1px 8px rgba(6,9,22,.9)}
+
+/* ===== 一覧（FVの次） ===== */
+.next{padding:120px clamp(20px,6vw,96px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.next figure{margin:0;min-width:0}
+.next a{text-decoration:none;display:block}
+.next img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;background:#1E2540;color:transparent}
+.next h2{font-family:var(--mincho);font-weight:500;font-size:16px;margin-top:12px;letter-spacing:.3em}
+
+/* ===== タブレット：灯籠が切れないよう構図を寄せる ===== */
+@media (max-width:1024px) and (min-width:761px){
+  .fv__photo img{object-position:30% 60%}
+  .fv__time{top:auto;bottom:clamp(150px,22vh,220px);transform:none}
+}
+
+/* ===== スマホ：絶対配置をやめ、要素を上から順に流す（重なりを構造的に防ぐ） ===== */
+@media (max-width:760px){
+  .fv{height:auto;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+  .fv__photo img{object-position:50% 50%}
+  .fv__head{position:relative;padding:10px 12px 0 16px}
+  .logo{font-size:14px;letter-spacing:.3em}
+  .nav ul{gap:0}
+  .nav a{font-size:13px;letter-spacing:.08em;padding:0 7px}
+  .fv__body{position:relative;inset:auto;flex:1;display:flex;flex-direction:column;padding:4px 20px 22px;gap:14px;pointer-events:auto}
+  .notice{order:3;text-align:left;max-width:none;font-size:12px}
+  .fv__mid{flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:0}
+  .fv__time{position:static;transform:none;font-size:13px;letter-spacing:.35em;gap:10px}
+  .fv__time{flex-direction:column;gap:6px} /* 時刻と時間帯を2列にして縦の長さを抑える */
+  .fv__time::before{display:none}
+  .fv__title{position:static;transform:none;gap:14px;margin-top:max(56px,9svh)} /* 月を題字の上に見せる */
+  .fv__name{font-size:clamp(40px,8.4svh,56px);letter-spacing:.24em}
+  .fv__copy{font-size:clamp(15px,2.7svh,17px);letter-spacing:.3em;margin-top:2.2em}
+  .fv__foot{position:static;display:block}
+  .fv__lead{font-size:15px}
+  .cta{margin-top:12px}
+  .next{grid-template-columns:repeat(2,minmax(0,1fr));padding:72px 20px}
+}
+@media (max-width:360px){
+  .nav a{padding:0 5px;letter-spacing:.04em}
+  .logo{letter-spacing:.2em}
+}
+@media (min-width:761px){
+  .fv__mid{display:contents}
+  .notice{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,4.5vh,44px)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#rooms">本文へ移動</a>
+<header class="fv" id="top" aria-label="月乃庵">
+  <picture class="fv__photo">
+    <source media="(max-width:760px)" srcset="../../assets/web/p04-onsen-sp.webp" width="560" height="941">
+    <img src="../../assets/web/p04-onsen.webp" alt="月明かりの下、湯気の立つ檜の露天風呂。左に灯籠が灯る（AI生成画像）" width="1672" height="941" fetchpriority="high">
+  </picture>
+  <div class="fv__dusk" aria-hidden="true"></div>
+  <div class="fv__night" aria-hidden="true"></div>
+  <div class="fv__late" aria-hidden="true"></div>
+  <div class="fv__head">
+    <a class="logo" href="#top">月乃庵</a>
+    <nav class="nav" aria-label="ページ内"><ul>
+      <li><a href="#rooms">客室</a></li><li><a href="#garden">庭</a></li><li><a href="#kaiseki">お料理</a></li><li><a href="#onsen">温泉</a></li>
+    </ul></nav>
+  </div>
+  <div class="fv__body">
+    <p class="notice"><span class="nw">※架空の宿です。</span><span class="nw">写真はAIによる生成画像です</span><span class="nw">（制作サンプル・ご予約はできません）</span></p>
+    <div class="fv__mid">
+      <p class="fv__time" aria-hidden="true"><span>午後<b data-time>八時</b></span><span data-phase>月の出</span></p>
+      <div class="fv__title">
+        <h1 class="fv__name">月乃庵</h1>
+        <p class="fv__copy">月の出を、待つ宿。</p>
+      </div>
+    </div>
+    <div class="fv__foot">
+      <div>
+        <p class="fv__lead"><span class="nw">客室、庭、会席、湯。</span><span class="nw">四つの静けさを</span><span class="nw">ご案内します。</span></p>
+        <a class="cta" href="#rooms">客室を見る</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="next">
+  <figure id="rooms"><img src="../../assets/web/p01-room-800.webp" alt="障子越しの光が入る和室（AI生成画像）" width="800" height="450" loading="lazy"><figcaption><h2>客室</h2></figcaption></figure>
+  <figure id="garden"><img src="../../assets/web/p02-garden-800.webp" alt="雨上がりの苔庭と飛び石（AI生成画像）" width="800" height="450" loading="lazy"><figcaption><h2>庭</h2></figcaption></figure>
+  <figure id="kaiseki"><img src="../../assets/web/p03-kaiseki-800.webp" alt="黒い折敷に盛られた初夏の八寸（AI生成画像）" width="800" height="450" loading="lazy"><figcaption><h2>お料理</h2></figcaption></figure>
+  <figure id="onsen"><img src="../../assets/web/p04-onsen-800.webp" alt="夜の露天風呂（AI生成画像）" width="800" height="450" loading="lazy"><figcaption><h2>温泉</h2></figcaption></figure>
+</main>
+<script>
+/* GSAP 3.15.1（同梱・固定版）。
+   方針：施設名・主コピー・CTA・架空表示は一切動かさない。動かすのは色の層・写真・時刻の添え書きだけ。
+   JS・GSAPが無い／動きを減らす設定のときは、CSSの「夜」の静止状態で表示される。 */
+document.addEventListener("DOMContentLoaded",function(){
+  var root=document.documentElement;
+  if(!window.gsap||!window.ScrollTrigger){root.classList.remove("js");return;}
+  gsap.registerPlugin(ScrollTrigger);
+  var K=["〇","一","二","三","四","五","六","七","八","九","十","十一"];
+  function kanjiTime(min){
+    var h=Math.floor(min/60)%12, m=min%60, t=Math.floor(m/10), o=m%10;
+    var mt=m===0?"":((t>1?K[t]:"")+(t>0?"十":"")+(o?K[o]:""))+"分";
+    return (h===0?"十二":K[h])+"時"+mt;
+  }
+  var timeEl=document.querySelector("[data-time]"), phaseEl=document.querySelector("[data-phase]");
+  function setClock(p){ // 0..1 → 午後六時四十分〜九時三十分（10分刻み）
+    var min=18*60+40+Math.round(p*17)*10, t=kanjiTime(min);
+    if(timeEl.textContent!==t) timeEl.textContent=t;
+    var ph=min<19*60?"黄昏":(min<20*60?"月の出":"夜更け");
+    if(phaseEl.textContent!==ph) phaseEl.textContent=ph;
+  }
+  function build(small){
+    setClock(0);
+    // 読み込み時：黄昏 → 夜（仕様6〜8秒 → 6.5秒、一度だけ）
+    gsap.timeline()
+      .fromTo(".fv__dusk",{opacity:1},{opacity:0,duration:6.5,ease:"sine.inOut"},0)
+      .fromTo(".fv__night",{opacity:0},{opacity:1,duration:6.5,ease:"sine.inOut"},0)
+      .fromTo(".fv__photo",{scale:1.05},{scale:1,duration:7,ease:"power2.out"},0)
+      .to({},{duration:6.5,ease:"none",onUpdate:function(){setClock(this.progress()*.35)}},0);
+    // スクロール：短く留め、夜を深める（逆スクロールで戻る）。文字は動かさない
+    gsap.timeline({scrollTrigger:{trigger:".fv",start:"top top",end:small?"+=35%":"+=60%",pin:!small,scrub:.8,
+        onUpdate:function(self){setClock(.35+self.progress*.65)}}})
+      .fromTo(".fv__late",{opacity:0},{opacity:1,ease:"none",immediateRender:false},0)
+      .fromTo(".fv__photo img",{scale:1,yPercent:0},{scale:1.08,yPercent:-3,ease:"none",immediateRender:false},0);
+  }
+  var mm=gsap.matchMedia();
+  // 条件を1つずつ分け、「動きを減らす」設定ではどの幅でも何も動かさない（QA Q01対応）
+  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 761px)",function(){build(false)});
+  mm.add("(prefers-reduced-motion: no-preference) and (max-width: 760px)",function(){build(true)});
+  mm.add("(prefers-reduced-motion: reduce)",function(){setClock(.6)});
+});
+</script>
+</body>
+</html>
