@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>月乃庵｜案A 月影（QA指摘修正版）※架空の宿</title>
-<meta name="description" content="架空の宿「月乃庵」のファーストビュー比較用モック。案A 月影・QA指摘修正版。写真はAIによる生成画像です。">
+<title>月乃庵｜月の出を、待つ宿。※架空の宿</title>
+<meta name="description" content="架空の宿「月乃庵」のトップ画面のデザイン案（月影）。写真はAIによる生成画像です。">
 <meta name="robots" content="noindex">
 <script>document.documentElement.classList.add("js")</script>
 <script defer src="../../lib/gsap-3.15.1/gsap.min.js"></script>
@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded",function(){
       .fromTo(".fv__photo img",{scale:1,yPercent:0},{scale:1.08,yPercent:-3,ease:"none",immediateRender:false},0);
   }
   var mm=gsap.matchMedia();
-  // 条件を1つずつ分け、「動きを減らす」設定ではどの幅でも何も動かさない（QA Q01対応）
+  // 条件を1つずつ分け、「動きを減らす」設定ではどの幅でも何も動かさない
   mm.add("(prefers-reduced-motion: no-preference) and (min-width: 761px)",function(){build(false)});
   mm.add("(prefers-reduced-motion: no-preference) and (max-width: 760px)",function(){build(true)});
   mm.add("(prefers-reduced-motion: reduce)",function(){setClock(.6)});
