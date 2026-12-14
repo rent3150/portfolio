@@ -21,6 +21,7 @@
       <a href="#services">できること</a>
       <a href="#works">制作事例</a>
       <a href="#flow">進め方</a>
+      <a href="#about">制作者</a>
       <a class="nav-contact" href="#contact">ご相談</a>
     </nav>
   </header>
@@ -57,7 +58,7 @@
         <li>
           <h3>1ページのサイト・LP制作</h3>
           <p>お店の紹介、メニュー、営業時間、予約への導線を1ページに。スマホで読みやすく、あとから文字や写真を差し替えやすい構成で作ります。</p>
-          <p class="price">内容に合わせてお見積もり</p>
+          <p class="price">15,000円〜<span class="price-note">1ページ・スマホ対応・修正2回まで・約1週間</span></p>
         </li>
         <li>
           <h3>スプレッドシート作業の<span class="nw">自動化</span></h3>
@@ -95,7 +96,7 @@
             <div><dt>確認</dt><dd>幅360px・390px・PC相当の幅で、表示とボタンの移動先を確認。</dd></div>
           </dl>
           <figure class="code">
-            <figcaption>変更したのはこの1行です（画面幅720px以下のときだけ適用）</figcaption>
+            <figcaption>変更はこの1か所です（1行を置き換え。画面幅720px以下のときだけ適用）</figcaption>
 <pre><code><span class="del">- .booking-row { width: 680px; }</span>
 <span class="add">+ .booking-row { flex-direction: column; align-items: stretch; gap: .7rem; }</span></code></pre>
           </figure>
@@ -106,13 +107,29 @@
         </div>
       </article>
 
-      <article class="case case-site" aria-labelledby="case2-title">
+      <article class="case case-lp" aria-labelledby="case2-title">
+        <div class="case-media">
+          <img src="img/ora.jpg" alt="Studio ORAの体験LPのトップ画面。アーチ形の写真の横に「背中から、軽くなる。」の見出しと、初回体験2,000円、予約ボタン" width="1200" height="750" loading="lazy">
+        </div>
+        <div class="case-body">
+          <p class="case-no">CASE 02｜LP（申し込みページ）制作</p>
+          <h3 id="case2-title">Studio ORA<small>（架空のピラティススタジオ）</small></h3>
+          <dl class="case-facts">
+            <div><dt>目的</dt><dd>初回体験の予約を増やす1ページ。悩み → 選ばれる理由 → 体験の流れ → 料金 → よくある質問 → 予約の順に、迷わず申し込める構成にした。</dd></div>
+            <div><dt>工夫</dt><dd>スマホの最初の画面に、見出し・料金・予約ボタンが収まる。スクロールすると、画面の下に予約ボタンが出る。人数・時間・料金はすべて数字で書いた。</dd></div>
+            <div><dt>技術</dt><dd>HTML／CSS／JavaScript（外部サービスなし）。写真はUnsplash（商用利用可のライセンス）。</dd></div>
+          </dl>
+          <p class="case-links"><a href="works/ora/">LPを見る</a></p>
+        </div>
+      </article>
+
+      <article class="case case-site" aria-labelledby="case3-title">
         <div class="case-media">
           <img src="img/nagi.jpg" alt="NAGI COFFEEのトップ画面。左に「一杯の、静けさを。」の見出し、右に湯気の立つ珈琲の写真" width="1200" height="750" loading="lazy">
         </div>
         <div class="case-body">
-          <p class="case-no">CASE 02｜1ページのサイト制作</p>
-          <h3 id="case2-title">NAGI COFFEE<small>（架空のカフェ）</small></h3>
+          <p class="case-no">CASE 03｜1ページのサイト制作</p>
+          <h3 id="case3-title">NAGI COFFEE<small>（架空のカフェ）</small></h3>
           <dl class="case-facts">
             <div><dt>構成</dt><dd>トップ、コンセプト、お品書き（価格表）、営業時間・アクセス。</dd></div>
             <div><dt>工夫</dt><dd>写真を主役にした落ち着いた配色。スマホでも読みやすいメニュー表。キーボードでも操作できる作り。</dd></div>
@@ -122,20 +139,25 @@
         </div>
       </article>
 
-      <article class="case case-design" aria-labelledby="case3-title">
+      <article class="case case-design" aria-labelledby="case4-title">
         <div class="case-media stack">
           <img src="img/tsukinoan.jpg" alt="月乃庵のトップ画面。月明かりの露天風呂の写真に、縦書きの「月乃庵」と「月の出を、待つ宿。」" width="1200" height="750" loading="lazy">
-          <img class="sub" src="img/tsukinoan-abc.jpg" alt="方向性の異なる3案（月影・障子割・深翠）のPCとスマホ画面を並べた比較" width="766" height="1200" loading="lazy">
+          <a class="sub" href="img/tsukinoan-abc.jpg" aria-label="3案の比較画像を大きく見る"><img src="img/tsukinoan-abc.jpg" alt="方向性の異なる3案（月影・障子割・深翠）のPCとスマホ画面を並べた比較" width="766" height="1200" loading="lazy"></a>
         </div>
         <div class="case-body">
-          <p class="case-no">CASE 03｜デザイン提案</p>
-          <h3 id="case3-title">月乃庵<small>（架空の宿）</small></h3>
+          <p class="case-no">CASE 04｜デザイン提案</p>
+          <h3 id="case4-title">月乃庵<small>（架空の宿）</small></h3>
           <dl class="case-facts">
-            <div><dt>内容</dt><dd>同じ原稿で、方向性の異なるトップ画面を3案作成。比較のうえ「月影」案を詳しく作り込んだ。</dd></div>
+            <div><dt>内容</dt><dd>同じ原稿で、方向性の異なるトップ画面を3案作成。比較のうえ「月影」案を詳しく作り込んだ。
+              <ul class="concepts">
+                <li><b>月影（採用）</b>夜が深まる時間の移り変わりで、宿の名前を印象づける</li>
+                <li><b>障子割</b>和室の建具と余白で、静かな上品さを出す</li>
+                <li><b>深翠</b>苔と森の写真で、自然の中の静けさを伝える</li>
+              </ul></dd></div>
             <div><dt>演出</dt><dd>開くと黄昏から夜へ色が移り、スクロールに合わせて時刻の添え書きが進む。動きを減らす設定では静止表示。</dd></div>
             <div><dt>技術</dt><dd>HTML／CSS／GSAP。写真はAIで生成。</dd></div>
           </dl>
-          <p class="case-links"><a href="works/tsukinoan/concepts/a-tsukikage/">採用案を見る</a></p>
+          <p class="case-links"><a href="works/tsukinoan/concepts/a-tsukikage/">採用案を見る</a><a href="img/tsukinoan-abc.jpg">3案の比較画像を見る</a></p>
         </div>
       </article>
     </section>
@@ -155,13 +177,30 @@
       <p class="flow-note">基本はファイルでの納品です。サーバーへの反映が必要な場合は、方法と範囲を着手前に確認します。</p>
     </section>
 
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <p class="eyebrow">ABOUT</p>
+        <h2 id="about-title">制作者について</h2>
+      </div>
+      <div class="about-body">
+        <p>Rento（レント）です。HTML／CSS／JavaScriptでのサイト制作と、スマホ表示の修正をしています。掲載している事例は自主制作です。そのぶん1件ずつ、修正前後の画面と、確認した端末・画面幅を残してお渡しします。</p>
+        <dl class="about-facts">
+          <div><dt>使う道具</dt><dd>HTML／CSS／JavaScript。下書きと確認の補助にAI（Claude Code・Codex）を使います。</dd></div>
+          <div><dt>AIの扱い</dt><dd>AIの出力はそのまま納品しません。言葉・余白・配色・スマホでの見え方は、自分の目で確かめて直します。</dd></div>
+          <div><dt>作業時間</dt><dd>平日19〜24時と土日</dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <p class="eyebrow">CONTACT</p>
       <h2 id="contact-title">まずは、気になる箇所を<br>ひとつ教えてください。</h2>
-      <p>ご相談は、このページをご案内したサービスのメッセージ機能からお送りください。</p>
-      <div class="contact-actions">
-        <a class="button" href="#works">制作事例をもう一度見る</a>
-      </div>
+      <p>ご相談は、このページをご案内した<b>クラウドソーシングサービスのメッセージ機能</b>からお送りください。<br>メールアドレスやLINEなど、外部の連絡先はお伺いしていません。</p>
+      <ul class="contact-points">
+        <li><b>返信</b>24時間以内</li>
+        <li><b>お見積もり</b>無料・着手前に金額と納期を確定</li>
+        <li><b>お送りいただくもの</b>ページのURLと、困っている箇所</li>
+      </ul>
     </section>
   </main>
 
