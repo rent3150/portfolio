@@ -22,7 +22,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Zen+Old+Mincho:wght@900&family=Klee+One:wght@600&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="images/hero-coffee.webp">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -56,7 +56,8 @@
 <main id="main">
   <section class="hero" id="top" data-tone="milk" data-name="準備" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">自家焙煎珈琲と焼き菓子</p>
+      <span class="kanji" aria-hidden="true">凪</span>
+      <p class="eyebrow"><em>Slow coffee</em>自家焙煎珈琲と焼き菓子</p>
       <h1 id="hero-title">一杯の、<br>静けさを。</h1>
       <p class="hero-sub">豆を焙煎し、一杯ずつ丁寧に。<br>香りがほどけるまで、ひと休み。</p>
       <p class="hero-open"><span>本日　10:00 – 18:00</span><span>水曜定休</span></p>
@@ -88,10 +89,12 @@
 
   <section class="concept" id="concept" data-tone="milk" data-name="凪" aria-labelledby="concept-title">
     <figure class="concept-photo plx">
-      <img src="images/concept-beans.webp" width="1402" height="1122" loading="lazy" decoding="async" alt="斜めの光が差す木のテーブルに広がる、つやのある焙煎豆（AI生成画像）">
+      <span class="arch"><img src="images/concept-beans.webp" width="1402" height="1122" loading="lazy" decoding="async" alt="斜めの光が差す木のテーブルに広がる、つやのある焙煎豆（AI生成画像）"></span>
+      <img class="concept-sub" src="images/hero-coffee.webp" width="1672" height="941" loading="lazy" decoding="async" alt="">
+      <p class="badge"><span>毎朝<br>焙煎</span><small>ROASTED DAILY</small></p>
     </figure>
     <div class="concept-copy">
-      <p class="eyebrow">CONCEPT</p>
+      <p class="eyebrow"><span class="no">Ⅰ</span>CONCEPT</p>
       <h2 id="concept-title">日々のあいだに、<br>凪のひととき。</h2>
       <p>凪（なぎ）は、風がやんで、海がしずかになる時間のこと。湯を注ぐと、焙煎した豆の香りがゆっくりと立ちのぼります。</p>
       <p>本を開く朝も、誰かと話したい午後も。ご注文をいただいてから淹れる一杯と、季節の焼き菓子で、自分のペースでお過ごしください。</p>
@@ -103,7 +106,7 @@
     <div class="brew-track">
       <div class="brew-stage">
         <div class="brew-head">
-          <p class="eyebrow">HOW WE BREW</p>
+          <p class="eyebrow"><span class="no">Ⅱ</span>HOW WE BREW</p>
           <h2 id="brew-title">一杯ができるまでの、<br>3分間。</h2>
         </div>
         <figure class="brew-art" aria-hidden="true">
@@ -185,7 +188,7 @@
 
   <section class="menu" id="menu" data-tone="espresso" data-name="いただく" aria-labelledby="menu-title">
     <div class="menu-head">
-      <p class="eyebrow">MENU</p>
+      <p class="eyebrow"><span class="no">Ⅲ</span>MENU</p>
       <h2 id="menu-title">お品書き</h2>
     </div>
     <div class="menu-cols">
@@ -193,7 +196,7 @@
         <h3>珈琲<span>COFFEE</span></h3>
         <dl>
           <div class="item is-sign">
-            <dt>凪ブレンド</dt><dd class="price">¥580</dd>
+            <dt>凪ブレンド<span class="hand" aria-hidden="true">店主のおすすめ</span></dt><dd class="price">¥580</dd>
             <dd class="desc">カカオの香ばしさと、丸みのある余韻。</dd>
             <dd class="taste"><span>酸味<i style="--v:2"></i><b class="sr">2</b></span><span>苦味<i style="--v:3"></i><b class="sr">3</b></span><span>コク<i style="--v:4"></i><b class="sr">4</b></span><small>（5段階）</small></dd>
           </div>
@@ -215,7 +218,7 @@
 
   <section class="shop" id="shop" data-tone="espresso" data-name="ごゆっくり" aria-labelledby="shop-title">
     <div class="shop-info">
-      <p class="eyebrow">SHOP</p>
+      <p class="eyebrow"><span class="no">Ⅳ</span>SHOP</p>
       <h2 id="shop-title">営業時間と、地図</h2>
       <dl>
         <div><dt>営業時間</dt><dd>10:00 – 18:00<small>（ラストオーダー 17:30）</small></dd></div>

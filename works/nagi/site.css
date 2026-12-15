@@ -308,3 +308,64 @@ html:not(.motion) .pool,html:not(.motion) .pool-top{--level:.72}
   .drop,.steam{display:none!important}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* ===== 文字と写真の工夫（見本帳 lab/2026-12-15-type-photo-specimen の T・P 番号） ===== */
+
+/* P04：写真の左端を地の色に溶かし、長方形の角をなくす */
+.hero-photo>img{-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%);mask:linear-gradient(90deg,transparent 0,#000 22%)}
+.hero-copy{position:relative;z-index:1}
+
+/* T01：1文字だけ極端に大きく、薄く */
+.kanji{position:absolute;z-index:-1;left:-.12em;top:50%;transform:translateY(-54%);font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(300px,34vw,520px);line-height:1;color:rgba(148,86,42,.07);pointer-events:none;user-select:none}
+
+/* T02：英字の斜体を添える */
+.hero .eyebrow em{display:block;margin-bottom:6px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,2.6vw,40px);letter-spacing:.02em;color:#b07a4c}
+
+/* T09：大きい見出しは字間を詰め、本文はゆったり */
+.hero h1{letter-spacing:.01em;line-height:1.24}
+.concept h2{letter-spacing:.02em;line-height:1.5}
+.concept-copy p:not(.eyebrow){letter-spacing:.06em;line-height:2.25}
+
+/* T08：章番号と、丸い帯のラベル */
+.eyebrow .no{display:block;margin-bottom:10px;font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;letter-spacing:0;color:rgba(148,86,42,.42)}
+.menu .eyebrow .no,.shop .eyebrow .no{color:rgba(215,164,106,.45)}
+.concept .eyebrow,.brew .eyebrow,.menu .eyebrow,.shop .eyebrow{font-size:12px;letter-spacing:.32em}
+
+/* P03＋P06：アーチ形の写真に、丸い寄りの写真を重ねる */
+.concept-photo{position:relative;overflow:visible;aspect-ratio:4/5;max-width:520px;width:100%;justify-self:center;border-radius:999px 999px 18px 18px}
+.arch{display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}
+.motion .plx .concept-sub{transform:none}
+.concept-sub{position:absolute;right:-8%;bottom:-6%;width:38%!important;height:auto!important;aspect-ratio:1;object-fit:cover;object-position:68% 40%;border-radius:50%;border:8px solid var(--milk)}
+
+/* T04：ぼかした丸の上に文字 */
+.badge{position:absolute;left:-5%;top:12%;width:132px;height:132px;display:grid;place-content:center;text-align:center;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,238,229,.9) 0 55%,rgba(244,238,229,.5) 68%,rgba(244,238,229,0) 72%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.badge span{font-family:var(--mincho);font-weight:600;font-size:20px;line-height:1.35;letter-spacing:.12em}
+.badge small{margin-top:6px;font-family:var(--serif);font-size:9px;letter-spacing:.16em;color:var(--crema)}
+
+/* T10：値段の数字を細く大きく */
+.price{font-weight:400;font-size:28px;letter-spacing:-.01em}
+
+/* T07：手書き風の添え書き（1か所だけ） */
+.item dt{position:relative}
+.hand{position:absolute;left:0;top:-24px;font-family:"Klee One",cursive;font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--gold);transform:rotate(-4deg);white-space:nowrap}
+.is-sign{padding-top:34px}
+
+/* P01：地図も角を丸く */
+.map svg{border-radius:20px}
+
+@media (max-width:760px){
+  /* スマホ：写真の下端を地の色に溶かす */
+  .hero-photo>img{-webkit-mask:linear-gradient(180deg,#000 72%,transparent 100%);mask:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .kanji{font-size:300px;top:56%;left:auto;right:-.18em}
+  .concept-photo{max-width:none;width:86%;margin-inline:0;justify-self:start}
+  .concept-sub{right:-14%}
+  .badge{left:auto;right:-14%;top:8%;width:120px;height:120px}
+  .badge small{font-size:8.5px;letter-spacing:.16em}
+  .badge span{font-size:17px}
+  .eyebrow .no{font-size:52px}
+  .price{font-size:25px}
+}
+@media (max-width:1100px) and (min-width:761px){.kanji{font-size:300px}}
+.hero,.concept{overflow:clip}
