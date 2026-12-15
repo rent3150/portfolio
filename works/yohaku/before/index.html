@@ -22,9 +22,40 @@
         <p>土をこね、形をつくり、釉薬を選ぶ。<br>自分の手で、暮らしの器をひとつ。</p>
       </div>
       <div class="art" aria-hidden="true">
-        <span class="arch"></span>
-        <span class="vase"></span>
-        <span class="bowl"></span>
+        <svg viewBox="44 46 524 342" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <defs>
+            <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+            <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+            <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.09 0"/></filter>
+          </defs>
+          <rect width="600" height="420" filter="url(#fiber)"/>
+          <!-- 釉薬の色（線からわざと少しずらして刷る） -->
+          <g filter="url(#wash)">
+            <path d="M228,120 C228,138 220,150 202,164 C166,190 156,238 164,284 C172,330 192,360 202,368 L310,368 C320,360 340,330 348,284 C356,238 346,190 310,164 C292,150 284,138 284,120 Z" fill="#c98a62" opacity=".62"/>
+            <path d="M206,160 C176,182 164,206 166,226 C190,236 204,220 226,230 C246,240 262,222 280,232 C298,242 318,226 342,222 C338,196 326,176 306,160 C290,148 284,136 284,122 L228,122 C228,136 220,148 206,160 Z" fill="#8f9a7a" opacity=".72"/>
+            <path d="M398,308 C402,340 426,356 446,358 L478,358 C498,356 522,340 526,308 Z" fill="#9aa486" opacity=".7"/>
+          </g>
+          <!-- 筆の線 -->
+          <g fill="none" stroke="#2a2420" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+            <path d="M222,112 C222,130 214,142 196,156 C160,182 150,230 158,276 C166,322 186,352 196,360" stroke-width="3.2"/>
+            <path d="M278,112 C278,130 286,142 304,156 C340,182 350,230 342,276 C334,322 314,352 304,360" stroke-width="2.6"/>
+            <ellipse cx="250" cy="112" rx="29" ry="7" stroke-width="2.4"/>
+            <path d="M166,216 C190,228 204,212 222,224 C240,236 256,216 274,228 C292,240 312,220 334,216" stroke-width="1.6"/>
+            <path d="M200,232 L201,252 M246,238 L245,262 M290,236 L291,250" stroke-width="1.4"/>
+            <path d="M392,300 C396,334 420,350 440,352 L440,360 M518,300 C514,334 490,350 470,352 L470,360" stroke-width="2.8"/>
+            <ellipse cx="455" cy="300" rx="63" ry="9" stroke-width="2.2"/>
+            <path d="M96,362 C210,357 380,366 548,360" stroke-width="3.4"/>
+            <path d="M120,372 C170,370 210,373 250,371" stroke-width="1.2" opacity=".6"/>
+          </g>
+          <!-- 落款と書き込み -->
+          <g transform="rotate(-3 520 86)">
+            <rect x="500" y="62" width="40" height="46" rx="3" fill="#b0402a" opacity=".9"/>
+            <text x="520" y="82" text-anchor="middle" fill="#f7f1e6" font-size="15" font-family="Hiragino Mincho ProN, Yu Mincho, serif">余</text>
+            <text x="520" y="101" text-anchor="middle" fill="#f7f1e6" font-size="15" font-family="Hiragino Mincho ProN, Yu Mincho, serif">白</text>
+          </g>
+          <text x="66" y="74" fill="#6b5a4a" font-size="13" letter-spacing="3" font-family="Hiragino Mincho ProN, Yu Mincho, serif">No.07　灰釉の壺と、碗</text>
+          <path d="M66,84 L236,82" stroke="#6b5a4a" stroke-width="1" opacity=".5"/>
+        </svg>
       </div>
     </section>
     <section class="booking" aria-label="体験予約">

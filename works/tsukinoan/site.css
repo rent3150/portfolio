@@ -1,0 +1,366 @@
+/* 月乃庵（架空の宿）制作サンプル
+   方針：ページ全体を「月の出から、次の月の出まで」の一日として組む。
+   動かすのは、障子・円窓・お品書き・時計の針だけ。見出しと本文は動かさない。 */
+:root{
+  --night:#10162a; --night-2:#0b1020; --moon:#ebe6d9; --moon-soft:#b9bdc8; --lamp:#d9ab6a;
+  --paper:#efe9de; --paper-2:#e6e2d6; --ink:#26221c; --ink-soft:#5a5348; --wood:#3b2a1d;
+  --lacquer:#1a1310; --lacquer-ink:#ece3d3; --lacquer-soft:#bfb3a1; --gold:#d2ab6c;
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","YuGothic",sans-serif;
+  --pad:clamp(20px,5vw,80px);
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{background:var(--night);color:var(--moon);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.smooth{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--gothic);font-size:16px;line-height:1.95;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.35em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+::selection{background:rgba(217,171,106,.45);color:#fff}
+.nw{display:inline-block}
+.sp{display:none}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--moon);color:var(--night);padding:10px 16px;font-size:14px}
+.skip:focus{top:12px}
+
+/* ===== 障子の幕 ===== */
+.shoji{display:none}
+.intro .shoji{display:block;position:fixed;inset:0;z-index:90;pointer-events:auto;cursor:pointer;
+  /* JSが止まっても4.5秒で必ず消える */
+  animation:shoji-gone 0s linear 4.5s forwards}
+@keyframes shoji-gone{to{visibility:hidden;pointer-events:none}}
+.shoji-panel{position:absolute;top:0;bottom:0;width:50.4%;overflow:hidden;background:#2a1d13;
+  transition:transform 1.9s cubic-bezier(.65,.02,.18,1)}
+.shoji-l{left:0}
+.shoji-r{right:0}
+.shoji.open .shoji-l{transform:translateX(-101%)}
+.shoji.open .shoji-r{transform:translateX(101%);transition-delay:.1s}
+/* 和紙：月の光が、障子の向こうから透ける（光の位置＝写真の月の位置）。左右の戸で光がつながるよう、幅は画面いっぱいで描く */
+.shoji{--mx:50.6%;--my:9%}
+.shoji .paper{position:absolute;top:16px;bottom:0;width:100vw;
+  background:
+    radial-gradient(13vmax 13vmax at var(--mx) var(--my),#fffef9,rgba(255,251,240,.88) 32%,rgba(255,250,236,0) 100%),
+    radial-gradient(72vmax 62vmax at var(--mx) var(--my),#eeece8,rgba(205,207,214,.6) 48%,rgba(160,166,182,0) 100%),
+    radial-gradient(120% 90% at 50% 120%,rgba(70,60,52,.35),rgba(70,60,52,0) 60%),
+    linear-gradient(180deg,#bfc2cb 0%,#a2a7b5 58%,#7a8092 100%)}
+.shoji-l .paper{left:16px}
+.shoji-r .paper{left:calc(-50.4vw + 0px)}
+/* 和紙の繊維 */
+.shoji .paper::after{content:"";position:absolute;inset:0;opacity:.4;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .045' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .49 0 0 0 0 .47 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+/* 組子：細い桟で、横に細長い升目（横繁） */
+.shoji .kumiko{position:absolute;inset:16px 16px 14% 16px;
+  background:
+    linear-gradient(90deg,#3e2c1e 2px,transparent 2px) -1px 0/33.333% 100%,
+    linear-gradient(180deg,#3e2c1e 2px,transparent 2px) 0 -1px/100% 11.111%;
+  box-shadow:inset 0 0 0 1px #3e2c1e}
+.shoji-r .kumiko{left:0}
+.shoji-l .kumiko{right:0}
+/* 框（かまち）：外枠の太い木 */
+.shoji-panel::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 16px 0 #2f2116,inset 0 0 0 0 transparent;
+  border-left:16px solid #34251a;border-right:16px solid #2c1f15}
+.shoji-l::before{border-left-width:16px;border-right-width:8px}
+.shoji-r::before{border-left-width:8px;border-right-width:16px}
+/* 腰板 */
+.shoji .koshi{position:absolute;left:0;right:0;bottom:0;height:14%;z-index:1;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 7px),linear-gradient(180deg,#3a2a1d,#2e2117 50%,#22180f);border-top:10px solid #261a11}
+.shoji .hikite{position:absolute;top:56%;z-index:3;width:9px;height:30px;border-radius:5px;background:#2a1e14;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.shoji-l .hikite{right:3px}
+.shoji-r .hikite{left:3px}
+.shoji-cap{position:absolute;left:0;right:0;bottom:calc(7% - 1.1em);z-index:4;text-align:center;font-family:var(--mincho);font-size:16px;letter-spacing:.42em;color:#efe4cf;transition:opacity .5s}
+.shoji-cap span{display:block;font-size:12px;letter-spacing:.6em;opacity:.7;margin-bottom:2px}
+.shoji.open .shoji-cap{opacity:0}
+
+/* ===== 上部の案内 ===== */
+.head{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px var(--pad);color:var(--h-ink,var(--moon));transition:color .5s,background-color .5s}
+.head.is-solid{background:var(--h-bg,rgba(16,22,42,.78));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mincho);font-size:16px;letter-spacing:.42em;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;list-style:none;padding:0;gap:clamp(2px,1.2vw,18px)}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-family:var(--mincho);font-size:14px;letter-spacing:.24em;text-decoration:none;white-space:nowrap}
+.nav a:hover{text-decoration:underline}
+html[data-tone="light"] .head{--h-ink:var(--ink);--h-bg:rgba(239,233,222,.82)}
+html[data-tone="lacquer"] .head{--h-ink:var(--lacquer-ink);--h-bg:rgba(26,19,16,.8)}
+
+/* ===== 一日の時計 ===== */
+.dial{position:fixed;left:calc(var(--pad) - 8px);bottom:clamp(14px,2.6vw,28px);z-index:40;display:flex;align-items:center;gap:12px;pointer-events:none;padding:6px 16px 6px 6px;border-radius:40px;background:var(--d-bg,rgba(9,13,28,.42));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:var(--d-ink,var(--moon));transition:color .6s;opacity:0}
+.js .dial{opacity:1;transition:color .6s,opacity .6s}
+.intro .dial{opacity:0}
+.dial svg{flex:none;overflow:visible}
+.dial-ring{fill:none;stroke:currentColor;stroke-opacity:.28;stroke-width:1}
+.dial-trail{fill:none;stroke:var(--d-acc,var(--lamp));stroke-width:1.4;stroke-dasharray:var(--trail,0) 100;transform:rotate(-90deg);transform-origin:24px 24px}
+.dial-tick{stroke:currentColor;stroke-opacity:.55;stroke-width:1}
+.dial-hand{transform:rotate(var(--deg,0deg));transform-origin:24px 24px}
+.dial-moon{fill:var(--d-acc,var(--lamp))}
+.dial p{display:flex;flex-direction:column;line-height:1.35;font-family:var(--mincho)}
+.dial b{font-weight:500;font-size:14px;letter-spacing:.22em}
+.dial span{font-size:11px;letter-spacing:.3em;opacity:.8}
+html[data-tone="light"] .dial{--d-ink:var(--ink);--d-acc:#a0662b;--d-bg:rgba(239,233,222,.72)}
+html[data-tone="lacquer"] .dial{--d-ink:var(--lacquer-ink);--d-acc:var(--gold);--d-bg:rgba(26,19,16,.6)}
+
+/* ===== 最初の画面 ===== */
+.fv{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:var(--night)}
+.fv-photo{position:absolute;inset:0;z-index:-2}
+.fv-photo img{width:100%;height:100%;object-fit:cover;object-position:44% 60%;color:transparent}
+.motion .fv-photo img{transition:transform 3.2s var(--ease),filter 3.2s var(--ease)}
+.intro:not(.opening) .fv-photo img{transform:scale(1.07);filter:brightness(.7)}
+.fv::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(9,13,28,.88),rgba(9,13,28,0) 46%),
+             linear-gradient(90deg,rgba(9,13,28,.5),rgba(9,13,28,0) 32%),
+             linear-gradient(180deg,rgba(9,13,28,.55),rgba(9,13,28,0) 20%)}
+.fv-title{position:absolute;top:50%;right:clamp(28px,9vw,150px);transform:translateY(-54%);display:flex;flex-direction:row-reverse;align-items:flex-start;gap:clamp(18px,2.4vw,36px)}
+.fv-title>*{writing-mode:vertical-rl}
+.fv h1{font-family:var(--mincho);font-weight:500;font-size:clamp(60px,7.4vw,104px);letter-spacing:.34em;line-height:1;text-shadow:0 2px 28px rgba(6,9,22,.6)}
+.fv-copy{font-family:var(--mincho);font-size:clamp(17px,1.5vw,22px);letter-spacing:.44em;line-height:1.4;margin-top:4.4em;text-shadow:0 1px 14px rgba(6,9,22,.85)}
+.fv-when{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;display:flex;gap:14px;align-items:flex-start;font-family:var(--mincho);font-size:14px;letter-spacing:.45em;text-shadow:0 1px 10px rgba(6,9,22,.9)}
+.fv-when span:first-child{color:#e8bf82}
+.fv-when::before{content:"";width:1px;height:56px;background:rgba(217,171,106,.75);margin-bottom:6px}
+.fv-foot{position:absolute;left:var(--pad);bottom:clamp(112px,16vh,150px);max-width:30em}
+.fv-lead{font-size:16px;line-height:1.85;letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:48px;margin-top:18px;padding:0 26px;border:1px solid rgba(217,171,106,.9);background:rgba(9,13,28,.35);
+  font-family:var(--mincho);font-size:15px;letter-spacing:.24em;text-decoration:none;white-space:nowrap;transition:background-color .3s}
+.btn::after{content:"";width:22px;height:1px;background:currentColor;transition:width .3s var(--ease)}
+.btn:hover{background:rgba(217,171,106,.18)}
+.btn:hover::after{width:34px}
+.notice{font-size:12px;line-height:1.65;letter-spacing:.04em}
+.fv .notice{position:absolute;right:var(--pad);bottom:clamp(20px,3.4vw,36px);text-align:right;text-shadow:0 1px 8px rgba(6,9,22,.95)}
+
+/* ===== 序 ===== */
+.prologue{background:var(--night);padding:clamp(120px,16vw,220px) var(--pad) clamp(80px,10vw,140px);display:grid;justify-items:center;gap:clamp(48px,6vw,80px)}
+.pro-v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:clamp(28px,3vw,48px);height:min(26em,72svh);font-family:var(--mincho)}
+.pro-v h2{font-weight:500;font-size:clamp(26px,2.6vw,36px);letter-spacing:.3em;line-height:1.5}
+.pro-v p{font-size:clamp(16px,1.3vw,18px);line-height:2.6;letter-spacing:.32em;color:var(--moon-soft);margin-top:4em}
+.pro-note{font-size:14px;letter-spacing:.14em;color:var(--moon-soft);text-align:center}
+
+/* ===== 時刻の帯（夜明け・日暮れ・宵）：色だけで時間の移ろいを見せる ===== */
+.band{position:relative;height:clamp(300px,62vh,620px);display:grid;place-items:center}
+.band-dawn{background:linear-gradient(180deg,var(--night) 0%,#2b2c48 26%,#6c6178 50%,#c3ada3 74%,var(--paper) 100%)}
+.band-dusk{background:linear-gradient(180deg,var(--paper) 0%,#d8c5aa 24%,#a67c5c 48%,#4b3226 74%,var(--lacquer) 100%)}
+.band-night{background:linear-gradient(180deg,var(--lacquer) 0%,#1b1626 45%,var(--night) 100%);height:clamp(220px,40vh,420px)}
+.band-when{writing-mode:vertical-rl;display:flex;gap:12px;font-family:var(--mincho);font-size:14px;letter-spacing:.45em;color:#f4eee4;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.band-dawn .band-when{transform:translateY(-14%)}
+.band-dusk .band-when{transform:translateY(12%)}
+.band-when span:first-child{opacity:.85}
+
+/* ===== 各場面の共通 ===== */
+.sec{position:relative;padding:clamp(80px,10vw,150px) var(--pad)}
+.sec-v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,26px);font-family:var(--mincho)}
+.when{display:flex;gap:10px;font-size:13px;letter-spacing:.42em;color:var(--w-ink,var(--ink-soft))}
+.when::before{content:"";width:1px;height:40px;background:currentColor;opacity:.6;margin-bottom:4px}
+.sec-v h2{font-weight:500;font-size:clamp(44px,5vw,72px);letter-spacing:.3em;line-height:1}
+.catch{font-size:clamp(18px,1.6vw,23px);letter-spacing:.32em;line-height:1.8;margin-top:2.6em}
+.sec-body p+p{margin-top:1em}
+.sec-body{font-size:15.5px;line-height:2.1;color:var(--b-ink,var(--ink-soft))}
+.detail{margin:0}
+.detail img{width:100%;object-fit:cover}
+.detail figcaption{margin-top:10px;font-family:var(--mincho);font-size:13px;letter-spacing:.16em;color:var(--b-ink,var(--ink-soft))}
+
+/* ===== 客室（朝・和紙の地） ===== */
+.rooms{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,7fr) auto minmax(0,3fr);grid-template-areas:"photo v body";gap:clamp(28px,4vw,64px);align-items:start}
+.rooms .sec-v{grid-area:v}
+.rooms-photo{grid-area:photo;position:relative;margin:0;overflow:hidden;aspect-ratio:16/10.5}
+.rooms-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.rooms .sec-body{grid-area:body;padding-top:clamp(40px,8vw,140px)}
+.rooms-detail{margin-top:clamp(28px,3vw,44px);width:min(100%,260px)}
+.rooms-detail img{aspect-ratio:3/4}
+/* 写真の上の障子：見えたら左右に開く */
+.door{display:none}
+.motion .door{display:block;position:absolute;top:0;bottom:0;width:50.5%;z-index:1;
+  background:
+    linear-gradient(90deg,#8b6a4b 2px,transparent 2px) -1px 0/25% 100%,
+    linear-gradient(180deg,#8b6a4b 2px,transparent 2px) 0 -1px/100% 16.66%,
+    radial-gradient(120% 90% at 30% 20%,#fbf7ef,#ece3d3);
+  border:6px solid #8b6a4b;transition:transform 1.5s cubic-bezier(.65,.02,.18,1)}
+.door-l{left:0;border-right-width:3px}
+.door-r{right:0;border-left-width:3px;transition-delay:.08s}
+.reveal-shoji.is-open .door-l{transform:translateX(-101%)}
+.reveal-shoji.is-open .door-r{transform:translateX(101%)}
+.motion .rooms-photo img{transform:scale(1.06);transition:transform 2.4s var(--ease) .2s}
+.motion .rooms-photo.is-open img{transform:none}
+
+/* ===== 庭（円窓が開いて、庭が画面を満たす） ===== */
+.garden{background:var(--paper-2);color:var(--ink);position:relative}
+.garden-stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.motion .garden-track{height:calc(100svh + 120vh)}
+.motion .garden-stage{position:sticky;top:0}
+.garden-wall{position:absolute;inset:0;padding:clamp(88px,10vw,140px) var(--pad) clamp(40px,6vw,80px);display:flex;justify-content:space-between;align-items:flex-start;
+  background:radial-gradient(60% 70% at 50% 50%,#ece9df,var(--paper-2) 70%)}
+.garden-v{order:2}
+.garden-lead{order:1;align-self:flex-end;font-family:var(--mincho);font-size:15px;letter-spacing:.2em;line-height:2;color:var(--ink-soft)}
+.garden-window{position:absolute;inset:0;--r:0;--d:100vmax}
+.garden-window picture,.garden-window img{position:absolute;inset:0;width:100%;height:100%}
+.garden-window img{object-fit:cover;object-position:50% 55%}
+/* 動きのないとき（JSなし・動きを減らす設定）は、窓の形で静止 */
+.garden-window{clip-path:circle(min(30vmin,190px) at 50% 52%)}
+.motion .garden-window{clip-path:circle(var(--rad,min(30vmin,190px)) at 50% 52%)}
+.motion .garden-window img{transform:scale(var(--gs,1.16))}
+.garden-ring{position:absolute;left:50%;top:52%;width:calc(var(--rad,min(30vmin,190px)) * 2);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:inset 0 0 0 6px #6d5640,inset 0 0 0 7px rgba(0,0,0,.25),inset 0 0 40px rgba(0,0,0,.25);opacity:var(--ro,1);pointer-events:none}
+.garden-after{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:end;padding:clamp(64px,8vw,120px) var(--pad) clamp(40px,5vw,72px);background:var(--paper-2)}
+.garden-detail{width:min(100%,520px)}
+.garden-detail img{aspect-ratio:600/520}
+.garden-after .sec-body{max-width:28em}
+/* 動きのないときは、窓のあとに文章が普通に続く */
+html:not(.motion) .garden-window{clip-path:circle(min(30vmin,190px) at 50% 52%)}
+
+/* ===== お料理（夕餉・漆の地） ===== */
+.dining{background:var(--lacquer);color:var(--lacquer-ink);--w-ink:var(--lacquer-soft);--b-ink:var(--lacquer-soft);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"menu photo v" "menu detail v";gap:clamp(28px,4vw,64px);align-items:start}
+.dining .sec-v{grid-area:v}
+.dining .when{color:var(--gold)}
+.dining-photo{grid-area:photo;margin:0;overflow:hidden;aspect-ratio:16/10}
+.dining-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.dining-detail{grid-area:detail;width:min(100%,420px);justify-self:end}
+.dining-detail img{aspect-ratio:660/381}
+.menu{grid-area:menu;writing-mode:vertical-rl;font-family:var(--mincho);height:min(34em,80svh);padding-left:clamp(8px,1vw,16px);border-left:1px solid rgba(210,171,108,.35)}
+.menu h3{font-weight:500;font-size:20px;letter-spacing:.4em;color:var(--gold);margin-left:1.4em}
+.menu h3 small{font-size:12px;letter-spacing:.2em;color:var(--lacquer-soft)}
+.menu ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:1.1em;font-size:15.5px;letter-spacing:.24em;line-height:1.6;color:var(--lacquer-ink)}
+.menu li b{display:inline-block;font-weight:500;color:var(--gold);margin-bottom:1.2em;letter-spacing:.3em}
+/* 一品ずつ、運ばれてくるように */
+.motion .menu li{opacity:0;transform:translateY(-14px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i) * .16s + .1s)}
+.motion .menu.is-in li{opacity:1;transform:none}
+
+/* ===== 湯（月の出） ===== */
+.onsen{background:var(--night);color:var(--moon);--w-ink:#e8bf82;--b-ink:var(--moon-soft);
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"v photo" ". body";gap:clamp(28px,4vw,64px) clamp(28px,5vw,80px);align-items:start}
+.onsen .sec-v{grid-area:v}
+.onsen-photo{grid-area:photo;margin:0;overflow:hidden;aspect-ratio:972/640}
+.onsen-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.onsen .sec-body{grid-area:body;max-width:32em}
+
+/* 写真の中だけ、ゆっくり奥行きを出す */
+.motion .plx img{transform:translate3d(0,var(--py,0px),0) scale(1.1)}
+
+/* ===== ご案内 ===== */
+.stay{background:var(--night-2);color:var(--moon);padding:clamp(80px,9vw,140px) var(--pad)}
+.stay h2{font-family:var(--mincho);font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:.3em}
+.stay-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,3vw,44px);border-top:1px solid rgba(235,230,217,.18)}
+.stay-list div{padding:24px 24px 24px 0;border-bottom:1px solid rgba(235,230,217,.18)}
+.stay-list div+div{padding-left:24px;border-left:1px solid rgba(235,230,217,.18)}
+.stay-list dt{font-family:var(--mincho);font-size:15px;letter-spacing:.3em;color:#e8bf82}
+.stay-list dd{margin-top:8px;font-size:14.5px;line-height:1.9;color:var(--moon-soft)}
+.reserve{margin-top:clamp(36px,4vw,56px)}
+.reserve summary{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 30px;border:1px solid rgba(217,171,106,.9);font-family:var(--mincho);font-size:16px;letter-spacing:.26em;cursor:pointer;list-style:none}
+.reserve summary::-webkit-details-marker{display:none}
+.reserve summary::after{content:"";width:22px;height:1px;background:currentColor}
+.reserve summary:hover{background:rgba(217,171,106,.16)}
+.reserve[open] summary::after{width:10px}
+.reserve p{margin-top:16px;max-width:34em;font-size:14.5px;color:var(--moon-soft)}
+
+/* ===== 終わり ===== */
+.foot{background:var(--night-2);color:var(--moon-soft);padding:clamp(48px,6vw,80px) var(--pad) clamp(96px,10vw,120px);border-top:1px solid rgba(235,230,217,.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.foot-logo{font-family:var(--mincho);font-size:22px;letter-spacing:.5em;color:var(--moon)}
+.foot-back a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.1em}
+
+/* ===== タブレット ===== */
+@media (max-width:1100px) and (min-width:761px){
+  .rooms{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"photo v" "body v"}
+  .rooms .sec-body{padding-top:0;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:start}
+  .rooms .sec-body p{grid-column:1}
+  .rooms-detail{margin-top:0;grid-column:2;grid-row:1 / span 2}
+  .dining{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"photo v" "menu v" "detail v"}
+  .menu{height:auto;writing-mode:horizontal-tb;border-left:0;border-top:1px solid rgba(210,171,108,.35);padding:20px 0 0}
+  .menu h3{margin:0 0 12px}
+  .menu ol{flex-direction:column;gap:6px}
+  .menu li b{margin:0 1.2em 0 0}
+  .motion .menu li{transform:translateX(-10px)}
+  .stay-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stay-list div:nth-child(3){padding-left:0;border-left:0}
+}
+
+/* ===== スマホ ===== */
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .sp{display:inline}
+  .head{padding:6px 10px 6px 16px}
+  .logo{font-size:15px;letter-spacing:.3em}
+  .nav ul{gap:0}
+  .nav a{font-size:13px;letter-spacing:.08em;padding:0 7px}
+  .nav-stay{display:none}
+  .dial{left:10px;bottom:10px;gap:8px;padding:4px 12px 4px 4px}
+  .dial svg{width:36px;height:36px}
+  .dial b{font-size:12px}
+  .dial span{font-size:10px}
+  .shoji{--mx:84%;--my:9%}
+  .shoji .kumiko{background-size:50% 100%,100% 11.111%}
+  .shoji .paper{top:10px}
+  .shoji-l .paper{left:10px}
+  .shoji .kumiko{inset:10px 10px 14% 10px}
+  .shoji-r .kumiko{left:0}
+  .shoji-l .kumiko{right:0}
+  .shoji-panel::before{box-shadow:inset 0 10px 0 #2f2116}
+  .shoji-l::before{border-left-width:10px;border-right-width:5px}
+  .shoji-r::before{border-left-width:5px;border-right-width:10px}
+
+  .fv{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:76px 20px 76px}
+  .fv-photo img{object-position:50% 50%}
+  .fv-title{position:static;transform:none;align-self:flex-end;gap:14px;margin-top:max(40px,7svh)}
+  .fv h1{font-size:clamp(44px,9svh,60px);letter-spacing:.26em}
+  .fv-copy{font-size:16px;letter-spacing:.32em;margin-top:2.4em}
+  .fv-when{top:96px;transform:none;left:20px;font-size:13px;gap:10px}
+  .fv-when::before{height:36px}
+  .fv-foot{position:static;margin-top:auto;padding-top:28px}
+  .fv-lead{font-size:15px}
+  .fv .notice{position:static;text-align:left;margin-top:16px}
+
+  .prologue{padding:110px 20px 72px}
+  .pro-v{height:auto;min-height:21em;max-height:none;gap:22px}
+  .pro-v h2{font-size:24px}
+  .pro-v p{font-size:15px;line-height:2.3;margin-top:3em}
+  .band{height:44svh}
+  .band-night{height:30svh}
+
+  .sec{padding:72px 20px 80px}
+  .sec-v h2{font-size:42px}
+  .catch{font-size:17px;margin-top:2em}
+  .rooms{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "photo" "body";gap:28px}
+  .rooms .sec-v,.dining .sec-v,.onsen .sec-v{justify-self:end}
+  .rooms-photo{margin-inline:-20px;aspect-ratio:4/3.4}
+  .rooms .sec-body{padding-top:0;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:18px;align-items:start}
+  .rooms .sec-body p{grid-column:1}
+  .rooms-detail{grid-column:2;grid-row:1 / span 2;margin-top:4px}
+  .rooms-detail figcaption{font-size:11px;letter-spacing:.06em}
+
+  .motion .garden-track{height:calc(100svh + 90svh)}
+  .garden-wall{padding:84px 20px 96px;flex-direction:column;justify-content:space-between}
+  .garden-v{order:1;align-self:flex-end}
+  .garden-lead{order:2;align-self:flex-start;font-size:14px}
+  .garden-window,.motion .garden-window,html:not(.motion) .garden-window{clip-path:circle(var(--rad,34vw) at 50% 52%)}
+  .garden-ring{width:calc(var(--rad,34vw) * 2)}
+  .garden-after{grid-template-columns:minmax(0,1fr);padding:56px 20px 48px;gap:24px}
+  .garden-detail{margin-inline:-20px}
+
+  .dining{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "photo" "menu" "detail";gap:28px}
+  .dining-photo{margin-inline:-20px;aspect-ratio:4/3.2}
+  .menu{height:auto;min-height:0;writing-mode:horizontal-tb;border-left:0;border-top:1px solid rgba(210,171,108,.35);padding:20px 0 0}
+  .menu h3{margin:0 0 12px;font-size:18px}
+  .menu ol{flex-direction:column;gap:8px;font-size:14.5px;letter-spacing:.1em}
+  .menu li{display:grid;grid-template-columns:4.4em minmax(0,1fr);align-items:baseline}
+  .menu li b{margin:0}
+  .motion .menu li{transform:translateX(-10px)}
+  .dining-detail{justify-self:stretch;width:auto}
+
+  .onsen{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "photo" "body";gap:28px}
+  .onsen-photo{margin-inline:-20px;aspect-ratio:4/3.6}
+
+  .stay{padding:72px 20px}
+  .stay-list{grid-template-columns:minmax(0,1fr)}
+  .stay-list div,.stay-list div+div{padding:18px 0;border-left:0}
+  .reserve summary{width:100%;justify-content:center}
+  .foot{padding:44px 20px 88px;flex-direction:column;align-items:flex-start}
+}
+@media (max-width:360px){
+  .nav a{padding:0 5px;letter-spacing:.04em}
+  .logo{letter-spacing:.2em}
+}
+
+/* 動きを減らす設定：幕・円窓・運ばれる演出はなし。時計の針は位置だけ変わる */
+@media (prefers-reduced-motion:reduce){
+  .door,.shoji{display:none!important}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

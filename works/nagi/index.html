@@ -1,105 +1,270 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NAGI COFFEEは、自家焙煎珈琲と季節の焼き菓子を楽しむ架空のカフェ。コンセプト、メニュー、店舗情報をご紹介するデモサイトです。">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#211a15">
-  <title>NAGI COFFEE | 自家焙煎珈琲と焼き菓子</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAGI COFFEE｜一杯の、静けさを。※架空のカフェ</title>
+<meta name="description" content="架空のカフェ「NAGI COFFEE」の制作サンプル。自家焙煎の珈琲と季節の焼き菓子。一杯ができるまでの3分間を、順にご案内します。写真はAIで生成したイメージです。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4eee5">
+<script>
+  // 一滴の幕は、動きを減らす設定でなく、このタブで初めて開いたときだけ
+  (function (d) {
+    var r = d.documentElement; r.classList.add('js');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false; try { seen = sessionStorage.getItem('nagi-drop') === '1'; } catch (e) {}
+    if (!still) r.classList.add('motion');
+    if (!still && !seen && !location.hash) {
+      r.classList.add('intro');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    }
+  })(document);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="images/hero-coffee.webp">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <a class="skip" href="#main">本文へ移動</a>
-  <header class="header" id="top">
-    <a class="brand" href="#top" aria-label="NAGI COFFEE トップ">NAGI<span> COFFEE</span></a>
-    <button class="toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>メニュー<span aria-hidden="true"></span></button>
-    <nav id="navigation" aria-label="メインナビゲーション">
-      <a href="#concept">コンセプト</a>
-      <a href="#menu">メニュー</a>
-      <a class="nav-visit" href="#shop">店舗情報 <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-  <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">自家焙煎珈琲と焼き菓子</p>
-        <h1 id="hero-title">一杯の、<br>静けさを。</h1>
-        <p class="hero-sub">豆を焙煎し、一杯ずつ丁寧に。<br>香りがほどけるまで、ひと休み。</p>
-        <div class="hero-actions">
-          <a class="button" href="#menu">お品書きを見る <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#shop">営業時間・アクセス <span aria-hidden="true">↗</span></a>
+<a class="skip" href="#main">本文へ移動</a>
+
+<!-- 一滴の幕（装飾）：カップの湯面に一滴が落ち、波紋が広がって凪になる。読み上げ対象外 -->
+<div class="drop" aria-hidden="true">
+  <i class="drop-bead"></i>
+  <i class="drop-ring"></i><i class="drop-ring"></i><i class="drop-ring"></i>
+  <p class="drop-cap">NAGI COFFEE<span>一滴が、凪になるまで。</span></p>
+</div>
+
+<header class="head">
+  <a class="logo" href="#top"><i class="mark" aria-hidden="true"></i>NAGI COFFEE</a>
+  <nav class="nav" aria-label="ページ内">
+    <ul>
+      <li><a href="#brew">淹れ方</a></li>
+      <li><a href="#menu">お品書き</a></li>
+      <li><a href="#shop"><span class="nav-long">営業時間・</span>地図</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ドリップスケール（装飾）：淹れ方の場面で、時間と重さが進む -->
+<div class="scale" aria-hidden="true">
+  <b class="scale-t">0:00</b>
+  <span><em class="scale-g">0g</em><i class="scale-n">準備</i></span>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" data-tone="milk" data-name="準備" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">自家焙煎珈琲と焼き菓子</p>
+      <h1 id="hero-title">一杯の、<br>静けさを。</h1>
+      <p class="hero-sub">豆を焙煎し、一杯ずつ丁寧に。<br>香りがほどけるまで、ひと休み。</p>
+      <p class="hero-open"><span>本日　10:00 – 18:00</span><span>水曜定休</span></p>
+      <div class="hero-act">
+        <a class="btn" href="#menu">お品書きを見る</a>
+        <a class="link" href="#shop">営業時間・地図</a>
+      </div>
+      <p class="notice">架空のカフェの制作サンプルです。写真はAIで生成したイメージです。</p>
+    </div>
+    <div class="hero-photo">
+      <img src="images/hero-coffee.webp" width="1672" height="941" fetchpriority="high" alt="木のテーブルに置かれた陶器のカップから、珈琲の湯気が立ちのぼる。そばに焙煎豆（AI生成画像）">
+      <!-- 一滴の波紋が、カップのまわりに残る（装飾）。JSがカップの位置に置く -->
+      <svg class="halo" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs><path id="halo-path" d="M100 100 m -86 0 a 86 86 0 1 1 172 0 a 86 86 0 1 1 -172 0"/></defs>
+        <circle class="halo-ring" cx="100" cy="100" r="96" pathLength="1"/>
+        <text><textPath href="#halo-path" startOffset="0">HAND DRIP ・ ROASTED IN HOUSE ・ ONE CUP AT A TIME ・ NAGI COFFEE ・</textPath></text>
+      </svg>
+      <!-- 写真の湯気に重ねる、動く湯気（装飾） -->
+      <svg class="steam" viewBox="0 0 240 280" aria-hidden="true" focusable="false">
+        <defs><filter id="soft" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+        <g filter="url(#soft)" fill="none" stroke="#fff" stroke-linecap="round">
+          <path class="wisp w1" d="M96 270 C 70 220, 128 190, 100 140 S 86 70, 112 20" stroke-width="9"/>
+          <path class="wisp w2" d="M132 268 C 160 225, 112 196, 142 150 S 160 80, 136 30" stroke-width="7"/>
+          <path class="wisp w3" d="M114 272 C 96 236, 140 214, 120 170 S 104 110, 124 60" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="concept" id="concept" data-tone="milk" data-name="凪" aria-labelledby="concept-title">
+    <figure class="concept-photo plx">
+      <img src="images/concept-beans.webp" width="1402" height="1122" loading="lazy" decoding="async" alt="斜めの光が差す木のテーブルに広がる、つやのある焙煎豆（AI生成画像）">
+    </figure>
+    <div class="concept-copy">
+      <p class="eyebrow">CONCEPT</p>
+      <h2 id="concept-title">日々のあいだに、<br>凪のひととき。</h2>
+      <p>凪（なぎ）は、風がやんで、海がしずかになる時間のこと。湯を注ぐと、焙煎した豆の香りがゆっくりと立ちのぼります。</p>
+      <p>本を開く朝も、誰かと話したい午後も。ご注文をいただいてから淹れる一杯と、季節の焼き菓子で、自分のペースでお過ごしください。</p>
+    </div>
+  </section>
+
+  <!-- 淹れ方：ドリッパーの絵が止まり、スクロールに合わせて珈琲が落ちる -->
+  <section class="brew" id="brew" data-tone="kraft" data-brew aria-labelledby="brew-title">
+    <div class="brew-track">
+      <div class="brew-stage">
+        <div class="brew-head">
+          <p class="eyebrow">HOW WE BREW</p>
+          <h2 id="brew-title">一杯ができるまでの、<br>3分間。</h2>
         </div>
-        <p class="hero-demo">架空店舗の制作ポートフォリオです。<br>珈琲と焙煎豆の画像はAI生成のイメージです。</p>
+        <figure class="brew-art" aria-hidden="true">
+          <svg viewBox="0 0 400 540" focusable="false">
+            <defs>
+              <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+              <filter id="wash" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+              <clipPath id="server-in"><path d="M150 292 C 112 318, 104 372, 116 420 C 124 452, 150 466, 200 466 C 250 466, 276 452, 284 420 C 296 372, 288 318, 250 292 Z"/></clipPath>
+              <clipPath id="cone-in"><path d="M112 136 L 176 246 L 224 246 L 288 136 Z"/></clipPath>
+            </defs>
+            <!-- 水彩の色（線から少しずらして刷る） -->
+            <g filter="url(#wash)">
+              <path d="M118 140 L 180 250 L 226 250 L 290 140 Z" fill="#efe6d6"/>
+              <path d="M146 300 C 110 326, 104 378, 118 424 C 128 456, 156 468, 204 468 C 252 468, 278 454, 286 422 C 296 376, 290 324, 254 298 Z" fill="#f3ede3" opacity=".7"/>
+              <rect x="88" y="476" width="230" height="34" rx="6" fill="#d9cdb9"/>
+            </g>
+            <!-- 粉の層：蒸らしでふくらむ -->
+            <g clip-path="url(#cone-in)">
+              <rect class="water" x="100" y="212" width="200" height="40" fill="#b07c50" opacity=".55"/>
+              <ellipse class="bed" cx="200" cy="212" rx="70" ry="22" fill="#6d4429"/>
+              <rect x="100" y="212" width="200" height="40" fill="#6d4429"/>
+            </g>
+            <!-- サーバーの珈琲：下からたまる -->
+            <g clip-path="url(#server-in)">
+              <rect class="pool" x="100" y="300" width="200" height="170" fill="#7a4626" opacity=".88"/>
+              <rect class="pool-top" x="100" y="300" width="200" height="3" fill="#c48a55"/>
+            </g>
+            <!-- 湯の筋と、落ちるしずく -->
+            <path class="stream" d="M240 50 C 232 80, 212 104, 204 150" fill="none" stroke="#c9d6dc" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="drips"><ellipse class="drip d1" cx="200" cy="268" rx="2.4" ry="3.4" fill="#7a4626"/><ellipse class="drip d2" cx="200" cy="268" rx="2.2" ry="3.2" fill="#7a4626"/></g>
+            <!-- 墨の線 -->
+            <g filter="url(#ink)" fill="none" stroke="#2a1f18" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- ケトル（細口）の注ぎ口と胴の端 -->
+              <path d="M408 118 C 372 112, 352 74, 330 44 C 306 12, 270 10, 252 30 L 236 44"/>
+              <path d="M408 132 C 366 126, 344 88, 322 58 C 302 30, 276 28, 262 42 L 246 52"/>
+              <path d="M236 44 L 246 52" stroke-width="2"/>
+              <path d="M392 100 C 404 118, 404 150, 392 168" stroke-width="1.4" opacity=".6"/>
+              <!-- ドリッパー -->
+              <ellipse cx="200" cy="134" rx="94" ry="14"/>
+              <path d="M106 136 L 172 250 M 294 136 L 228 250"/>
+              <path d="M150 146 L 186 236 M 200 150 L 200 238 M 250 146 L 214 236" stroke-width="1.2" opacity=".55"/>
+              <path d="M166 250 L 234 250 L 232 264 L 168 264 Z"/>
+              <path d="M292 150 C 330 150, 336 196, 300 204" />
+              <!-- サーバー -->
+              <path d="M146 286 L 254 286"/>
+              <path d="M150 292 C 112 318, 104 372, 116 420 C 124 452, 150 466, 200 466 C 250 466, 276 452, 284 420 C 296 372, 288 318, 250 292"/>
+              <path d="M150 286 L 150 292 M 250 286 L 250 292"/>
+              <path d="M286 330 C 330 326, 336 404, 280 408"/>
+              <path d="M128 330 C 124 352, 124 372, 128 392" stroke-width="1.2" opacity=".5"/>
+              <!-- 秤 -->
+              <path d="M84 476 L 320 476 L 316 510 L 88 510 Z"/>
+              <rect x="198" y="484" width="104" height="20" rx="3" stroke-width="1.6"/>
+            </g>
+            <text class="lcd" x="250" y="499" text-anchor="middle"><tspan class="lcd-t">3:00</tspan>　<tspan class="lcd-g">240g</tspan></text>
+          </svg>
+        </figure>
+        <ol class="steps">
+          <li data-from="0"><b>0:00</b><span><strong>蒸らし</strong>粉全体に湯を含ませて、30秒待つ。粉がふくらみ、香りが立つ。</span><em>20g</em></li>
+          <li data-from="30"><b>0:30</b><span><strong>一投目</strong>中心から「の」の字に、細く注ぐ。</span><em>100g</em></li>
+          <li data-from="70"><b>1:10</b><span><strong>二投目</strong>粉の面が下がりきる前に、もう一度。</span><em>180g</em></li>
+          <li data-from="110"><b>1:50</b><span><strong>三投目</strong>さらに細く、静かに。</span><em>240g</em></li>
+          <li data-from="150"><b>3:00</b><span><strong>落ちきる</strong>カップ一杯、約240ml。</span><em>完成</em></li>
+        </ol>
       </div>
-      <div class="hero-visual">
-        <!-- 写真を差し替える際は src・alt・width・height を更新。トリミング位置はCSSで調整。 -->
-        <img src="images/hero-coffee.webp" alt="木のテーブルに置かれた陶器のカップから珈琲の湯気が立ち上り、そばに焙煎豆が散らばっている" width="1672" height="941" fetchpriority="high">
-      </div>
-    </section>
-    <section class="wrap concept section" id="concept" aria-labelledby="concept-title">
-      <div class="concept-visual">
-        <!-- 推奨構図は横長。写真に合わせて alt と実寸も更新。 -->
-        <img src="images/concept-beans.webp" alt="斜めから光が差す木のテーブルに広がる、つやのある焙煎豆" width="1402" height="1122" loading="lazy" decoding="async">
-      </div>
-      <div class="concept-copy">
-        <p class="eyebrow">CONCEPT</p>
-        <h2 id="concept-title">日々のあいだに、<br>凪のひととき。</h2>
-        <p>湯を注ぐと、焙煎した豆の香りがゆっくりと立ち上ります。ご注文をいただいてから淹れる一杯に、珈琲の余韻を引き立てる季節の焼き菓子を。</p>
-        <p>本を開く朝も、誰かと話したい午後も。木のぬくもりのある店内で、自分のペースでお過ごしください。</p>
-      </div>
-    </section>
-    <section class="menu section" id="menu" aria-labelledby="menu-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">MENU</p>
-          <h2 id="menu-title">お品書き</h2>
-        </div>
-        <div class="menu-grid">
-          <div class="menu-list">
-            <h3>珈琲 <span>COFFEE</span></h3>
-            <dl>
-              <div><dt>凪ブレンド</dt><dd class="price">¥580</dd><dd>カカオの香ばしさと、丸みのある余韻。</dd></div>
-              <div><dt>季節のシングルオリジン</dt><dd class="price">¥680</dd><dd>季節ごとに選ぶ、産地の個性が伝わる一杯。</dd></div>
-              <div><dt>カフェラテ</dt><dd class="price">¥650</dd><dd>エスプレッソに、なめらかなミルクを重ねて。</dd></div>
-            </dl>
+    </div>
+  </section>
+
+  <!-- 焙煎の帯：色だけで、浅煎りから深煎りへ -->
+  <div class="roast" data-tone="kraft" data-name="焙煎" aria-labelledby="roast-title" role="region">
+    <h2 class="roast-title" id="roast-title">豆は、店の奥で<br>毎朝焙煎しています。</h2>
+    <p class="roast-lead">焙煎の時間が長いほど、豆の色は深くなり、<br>酸味がやわらいで、苦味とコクが増していきます。</p>
+    <ol class="roast-scale">
+      <li class="r1"><i class="bean" aria-hidden="true"></i><span>浅煎り</span><p>果実のような、明るい酸味。</p></li>
+      <li class="r2"><i class="bean" aria-hidden="true"></i><span>中煎り</span><p>甘さと酸味が、つりあう。</p></li>
+      <li class="r3 is-ours"><i class="bean" aria-hidden="true"></i><span>中深煎り</span><p><b>凪ブレンドは、ここ。</b>カカオの香ばしさと、丸い余韻。</p></li>
+      <li class="r4"><i class="bean" aria-hidden="true"></i><span>深煎り</span><p>しっかりとした苦味と、コク。</p></li>
+    </ol>
+  </div>
+
+  <section class="menu" id="menu" data-tone="espresso" data-name="いただく" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <p class="eyebrow">MENU</p>
+      <h2 id="menu-title">お品書き</h2>
+    </div>
+    <div class="menu-cols">
+      <div class="menu-list">
+        <h3>珈琲<span>COFFEE</span></h3>
+        <dl>
+          <div class="item is-sign">
+            <dt>凪ブレンド</dt><dd class="price">¥580</dd>
+            <dd class="desc">カカオの香ばしさと、丸みのある余韻。</dd>
+            <dd class="taste"><span>酸味<i style="--v:2"></i><b class="sr">2</b></span><span>苦味<i style="--v:3"></i><b class="sr">3</b></span><span>コク<i style="--v:4"></i><b class="sr">4</b></span><small>（5段階）</small></dd>
           </div>
-          <div class="menu-list">
-            <h3>焼き菓子 <span>BAKED GOODS</span></h3>
-            <dl>
-              <div><dt>バスクチーズケーキ</dt><dd class="price">¥620</dd><dd>香ばしい焼き目と、とろりとした口どけ。</dd></div>
-              <div><dt>発酵バターのスコーン</dt><dd class="price">¥380</dd><dd>さっくり焼き上げた生地に、季節のジャムを添えて。</dd></div>
-              <div><dt>レモンケーキ</dt><dd class="price">¥450</dd><dd>レモンの香りが広がる、しっとりとした生地。</dd></div>
-            </dl>
-          </div>
-        </div>
-        <div class="menu-end">
-          <p class="menu-note">価格は税込です。</p>
-          <a class="text-link" href="#shop">営業時間・アクセス <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="shop section" id="shop" aria-labelledby="shop-title">
-      <div class="wrap shop-layout">
-        <div class="shop-heading">
-          <p class="eyebrow">SHOP INFORMATION</p>
-          <h2 id="shop-title">営業時間・<wbr><span>アクセス</span></h2>
-          <p class="demo">架空店舗のデモサイトです。実際の店舗はありません。</p>
-        </div>
-        <dl class="shop-details">
-          <div><dt>店名</dt><dd>NAGI COFFEE（ナギ コーヒー）</dd></div>
-          <div><dt>所在地</dt><dd>東京都 凪町 1-2-3（架空の住所）</dd></div>
-          <div><dt>営業時間</dt><dd>10:00〜18:00（L.O. 17:30）</dd></div>
-          <div><dt>定休日</dt><dd>水曜日</dd></div>
+          <div class="item"><dt>季節のシングルオリジン</dt><dd class="price">¥680</dd><dd class="desc">季節ごとに選ぶ、産地の個性が伝わる一杯。</dd></div>
+          <div class="item"><dt>カフェラテ</dt><dd class="price">¥650</dd><dd class="desc">エスプレッソに、なめらかなミルクを重ねて。</dd></div>
         </dl>
       </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <span class="brand">NAGI<span> COFFEE</span></span>
-    <small>架空店舗のデモサイト</small>
-    <a href="#top">ページ上部へ</a>
-  </footer>
+      <div class="menu-list">
+        <h3>焼き菓子<span>BAKED GOODS</span></h3>
+        <dl>
+          <div class="item"><dt>バスクチーズケーキ</dt><dd class="price">¥620</dd><dd class="desc">香ばしい焼き目と、とろりとした口どけ。</dd></div>
+          <div class="item"><dt>発酵バターのスコーン</dt><dd class="price">¥380</dd><dd class="desc">さっくり焼き上げた生地に、季節のジャムを添えて。</dd></div>
+          <div class="item"><dt>レモンケーキ</dt><dd class="price">¥450</dd><dd class="desc">レモンの香りが広がる、しっとりとした生地。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="menu-note">価格は税込です。焼き菓子は、なくなり次第終わります。</p>
+  </section>
+
+  <section class="shop" id="shop" data-tone="espresso" data-name="ごゆっくり" aria-labelledby="shop-title">
+    <div class="shop-info">
+      <p class="eyebrow">SHOP</p>
+      <h2 id="shop-title">営業時間と、地図</h2>
+      <dl>
+        <div><dt>営業時間</dt><dd>10:00 – 18:00<small>（ラストオーダー 17:30）</small></dd></div>
+        <div><dt>定休日</dt><dd>水曜日</dd></div>
+        <div><dt>所在地</dt><dd>東京都 凪町 1-2-3<small>（架空の住所）</small></dd></div>
+        <div><dt>席</dt><dd>カウンター6席・テーブル8席</dd></div>
+      </dl>
+    </div>
+    <figure class="map">
+      <svg viewBox="0 0 520 380" role="img" aria-labelledby="map-cap" focusable="false">
+        <defs><filter id="ink2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs>
+        <g filter="url(#ink2)" fill="none" stroke="#e9dcc8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 川 -->
+          <path d="M-10 300 C 90 280, 150 330, 250 306 S 420 276, 530 300" stroke-width="1.4" opacity=".6"/>
+          <path d="M-10 322 C 90 302, 150 352, 250 328 S 420 298, 530 322" stroke-width="1.4" opacity=".6"/>
+          <!-- 線路 -->
+          <path d="M-10 70 L 530 70" stroke-width="1.4"/>
+          <path d="M-10 76 L 530 76" stroke-width="1.4"/>
+          <path d="M20 66 L 20 80 M 60 66 L 60 80 M 100 66 L 100 80 M 140 66 L 140 80 M 300 66 L 300 80 M 340 66 L 340 80 M 380 66 L 380 80 M 420 66 L 420 80 M 460 66 L 460 80 M 500 66 L 500 80" stroke-width="1" opacity=".7"/>
+          <!-- 道 -->
+          <path d="M-10 160 L 530 160" stroke-width="1.2" opacity=".55"/>
+          <path d="M210 80 L 210 300" stroke-width="1.2" opacity=".55"/>
+          <path d="M380 80 L 380 300" stroke-width="1.2" opacity=".55"/>
+          <path d="M210 230 L 380 230" stroke-width="1.2" opacity=".55"/>
+          <!-- 駅 -->
+          <rect x="170" y="46" width="90" height="54" rx="4" stroke-width="1.6"/>
+        </g>
+        <!-- 道順（見えたら駅から店まで描かれる） -->
+        <path class="route" d="M215 100 L 215 225 L 318 225" fill="none" stroke="#d7a46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+        <circle class="pin" cx="332" cy="225" r="11" fill="#d7a46a"/>
+        <circle cx="332" cy="225" r="4" fill="#1b120d"/>
+        <g font-family="Shippori Mincho B1, serif" fill="#f1e7d8">
+          <text x="215" y="79" text-anchor="middle" font-size="15">凪町駅</text>
+          <text x="350" y="214" font-size="16" fill="#f1d3a8">NAGI COFFEE</text>
+          <text x="226" y="180" font-size="13" fill="#d7a46a">徒歩3分</text>
+          <text x="440" y="296" font-size="12" opacity=".75">凪川</text>
+        </g>
+      </svg>
+      <figcaption id="map-cap">凪町駅の改札を出て南へ、<wbr>二つ目の角を左。<wbr>徒歩3分です。<small>※架空の地図です。</small></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="logo"><i class="mark" aria-hidden="true"></i>NAGI COFFEE</p>
+  <p class="notice">架空のカフェの制作サンプルです。実際の店舗はありません。写真はAIで生成したイメージです。</p>
+  <p class="foot-back"><a href="../../index.html#case-cafe">制作事例に戻る</a></p>
+</footer>
+
+<script src="site.js" defer></script>
 </body>
 </html>

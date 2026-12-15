@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月乃庵｜月の出を、待つ宿。※架空の宿</title>
+<meta name="description" content="架空の宿「月乃庵」の制作サンプル。ひと晩とひと朝の移ろいを、時刻の順にご案内するページです。写真はAIによる生成画像です。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10162a">
+<script>
+  // 障子の幕は、動きを減らす設定でなく、このタブで初めて開いたときだけ
+  (function (d) {
+    d.documentElement.classList.add('js');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false; try { seen = sessionStorage.getItem('tsuki-shoji') === '1'; } catch (e) {}
+    if (!still) d.documentElement.classList.add('motion');
+    // ページ内の場所を指定して開いたときは、幕を出さずにそこへ
+    if (!still && !seen && !location.hash) {
+      d.documentElement.classList.add('intro');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    }
+  })(document);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/web/p04-onsen.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="assets/web/p04-onsen-sp.webp" media="(max-width:760px)">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<!-- 障子の幕（装飾）：開くと月が見える。読み上げ対象外 -->
+<div class="shoji" aria-hidden="true">
+  <div class="shoji-panel shoji-l"><i class="paper"></i><i class="kumiko"></i><i class="koshi"></i><i class="hikite"></i></div>
+  <div class="shoji-panel shoji-r"><i class="paper"></i><i class="kumiko"></i><i class="koshi"></i><i class="hikite"></i></div>
+  <p class="shoji-cap"><span>月乃庵</span>障子をあけると、月。</p>
+</div>
+
+<header class="head">
+  <a class="logo" href="#top">月乃庵</a>
+  <nav class="nav" aria-label="ページ内">
+    <ul>
+      <li><a href="#rooms">客室</a></li>
+      <li><a href="#garden">庭</a></li>
+      <li><a href="#dining">料理</a></li>
+      <li><a href="#onsen">湯</a></li>
+      <li class="nav-stay"><a href="#stay">ご案内</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- 一日の時計（装飾）：ページの終わりで、月の出から次の月の出まで一周する -->
+<div class="dial" aria-hidden="true">
+  <svg viewBox="0 0 48 48" width="48" height="48"><circle class="dial-ring" cx="24" cy="24" r="20"/><circle class="dial-trail" cx="24" cy="24" r="20" pathLength="100"/><line class="dial-tick" x1="24" y1="1" x2="24" y2="7"/><g class="dial-hand"><circle class="dial-moon" cx="24" cy="4" r="3.6"/></g></svg>
+  <p><b class="dial-time">午後八時</b><span class="dial-name">月の出</span></p>
+</div>
+
+<main id="main">
+  <section class="fv" id="top" data-tone="dark" data-hour="20" data-time="午後八時" data-name="月の出" aria-labelledby="fv-name">
+    <picture class="fv-photo">
+      <source media="(max-width:760px)" srcset="assets/web/p04-onsen-sp.webp" width="560" height="941">
+      <img src="assets/web/p04-onsen.webp" width="1672" height="941" fetchpriority="high" alt="月明かりの下、湯気の立つ檜の露天風呂。左に灯籠が灯っている（AI生成画像）">
+    </picture>
+    <div class="fv-title">
+      <h1 id="fv-name">月乃庵</h1>
+      <p class="fv-copy">月の出を、待つ宿。</p>
+    </div>
+    <p class="fv-when"><span>午後八時</span><span>月の出</span></p>
+    <div class="fv-foot">
+      <p class="fv-lead"><span class="nw">客室、庭、会席、湯。</span><span class="nw">ひと晩とひと朝の移ろいを、</span><span class="nw">時刻の順にご案内します。</span></p>
+      <a class="btn" href="#prologue">ひと晩を、たどる</a>
+    </div>
+    <p class="notice"><span class="nw">※架空の宿です。</span><span class="nw">写真はAIによる生成画像です</span><span class="nw">（制作サンプル・ご予約はできません）</span></p>
+  </section>
+
+  <section class="prologue" id="prologue" data-tone="dark" data-hour="22" data-time="午後十時" data-name="夜更け" aria-labelledby="pro-title">
+    <div class="pro-v">
+      <h2 id="pro-title">ここでは、<br>時計をはずして。</h2>
+      <p>朝の光で、目をさまし<br>雨あがりの庭を、歩き<br>山と川の膳を、いただき<br>また、月の出を待つ。</p>
+    </div>
+    <p class="pro-note">月乃庵のひと晩とひと朝を、<br class="sp">時刻の順にご案内します。</p>
+  </section>
+
+  <div class="band band-dawn" data-tone="dark" data-hour="29" data-time="午前五時" data-name="夜明け" aria-hidden="true">
+    <p class="band-when"><span>午前五時</span><span>夜明け</span></p>
+  </div>
+
+  <section class="sec rooms" id="rooms" data-tone="light" data-hour="31" data-time="午前七時" data-name="目覚め" aria-labelledby="rooms-title">
+    <div class="sec-v">
+      <p class="when"><span>午前七時</span><span>目覚め</span></p>
+      <h2 id="rooms-title">客室</h2>
+      <p class="catch">障子越しの光で、<br>目をさます。</p>
+    </div>
+    <figure class="rooms-photo reveal-shoji">
+      <img src="assets/web/p01-room.webp" width="1672" height="941" loading="lazy" decoding="async" alt="障子越しの朝の光が畳に落ちる和室。開いた障子の先に、苔の中庭が見える（AI生成画像）">
+      <span class="door door-l" aria-hidden="true"></span><span class="door door-r" aria-hidden="true"></span>
+    </figure>
+    <div class="sec-body">
+      <p>客室は七つだけ。どの部屋も庭に面していて、障子をあけると縁側と苔の庭がつづきます。</p>
+      <p>テレビは置いていません。朝は、障子の格子が畳に落とす影で、時刻を知ってください。</p>
+      <figure class="detail rooms-detail">
+        <img src="assets/web/d-room-toko.webp" width="350" height="467" loading="lazy" decoding="async" alt="床の間の白い一輪挿し（AI生成画像）">
+        <figcaption>床の間には、その朝の花をひと枝。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="garden" id="garden" data-tone="light" data-hour="34" data-time="午前十時" data-name="雨あがり" aria-labelledby="garden-title">
+    <div class="garden-track">
+    <div class="garden-stage">
+      <div class="garden-wall">
+        <div class="sec-v garden-v">
+          <p class="when"><span>午前十時</span><span>雨あがり</span></p>
+          <h2 id="garden-title">庭</h2>
+          <p class="catch">雨のあとが、<br>いちばん美しい。</p>
+        </div>
+        <p class="garden-lead">円窓（まるまど）の向こうに、<br>苔と飛び石の庭。</p>
+      </div>
+      <div class="garden-window">
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/web/p02-garden-sp.webp" width="560" height="941">
+          <img src="assets/web/p02-garden.webp" width="1672" height="941" loading="lazy" decoding="async" alt="雨あがりの苔庭。濡れた飛び石が池のほとりまでつづき、縁側のある建物が木々に囲まれている（AI生成画像）">
+        </picture>
+        <span class="garden-ring" aria-hidden="true"></span>
+      </div>
+    </div>
+    </div>
+    <div class="garden-after">
+      <figure class="detail garden-detail">
+        <img src="assets/web/d-room-engawa.webp" width="600" height="520" loading="lazy" decoding="async" alt="客室の開いた障子の先に見える、苔の中庭（AI生成画像）">
+        <figcaption>客室の障子をあければ、すぐ庭です。</figcaption>
+      </figure>
+      <div class="sec-body">
+        <p>飛び石は、雨にぬれると色が深くなります。お部屋に番傘と下駄をご用意しています。</p>
+        <p>縁側には、いつ座っていただいても構いません。池に落ちる雫の音が、いちばんよく聞こえる場所です。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band band-dusk" data-tone="light" data-hour="41" data-time="午後五時" data-name="日暮れ" aria-hidden="true">
+    <p class="band-when"><span>午後五時</span><span>日暮れ</span></p>
+  </div>
+
+  <section class="sec dining" id="dining" data-tone="lacquer" data-hour="42.5" data-time="午後六時半" data-name="夕餉" aria-labelledby="dining-title">
+    <div class="sec-v">
+      <p class="when"><span>午後六時半</span><span>夕餉</span></p>
+      <h2 id="dining-title">お料理</h2>
+      <p class="catch">その日の山と川を、<br>八寸に。</p>
+    </div>
+    <figure class="dining-photo plx">
+      <img src="assets/web/p03-kaiseki.webp" width="1672" height="941" loading="lazy" decoding="async" alt="黒い折敷に盛られた八寸。鮎の塩焼き、出汁巻き、酢蓮根、ほおずき、空豆（AI生成画像）">
+    </figure>
+    <div class="menu">
+      <h3>お品書き<small>（一例）</small></h3>
+      <ol>
+        <li style="--i:0"><b>先付</b><span><span class="nw">胡麻豆腐</span>　<span class="nw">山葵</span></span></li>
+        <li style="--i:1"><b>八寸</b><span><span class="nw">鮎の塩焼き</span>　<span class="nw">出汁巻き</span>　<span class="nw">酢蓮根</span>　<span class="nw">ほおずき</span></span></li>
+        <li style="--i:2"><b>椀物</b><span><span class="nw">季節の真丈</span></span></li>
+        <li style="--i:3"><b>焼物</b><span><span class="nw">炭火の焼き物</span></span></li>
+        <li style="--i:4"><b>炊合せ</b><span><span class="nw">旬の野菜</span></span></li>
+        <li style="--i:5"><b>御飯</b><span><span class="nw">土鍋炊き</span>　<span class="nw">香の物</span></span></li>
+        <li style="--i:6"><b>水菓子</b><span><span class="nw">季節の果物</span></span></li>
+      </ol>
+    </div>
+    <figure class="detail dining-detail">
+      <img src="assets/web/d-kai.webp" width="660" height="381" loading="lazy" decoding="async" alt="ほおずき、出汁巻き、酢蓮根の寄り（AI生成画像）">
+      <figcaption>夕餉は、お部屋で。器は近くの窯のものです。</figcaption>
+    </figure>
+  </section>
+
+  <div class="band band-night" data-tone="lacquer" data-hour="43.5" data-time="午後七時半" data-name="宵" aria-hidden="true">
+    <p class="band-when"><span>午後七時半</span><span>宵</span></p>
+  </div>
+
+  <section class="sec onsen" id="onsen" data-tone="dark" data-hour="44" data-time="午後八時" data-name="月の出" aria-labelledby="onsen-title">
+    <div class="sec-v">
+      <p class="when"><span>午後八時</span><span>月の出</span></p>
+      <h2 id="onsen-title">湯</h2>
+      <p class="catch">月が、<br>湯に落ちるまで。</p>
+    </div>
+    <figure class="onsen-photo plx">
+      <img src="assets/web/d-onsen-moon.webp" width="972" height="700" loading="lazy" decoding="async" alt="満月と湯けむり。檜の湯船に湯が注いでいる（AI生成画像）">
+    </figure>
+    <div class="sec-body">
+      <p>檜の露天風呂は、夜どおしお入りいただけます。灯籠のあかりだけを残して、月の出を待つ。</p>
+      <p>湯けむりの向こうで月がのぼり、やがて湯の面に映ります。ひと晩の終わりで、また始まりです。</p>
+    </div>
+  </section>
+
+  <section class="stay" id="stay" data-tone="dark" data-hour="44" data-time="午後八時" data-name="月の出" aria-labelledby="stay-title">
+    <h2 id="stay-title">ご滞在のご案内</h2>
+    <dl class="stay-list">
+      <div><dt>客室</dt><dd>全七室。すべて庭に面した和室です。</dd></div>
+      <div><dt>お食事</dt><dd>夕餉と朝餉は、お部屋でお出しします。</dd></div>
+      <div><dt>湯</dt><dd>檜の露天風呂。夜どおしお入りいただけます。</dd></div>
+      <div><dt>時刻</dt><dd>ご到着は午後三時から。ご出発は午前十一時まで。</dd></div>
+    </dl>
+    <details class="reserve">
+      <summary>ご予約について</summary>
+      <p>月乃庵は、Web制作のサンプルとしてつくった架空の宿です。ご予約・お問い合わせはお受けしていません。</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot" data-tone="dark" data-hour="44" data-time="午後八時" data-name="月の出">
+  <p class="foot-logo">月乃庵</p>
+  <p class="notice"><span class="nw">※架空の宿です。</span><span class="nw">写真はAIによる生成画像です</span><span class="nw">（制作サンプル・ご予約はできません）</span></p>
+  <p class="foot-back"><a href="../../index.html#case-yado">制作事例に戻る</a></p>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
