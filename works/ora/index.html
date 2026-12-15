@@ -6,6 +6,13 @@
 <title>初回体験2,000円｜マシンピラティス Studio ORA 四条烏丸</title>
 <meta name="description" content="京都・四条烏丸のマシンピラティススタジオ。1クラス3名までの少人数制。初回体験50分2,000円、手ぶらで参加できます。">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="初回体験2,000円｜マシンピラティス Studio ORA 四条烏丸">
+<meta property="og:description" content="1クラス3名までの少人数制。姿勢のくせを見てから、あなたの体に合わせて動きます。初回体験50分2,000円、手ぶらでOK。">
+<meta property="og:image" content="https://rent3150.github.io/portfolio/works/ora/img/fv.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f5b58'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23f8f4ec' font-family='serif'%3EO%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -69,7 +76,7 @@
       <div class="reason-text">
         <p class="num">03</p>
         <h3>仕事帰りに、手ぶらで</h3>
-        <p>ウェア・タオル・靴下の貸し出しは無料。四条烏丸駅から徒歩3分、最終枠は21:00からです。</p>
+        <p>ウェア・タオル・靴下の貸し出しは無料。四条烏丸駅から<span class="nw">徒歩3分</span>。平日は21:00からの枠もあります。</p>
       </div>
     </li>
   </ol>
@@ -131,7 +138,7 @@
   <a class="btn btn-light" href="#reserve" aria-describedby="demo-note">空き枠を見て予約する</a>
   <p id="demo-note" class="demo-note">※ 制作サンプルのため、予約機能はありません。</p>
   <dl class="access">
-    <div><dt>場所</dt><dd>京都市下京区（架空）｜四条烏丸駅から徒歩3分</dd></div>
+    <div><dt>場所</dt><dd>京都市下京区（架空）｜四条烏丸駅から<span class="nw">徒歩3分</span></dd></div>
     <div><dt>営業</dt><dd>平日 7:00〜22:00／土日 9:00〜18:00</dd></div>
   </dl>
 </section>
@@ -149,12 +156,13 @@
 (() => {
   // スマホの固定ボタン
   const sticky = document.querySelector('.sticky-cta');
-  // 最初の画面のボタンを通り過ぎてから出し、最後の申込欄が見えたら隠す
+  // 最初の画面のボタンが見えていないときに出し（小さいスマホでボタンが画面外の場合も含む）、最後の申込欄が見えたら隠す
   const fvBtn = document.querySelector('.fv .btn'), reserve = document.querySelector('#reserve');
   const update = () => {
-    const passed = fvBtn.getBoundingClientRect().bottom < 0;
+    const r = fvBtn.getBoundingClientRect();
+    const fvBtnVisible = r.top >= 0 && r.bottom <= innerHeight; // 一部だけ見えている状態は「見えていない」扱い
     const atEnd = reserve.getBoundingClientRect().top < innerHeight;
-    sticky.classList.toggle('show', passed && !atEnd);
+    sticky.classList.toggle('show', !fvBtnVisible && !atEnd);
   };
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);

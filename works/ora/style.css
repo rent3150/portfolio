@@ -164,11 +164,16 @@ section:not(.fv){padding:clamp(72px,10vw,128px) clamp(16px,5vw,72px)}
   .fv-offer{margin:20px 0}
   .btn{width:100%}
   .worry-list,.flow-list{grid-template-columns:1fr}
-  .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;text-align:center;padding:15px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .35s var(--ease)}
-  .sticky-cta.show{transform:none}
+  .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;text-align:center;padding:15px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);transform:translateY(140%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+  .sticky-cta.show{transform:none;visibility:visible;transition:transform .35s var(--ease)}
   .head-cta{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
 }
+
+/* 独立QA（2026-12-15）の指摘への対応 */
+.reserve :focus-visible{outline-color:var(--bone)}
+.nw{white-space:nowrap}
+.fv-lead{text-wrap:pretty}
