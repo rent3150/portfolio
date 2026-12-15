@@ -177,3 +177,61 @@ section:not(.fv){padding:clamp(72px,10vw,128px) clamp(16px,5vw,72px)}
 .reserve :focus-visible{outline-color:var(--bone)}
 .nw{white-space:nowrap}
 .fv-lead{text-wrap:pretty}
+
+/* ===== 文字と写真の工夫（見本帳 lab/2026-12-15-type-photo-specimen の T・P 番号） ===== */
+:root{--serif-en:"Cormorant Garamond",serif;--hand:"Klee One",cursive}
+
+/* T09：大きな見出しは字間を詰める */
+.fv-title{letter-spacing:-.01em;line-height:1.2}
+
+/* T10：値段の数字を細い欧文書体で大きく */
+.offer-price .yen{font-family:var(--serif-en);font-weight:500;font-size:3.6rem;letter-spacing:0}
+.plan-price{font-family:var(--serif-en);font-weight:500;font-size:2.9rem;letter-spacing:0}
+.plan-price span{font-family:var(--gothic);font-size:.85rem}
+.reserve-offer b{font-family:var(--serif-en);font-weight:500;font-size:2.1rem;letter-spacing:0}
+
+/* T04：写真の上に、ぼかした丸と文字 */
+.badge{position:absolute;left:18px;bottom:18px;width:122px;height:122px;display:grid;place-content:center;text-align:center;border-radius:50%;
+  background:radial-gradient(circle,rgba(248,244,236,.9) 0 55%,rgba(248,244,236,.55) 67%,rgba(248,244,236,0) 72%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.badge span{font-family:var(--mincho);font-size:.8rem;line-height:1.35;color:var(--teal-deep)}
+.badge b{font-family:var(--serif-en);font-weight:500;font-size:2.4rem;line-height:1;color:var(--teal)}
+
+/* T02：見出しに英字の斜体を添える（線の飾りの代わり） */
+.sec-title::before{content:attr(data-en);width:auto;height:auto;background:none;margin-bottom:6px;font-family:var(--serif-en);font-style:italic;font-weight:400;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1;letter-spacing:.02em;color:var(--teal)}
+.flow .sec-title::before{background:none;color:#9fd0c9}
+
+/* T05：理由の番号を、輪郭だけの大きな数字に */
+.num{font-family:var(--serif-en);font-style:italic;font-weight:400;font-size:5.4rem;line-height:.9;color:transparent;-webkit-text-stroke:1px var(--teal);opacity:.7}
+
+/* 写真の形を、理由ごとに変える */
+/* P01＋P07：角を大きく丸め、砂色の面にずらして置く */
+.reason:nth-child(1) .photo{border-radius:36px;overflow:visible;background:none}
+.reason:nth-child(1) .photo::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border-radius:36px;background:var(--sand)}
+.reason:nth-child(1) .photo img{position:relative;border-radius:36px}
+/* P05：やわらかい有機的な形（ゆっくり形が変わる） */
+.reason:nth-child(2) .photo{aspect-ratio:1;max-width:460px;justify-self:center;width:100%;border-radius:58% 42% 47% 53% / 52% 46% 54% 48%}
+@media (prefers-reduced-motion:no-preference){.reason:nth-child(2) .photo{animation:morph 14s ease-in-out infinite alternate}}
+@keyframes morph{to{border-radius:42% 58% 55% 45% / 46% 56% 44% 54%}}
+/* P02：円形と細い輪 */
+.reason:nth-child(3) .photo{aspect-ratio:1;max-width:420px;justify-self:center;width:100%;border-radius:50%;overflow:visible;background:none}
+.reason:nth-child(3) .photo img{border-radius:50%}
+.reason:nth-child(3) .photo::after{content:"";position:absolute;inset:-14px;border:1px solid var(--teal);border-radius:50%;opacity:.45}
+
+/* 悩みのカードも角を丸く */
+.worry-list li,.voice-list li{border-radius:20px}
+.plan{border-radius:18px}
+
+/* T07：手書き風の添え書き（1か所だけ） */
+.plan.featured .plan-name{position:relative}
+.hand{position:absolute;right:-4px;top:-6px;font-family:var(--hand);font-weight:600;font-size:.9rem;color:#b4572e;transform:rotate(-6deg);white-space:nowrap}
+
+@media (max-width:640px){
+  .badge{left:auto;right:12px;bottom:12px;width:96px;height:96px}
+  .badge span{font-size:.7rem}
+  .badge b{font-size:1.9rem}
+  .offer-price .yen{font-size:3.1rem}
+  .num{font-size:4.4rem}
+  .reason:nth-child(1) .photo::before{transform:translate(10px,10px)}
+  .reason:nth-child(2) .photo,.reason:nth-child(3) .photo{max-width:320px}
+}
