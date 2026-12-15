@@ -54,3 +54,26 @@ a { color: inherit; }
   /* 修正前：PC由来の固定幅が残り、予約リンクが帯の外に出る。 */
   .booking-row { width: 680px; }
 }
+
+/* ===== 文字と写真の工夫（見本帳 lab/2026-12-15-type-photo-specimen の T・P 番号）。修正前・修正後に同じものを入れ、違いは予約帯の修正だけにする ===== */
+:root { --en: "Cormorant Garamond", Georgia, serif; --hand: "Klee One", cursive; }
+/* T02：英字は斜体の欧文書体に */
+.brand span { font: italic 500 .8rem/1.3 var(--en); letter-spacing: .08em; }
+.details h2::before { display: block; content: attr(data-en); font: italic 400 1rem/1.2 var(--en); color: var(--clay); letter-spacing: .04em; }
+/* T09：大見出しは字間を少し詰め、行間で落ち着かせる */
+.hero h1 { letter-spacing: .02em; line-height: 1.35; }
+/* T07：手書き風の添え書き */
+.hand { display: inline-block; margin-top: .9rem; font: 600 .95rem/1.4 var(--hand); color: var(--clay); transform: rotate(-3deg); }
+/* P01：絵を紙の作品として置く（角を丸め、やわらかい影） */
+.art { border-radius: 20px; box-shadow: 0 30px 60px -34px rgba(70, 48, 28, .45), 0 2px 6px rgba(70, 48, 28, .08); }
+/* T04：絵の上に、ぼかした丸と文字 */
+.art-badge { position: absolute; left: 4%; bottom: 7%; width: 118px; height: 118px; display: grid; place-content: center; text-align: center; border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 243, 235, .92) 0 55%, rgba(247, 243, 235, .55) 67%, rgba(247, 243, 235, 0) 72%);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--green); font: 600 .72rem/1.3 var(--serif); letter-spacing: .08em; }
+.art-badge b { display: block; font: 500 2.5rem/1 var(--en); font-variant-numeric: lining-nums; color: var(--clay); letter-spacing: 0; }
+@media (max-width: 45rem) {
+  .art { border-radius: 14px; }
+  .art-badge { width: 92px; height: 92px; font-size: .62rem; }
+  .art-badge b { font-size: 1.9rem; }
+  .hand { margin-top: .6rem; font-size: .88rem; }
+}
