@@ -23,7 +23,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="preload" as="image" href="assets/web/p04-onsen.webp" media="(min-width:761px)">
 <link rel="preload" as="image" href="assets/web/p04-onsen-sp.webp" media="(max-width:760px)">
 <link rel="stylesheet" href="site.css">
@@ -76,6 +76,7 @@
   </section>
 
   <section class="prologue" id="prologue" data-tone="dark" data-hour="22" data-time="午後十時" data-name="夜更け" aria-labelledby="pro-title">
+    <span class="pro-moon" aria-hidden="true">月</span>
     <div class="pro-v">
       <h2 id="pro-title">ここでは、<br>時計をはずして。</h2>
       <p>朝の光で、目をさまし<br>雨あがりの庭を、歩き<br>山と川の膳を、いただき<br>また、月の出を待つ。</p>
@@ -150,7 +151,8 @@
       <p class="catch">その日の山と川を、<br>八寸に。</p>
     </div>
     <figure class="dining-photo plx">
-      <img src="assets/web/p03-kaiseki.webp" width="1672" height="941" loading="lazy" decoding="async" alt="黒い折敷に盛られた八寸。鮎の塩焼き、出汁巻き、酢蓮根、ほおずき、空豆（AI生成画像）">
+      <span class="frame"><img src="assets/web/p03-kaiseki.webp" width="1672" height="941" loading="lazy" decoding="async" alt="黒い折敷に盛られた八寸。鮎の塩焼き、出汁巻き、酢蓮根、ほおずき、空豆（AI生成画像）"></span>
+      <p class="badge"><span>夕餉は<br>お部屋で</span></p>
     </figure>
     <div class="menu">
       <h3>お品書き<small>（一例）</small></h3>
@@ -190,6 +192,7 @@
   </section>
 
   <section class="stay" id="stay" data-tone="dark" data-hour="44" data-time="午後八時" data-name="月の出" aria-labelledby="stay-title">
+    <p class="stay-en" aria-hidden="true">Your stay</p>
     <h2 id="stay-title">ご滞在のご案内</h2>
     <dl class="stay-list">
       <div><dt>客室</dt><dd>全七室。すべて庭に面した和室です。</dd></div>

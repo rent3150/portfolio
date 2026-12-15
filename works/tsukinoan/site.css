@@ -364,3 +364,45 @@ html:not(.motion) .garden-window{clip-path:circle(min(30vmin,190px) at 50% 52%)}
   .door,.shoji{display:none!important}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* ===== 文字と写真の工夫（見本帳 lab/2026-12-15-type-photo-specimen の T・P 番号） ===== */
+
+/* T01＋T05：序の背後に、輪郭だけの大きな「月」 */
+.prologue{position:relative;overflow:clip}
+.pro-moon{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:var(--mincho);font-weight:500;font-size:clamp(320px,42vw,620px);line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(217,171,106,.22);pointer-events:none;user-select:none}
+.pro-v,.pro-note{position:relative}
+
+/* P03：床の間の写真をアーチ形に */
+.rooms-detail img{border-radius:999px 999px 4px 4px;aspect-ratio:350/467}
+
+/* P01：縁側の写真は角を大きく丸め、影をやわらかく */
+.garden-detail img{border-radius:28px;box-shadow:0 30px 50px -34px rgba(40,30,20,.55)}
+
+/* P08：八寸の写真に、金の細い額 */
+.dining-photo{position:relative;overflow:visible;border-radius:4px;outline:1px solid rgba(210,171,108,.5);outline-offset:14px}
+.dining-photo .frame{display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}
+
+/* T04：ぼかした丸の上に文字（漆の色） */
+.badge{position:absolute;left:-26px;bottom:-26px;width:128px;height:128px;display:grid;place-content:center;text-align:center;border-radius:50%;z-index:1;
+  background:radial-gradient(circle,rgba(26,19,16,.9) 0 54%,rgba(26,19,16,.55) 67%,rgba(26,19,16,0) 72%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.badge span{font-family:var(--mincho);font-size:16px;line-height:1.6;letter-spacing:.2em;color:var(--gold)}
+
+/* P09の応用：料理の寄りを、両端の丸い形に */
+.dining-detail img{border-radius:999px}
+
+/* P04：湯の写真の縁を、夜の色に溶かす */
+.onsen-photo img{-webkit-mask:radial-gradient(ellipse 58% 60% at 50% 48%,#000 50%,transparent 100%);mask:radial-gradient(ellipse 58% 60% at 50% 48%,#000 50%,transparent 100%)}
+
+/* T02：ご案内に、英字の斜体を添える */
+.stay-en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1;letter-spacing:.02em;color:rgba(217,171,106,.8);margin-bottom:10px}
+
+@media (max-width:760px){
+  .pro-moon{font-size:96vw;top:40%;-webkit-text-stroke:1px rgba(217,171,106,.14)}
+  .dining-photo{margin-inline:6px;outline-offset:8px}
+  .badge{left:-4px;bottom:-30px;width:108px;height:108px}
+  .badge span{font-size:14px}
+  .garden-detail{margin-inline:0}
+  .onsen-photo img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 80%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 16%,#000 80%,transparent 100%)}
+}
