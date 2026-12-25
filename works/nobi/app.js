@@ -36,6 +36,33 @@
   const bs = $$('.b').map(e => [e, e.className.match(/b-(\w+)/)[1]]); const main = $('main'); let glInk = ['#74061a', '#d50f24', '#fff'];
   const over = () => { let c = glInk, cover = false; if (main._c !== c) { main._c = c; main.style.color = c[0]; main.style.setProperty('--cb', c[1]) } for (const [e, n] of bs) { const r = e.getBoundingClientRect(); if (r.top < 50 && r.bottom > 50) c = INKS[n]; if (r.top <= 0 && r.bottom >= innerHeight) cover = true } tint(c); return cover };
   addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - ly) > 6) { head.classList.toggle('up', y > ly && y > 160); ly = y } const j = $('#jikan').getBoundingClientRect(); shita.classList.toggle('hide', y < 40 ? false : j.top < innerHeight * .8 && j.bottom > innerHeight * .3) }, { passive: true });
+  /* ================= ページ内の移動：行き先の色の面が通りすぎる間に、裏で移る ================= */
+  const maku = document.createElement('div'); maku.className = 'maku'; maku.setAttribute('aria-hidden', 'true'); maku.innerHTML = '<svg><path/></svg><svg><path/></svg>'; document.body.append(maku); let iku = false;
+  const tobu = async (to, id) => {
+    const iti = () => id === 'top' ? 0 : Math.round(to.getBoundingClientRect().top + scrollY), d = iti() - scrollY, h2 = $('h2', to);
+    const tuku = () => { if (id !== 'top') { to.tabIndex = -1; to.focus({ preventScroll: true }) } else document.activeElement?.blur() };
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    if (calm || Math.abs(d) < innerHeight * .7) { scrollTo({ top: iti(), behavior: calm ? 'instant' : 'smooth' }); tuku(); return }
+    iku = true; const s = d > 0 ? 1 : -1, bane = innerWidth < 760 ? 34 : 52, H = innerHeight + bane * 2, c = INKS[(to.className.match(/b-(\w+)/) || [])[1]] || glInk;
+    maku.style.background = id === 'top' ? '#ff9eb3' : getComputedStyle(to).backgroundColor; maku.style.color = c[1];
+    // 面のふちは、ばねの線
+    const u = bane * .62; let p = `M${-u} ${bane / 2}`; for (let x = -u; x < innerWidth + u; x += u) p += `c${u * .3} ${-bane * .62} ${u * 1.5} ${-bane * .62} ${u * 1.5} 0s${-u * .75} ${bane * .56} ${-u * .5} 0`;
+    $$('svg', maku).forEach(v => { v.style.height = bane + 'px'; v.firstChild.setAttribute('d', p) });
+    maku.classList.add('on');
+    const ugoku = (a, b, ms, e) => maku.animate([{ transform: `translateY(${a}px)` }, { transform: `translateY(${b}px)` }], { duration: ms, easing: e, fill: 'forwards' }).finished;
+    try {
+      await ugoku(s * H, 0, 360, 'cubic-bezier(.5,0,.2,1)');
+      scrollTo({ top: iti(), behavior: 'instant' }); tuku();
+      if (h2 && id !== 'top') { io.unobserve(h2); const sp = $$('span', h2); sp.forEach(e => e.style.transition = 'none'); h2.classList.remove('on'); h2.offsetHeight; sp.forEach(e => e.style.transition = '') }
+      await new Promise(r => setTimeout(r, 70)); setTimeout(() => h2?.classList.add('on'), 130);
+      await ugoku(0, -s * H, 460, 'cubic-bezier(.6,0,.25,1)');
+    } finally { maku.classList.remove('on'); maku.getAnimations().forEach(a => a.cancel()); if (id !== 'top') h2?.classList.add('on'); iku = false }
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.hash.slice(1), to = document.getElementById(id) || (id === 'top' && root); if (!to) return; e.preventDefault(); if (!iku) tobu(to, id);
+  });
+
   if (!F) { root.classList.add('nogl'); const f = () => over(); addEventListener('scroll', f, { passive: true }); f(); return }
 
   /* ================= 形（向きの並び） ================= */

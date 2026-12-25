@@ -1,10 +1,13 @@
 :root{--pink:#ff9eb3;--red:#d50f24;--rink:#74061a;--ao:#9eccff;--aoi:#0d30cc;--bink:#0a1c74;--ki:#ffe380;--kink:#5f3300;--mido:#99e6bd;--gink:#04402a;--shiro:#f6f1ee;--ink:#74061a;--g:var(--pink);--pad:clamp(20px,4.4vw,84px);--h:"WDXL Lubrifont JP N","Hiragino Maru Gothic ProN",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}p,dd,summary,.roku span{word-break:auto-phrase;text-wrap:pretty}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--pink)}
+html{-webkit-text-size-adjust:100%;background:var(--pink)}
 body{font:500 clamp(15px,1.1vw,21px)/1.95 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-feature-settings:"palt";letter-spacing:.035em;color:var(--ink);overflow-x:clip}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}ul,ol{list-style:none}
 :focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nb{display:inline-block}
+/* ページ内の移動で通りすぎる面 */
+.maku{position:fixed;z-index:70;left:0;right:0;top:-1px;height:calc(100vh + 2px);visibility:hidden;will-change:transform}.maku.on{visibility:visible}
+.maku svg{position:absolute;left:0;width:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}.maku svg:first-child{top:0;transform:translateY(-50%)}.maku svg:last-child{bottom:0;transform:translateY(50%)}main section:focus{outline:none}
 .skip{position:fixed;left:12px;top:-70px;background:var(--red);color:#fff;padding:8px 18px;z-index:60}.skip:focus{top:12px}
 #cv{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:pan-y}
 /* 見出し：針金のような書体を、縦に引きのばす */
@@ -86,7 +89,7 @@ footer{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(16px,2.4v
  .t-nobi .cta{display:none}#mou{margin-left:0}
 }
 @media (min-aspect-ratio:1/1) and (max-height:520px){.shita{display:none}h2{font-size:clamp(24px,4.6vw,44px)}.t p,.k small{font-size:13px;line-height:1.7}.k small{margin-bottom:.4em}.t-oki,.t-se,.k,.t-hiku,.t-nobi{top:17vh}.k h2{font-size:7vw}.t-atama{bottom:5vh}footer{font-size:10px}.t-bane{bottom:4vh}.t-bane h2{font-size:3.8vw}.yon{display:none}.lead{font-size:22px}header{padding-block:10px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b h2 span,.coil path,header{transition:none}}
+@media (prefers-reduced-motion:reduce){.b h2 span,.coil path,header{transition:none}}
 /* 立体が使えないとき */
 .nogl #cv{display:none}.nogl .s{height:auto!important}.nogl .pin{position:static;height:auto;padding:16vh var(--pad) 8vh}.nogl .t{position:static;opacity:1!important;visibility:visible!important;margin-bottom:7vh}.nogl .kazu,.nogl .hone li::before,.nogl .t-nobi,.nogl .yon{display:none}.nogl .hone li,.nogl .iro li{position:static;opacity:1;transform:none;display:inline-block;margin-right:2em;text-align:left}.nogl footer{position:static;opacity:1}
 .nogl .s-top .pin{min-height:100vh;background:url(img/fv.webp) center/cover;display:flex;align-items:flex-end;padding-bottom:5vh}.nogl .t-top{flex:1;margin:0;display:flex}.nogl .s-se{background:var(--ao);color:var(--bink)}.nogl .s-kata{background:var(--mido);color:var(--gink)}.nogl .s-bane{background:var(--shiro);color:#2a1216}
