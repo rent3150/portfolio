@@ -38,11 +38,17 @@
   addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - ly) > 6) { head.classList.toggle('up', y > ly && y > 160); ly = y } const j = $('#jikan').getBoundingClientRect(); shita.classList.toggle('hide', y < 40 ? false : j.top < innerHeight * .8 && j.bottom > innerHeight * .3) }, { passive: true });
   /* ================= ページ内の移動：行き先の色の面が通りすぎる間に、裏で移る ================= */
   const maku = document.createElement('div'); maku.className = 'maku'; maku.setAttribute('aria-hidden', 'true'); maku.innerHTML = '<svg><path/></svg><svg><path/></svg>'; document.body.append(maku); let iku = false;
+  // スマホのメニュー：上から、ばねのふちの面がおりてくる
+  const menyu = $('#menyu'), hiraku = $('.hiraku');
+  const aku = on => { root.classList.toggle('menyu-on', on); hiraku.setAttribute('aria-expanded', on); hiraku.firstChild.textContent = on ? 'とじる' : 'メニュー'; main.inert = on };
+  hiraku.onclick = () => aku(!root.classList.contains('menyu-on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menyu-on')) { aku(false); hiraku.focus() } });
+  matchMedia('(min-width:861px)').addEventListener('change', e => e.matches && aku(false));
   const tobu = async (to, id) => {
     const iti = () => id === 'top' ? 0 : Math.round(to.getBoundingClientRect().top + scrollY), d = iti() - scrollY, h2 = $('h2', to);
     const tuku = () => { if (id !== 'top') { to.tabIndex = -1; to.focus({ preventScroll: true }) } else document.activeElement?.blur() };
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
-    if (calm || Math.abs(d) < innerHeight * .7) { scrollTo({ top: iti(), behavior: calm ? 'instant' : 'smooth' }); tuku(); return }
+    if (calm || Math.abs(d) < innerHeight * .7) { aku(false); scrollTo({ top: iti(), behavior: calm ? 'instant' : 'smooth' }); tuku(); return }
     iku = true; const s = d > 0 ? 1 : -1, bane = innerWidth < 760 ? 34 : 52, H = innerHeight + bane * 2, c = INKS[(to.className.match(/b-(\w+)/) || [])[1]] || glInk;
     maku.style.background = id === 'top' ? '#ff9eb3' : getComputedStyle(to).backgroundColor; maku.style.color = c[1];
     // 面のふちは、ばねの線
@@ -52,6 +58,7 @@
     const ugoku = (a, b, ms, e) => maku.animate([{ transform: `translateY(${a}px)` }, { transform: `translateY(${b}px)` }], { duration: ms, easing: e, fill: 'forwards' }).finished;
     try {
       await ugoku(s * H, 0, 360, 'cubic-bezier(.5,0,.2,1)');
+      menyu.style.transition = 'none'; aku(false); menyu.offsetHeight; menyu.style.transition = '';
       scrollTo({ top: iti(), behavior: 'instant' }); tuku();
       if (h2 && id !== 'top') { io.unobserve(h2); const sp = $$('span', h2); sp.forEach(e => e.style.transition = 'none'); h2.classList.remove('on'); h2.offsetHeight; sp.forEach(e => e.style.transition = '') }
       await new Promise(r => setTimeout(r, 70)); setTimeout(() => h2?.classList.add('on'), 130);
@@ -85,17 +92,19 @@
   let vw = 1, vh = 1, H = 1, port = false, sec = {}, cams = [], FOV = .21; S.fov = FOV;
   const fit = (cx, cy, w, h, x0, y0, x1, y1, yaw = -.14, pitch = .10) => { const t = 2 * Math.tan(FOV / 2), a = vw / H, k = vh / H; const d = Math.max(w / ((x1 - x0) * t * a), h / ((y1 - y0) * k * t)); return [yaw, pitch, d, cx, cy, (x0 + x1) / 2 - .5, .5 - (y0 + y1) / 2 * k, Math.max(w, h) * .62 + .6] };
   function measure() {
-    vw = innerWidth; vh = innerHeight; const pr = document.createElement('i'); pr.style.cssText = 'position:fixed;height:100lvh;width:0'; document.body.append(pr); H = Math.max(vh, pr.offsetHeight); pr.remove(); port = vw / vh <= 1;
+    vw = innerWidth; vh = innerHeight; const pr = document.createElement('i'); pr.style.cssText = 'position:fixed;height:100lvh;width:0'; document.body.append(pr); H = Math.max(vh, pr.offsetHeight); pr.remove(); port = vw / vh <= 1; root.style.setProperty('--ph', vh + 'px');
+    const tb = $('.t-bane'), ts = $('.t-se'), ta = $('.t-atama'), ib = Math.max(...$$('.iro li').map(e => e.offsetHeight));
     $$('[data-s]').forEach(e => { let y = 0, o = e; while (o) { y += o.offsetTop; o = o.offsetParent } sec[e.dataset.s] = { y, h: e.offsetHeight - (e.dataset.s === 'bane' ? vh : 0) } });
     const P = port, c = {
-      top: P ? fit(.42, 4.95, 6.4, 9.9, .04, .085, .97, .71) : fit(.42, 2.42, 11.0, 5.0, .03, .115, .97, .81),
+      top: P ? fit(.42, 4.95, 6.4, 9.9, .04, .085, .97, Math.min(.71, ($('.t-top').offsetTop - 22) / vh)) : fit(.42, 2.42, 11.0, 5.0, .03, .115, .97, .81),
       line: P ? fit(0, 2.0, 7.4, 4, .02, .3, .98, .85, -.2) : fit(0, 2.2, 13.4, 4, .02, .2, .98, .92, -.22),
       oki: P ? fit(0, 1.9, 6.3, 4.4, .04, .38, .96, .78, -.2) : fit(0, 1.95, 6.8, 4.4, .38, .16, .97, .92, -.24),
-      se: P ? fit(0, 3.05, 3.4, 6.7, .02, .45, .66, .805, -.26) : fit(0, 3.05, 4, 6.7, .40, .07, .78, .94, -.26),
+      se: P ? fit(0, 3.05, 3.4, 6.7, .02, Math.max(.45, (ts.offsetTop + ts.offsetHeight + 8) / vh), .66, Math.min(.805, (ta.offsetTop - 6) / vh), -.26) : fit(0, 3.05, 4, 6.7, .40, .07, .78, .94, -.26),
       kata: P ? fit(0, 1.95, 6.8, 4.8, .03, .40, .97, .82, -.2) : fit(0, 1.9, 6.4, 4.6, .37, .14, .985, .93, -.24),
-      bane: P ? fit(0, 3.6, 7.0, 7.2, .03, .0, .97, .60, 0, .05) : fit(0, 3.5, 11.6, 7.0, .06, .0, .94, 1.0, 0, .05),
+      bane: P ? fit(0, 3.6, 7.0, 7.2, .03, .0, .97, cl((tb.offsetTop - ib - 20) / vh, .3, .66), 0, .05) : fit(0, 3.5, 11.6, 7.0, .06, .0, .94, 1.0, 0, .05),
       hiku: P ? fit(0, 1.9, 6.6, 4, .0, .42, 1, .84, -.08) : fit(0, 1.75, 10, 4.2, .0, .36, 1, .94, -.10),
       nobi: P ? fit(.5, 5.4, 11.6, 10.6, .03, .36, .97, .86, -.1) : fit(.85, 2.5, 22.9, 5.4, .03, .36, .97, .86, -.1) };
+    c.bane[7] = Math.max(c.bane[7], c.bane[2] * 2 * Math.tan(FOV / 2) * .5); // 影の範囲を、見えている床より広く
     const at = (s, u) => sec[s].y + u * (sec[s].h - vh);
     cams = [[at('top', .15), c.top], [at('top', .72), c.line], [at('oki', .05), c.oki], [at('oki', .84), c.oki], [at('se', .0), c.se], [at('se', .97), c.se], [at('kata', .02), c.kata], [at('kata', .99), c.kata], [at('bane', .05), c.bane], [at('bane', 1.6), c.bane]]; cams.hiku = c.hiku; cams.nobi = c.nobi;
   }
