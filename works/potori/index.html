@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ぽとり｜線香花火の店</title>
+<meta name="description" content="火をつけてから落ちるまで、およそ四十秒。冬のあいだに手で縒る、線香花火の店「ぽとり」。長手とすぼ手をつくっています。（架空の店の作品です）">
+<meta name="theme-color" content="#0d0c0b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0c0b'/%3E%3Cpath d='M16 0v14' stroke='%23c4252f' stroke-width='3'/%3E%3Ccircle cx='16' cy='20' r='7' fill='%23ffb028'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#hiru">火花をとばして、つくり方へ</a>
+<canvas id="hi" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#top">ぽとり</a>
+  <nav aria-label="ページ内">
+    <a href="#hiru">つくり</a><a href="#tozai">西と東</a><a href="#shina">品書き</a><a href="#mata">つける</a>
+    <button type="button" id="oto" aria-pressed="false">音</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="n hero">
+    <h1 class="lit name" aria-label="ぽとり"><span data-ring>ぽ</span><span>と</span><span>り</span></h1>
+    <p>線香花火の店です。<br>火をつけてから落ちるまで、<br class="sp">およそ四十秒。</p>
+  </section>
+
+  <section class="n st s1" data-p="0">
+    <h2 class="lit" aria-label="蕾"><span>蕾</span></h2>
+    <p><b>つぼみ</b>火がつくと、先が丸くふくらむ。<br>玉は小さくふるえて、まだ黙っている。</p>
+  </section>
+  <section class="n st s2" data-p="1">
+    <h2 class="lit" aria-label="牡丹"><span>牡</span><span>丹</span></h2>
+    <p><b>ぼたん</b>ひとつ。間をあけて、またひとつ。<br>大きな火花が、はじけはじめる。</p>
+  </section>
+  <section class="n st s3" data-p="2">
+    <h2 class="lit" aria-label="松葉"><span>松</span><span>葉</span></h2>
+    <p><b>まつば</b>いちばん激しいところ。飛んだしずくが空中で割れ、割れた先でまた割れる。多いときは八回つづく。</p>
+  </section>
+  <section class="n st s4" data-p="3">
+    <h2 class="lit" aria-label="柳"><span>柳</span></h2>
+    <p><b>やなぎ</b>枝分かれをやめた火花が、<br>細く長く、下へ流れる。</p>
+  </section>
+  <section class="n st s5" data-p="4">
+    <h2 class="lit" aria-label="散り菊"><span>散</span><span>り</span><span>菊</span></h2>
+    <p><b>ちりぎく</b>ひとひら、ふたひら。<br>玉はもう、暗い赤。</p>
+  </section>
+  <div class="n fall"><p>ぽとり。</p></div>
+
+  <section class="d make" id="hiru" aria-labelledby="h-make">
+    <div class="pin">
+      <div class="track">
+        <img class="strand" src="img/strand.webp" width="5200" height="860" alt="桃、青、緑、黄、赤に染め分けた、一本の長手の線香花火">
+        <h2 id="h-make">夜のぶんを、<br>昼に<span class="yomi" data-y="よ">縒</span>る。</h2>
+        <p class="t0">十二月から三月まで。空気が乾いているあいだだけ、つくります。</p>
+        <p class="t1"><b>持つところ</b>染めた和紙。ここだけは縒らずに残す。</p>
+        <p class="t2"><b>縒り</b>指先だけで、端から端まで。ただの紙が、糸の強さになる。</p>
+        <p class="t2b"><b>染め</b>桃、青、緑、黄、赤。赤いほうが、火をつける先。</p>
+        <p class="t3"><b>くびれ</b>火をつける前に、ここをもう一度ひねる。玉が長くもつ。</p>
+        <div class="t4"><p class="big">0.08<small>グラム</small></p><p class="say">火薬は、これだけ。0.1グラムに増やすと、玉が重くて落ちてしまう。合わせた火薬は、使うまで一年寝かせる。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="d tozai" id="tozai" aria-label="西と東">
+    <article class="nishi">
+      <h2>西</h2>
+      <img src="img/subo.webp" width="1100" height="2000" loading="lazy" alt="藁の芯の先に黒い火薬をつけた、すぼ手の束">
+      <div><h3>すぼ手</h3><p>藁の芯に火薬をつけたもの。香炉に立てて火をつけた、いちばん古いかたち。先を<b>上</b>に向けて、風のあるところで。</p></div>
+    </article>
+    <article class="higashi">
+      <h2>東</h2>
+      <img src="img/naga.webp" width="1100" height="2000" loading="lazy" alt="五色に染めた和紙を縒った、長手の束">
+      <div><h3>長手</h3><p>和紙で火薬を包んで縒ったもの。紙すきの盛んな東で、藁のかわりに生まれた。先を<b>下</b>に向けて、風のないところで。</p></div>
+    </article>
+  </section>
+
+  <section class="d shina" id="shina" aria-labelledby="h-shina">
+    <h2 id="h-shina">品書き</h2>
+    <article class="i1" data-name="長手" data-yen="2600">
+      <img src="img/box-naga.webp" width="2000" height="1280" loading="lazy" alt="白い紙箱に、五色の長手が並んでいる">
+      <div><h3>長手　二十本</h3><p>紅の内張りの紙箱入り。</p><p class="yen">2,600<small>円</small></p></div>
+    </article>
+    <article class="i2" data-name="すぼ手" data-yen="2400">
+      <img src="img/box-subo.webp" width="2000" height="1280" loading="lazy" alt="白い紙箱に、藁の芯のすぼ手が並んでいる">
+      <div><h3>すぼ手　十五本</h3><p>藍の内張りの紙箱入り。</p><p class="yen">2,400<small>円</small></p></div>
+    </article>
+    <form class="tori" novalidate>
+      <p id="sum" aria-live="polite">数を選ぶと、取り置きできます。</p>
+      <button type="submit" disabled>取り置きを頼む</button>
+    </form>
+  </section>
+
+  <section class="n mata" id="mata" aria-labelledby="h-mata">
+    <div class="pin">
+      <div class="count lit" aria-hidden="true"></div>
+      <div class="ask">
+        <h2 id="h-mata">もう一本、<br>つけますか。</h2>
+        <ul><li>先の少し上を、軽くひねる。</li><li>斜め四十五度に持つ。</li><li>息をひそめて、動かさない。</li></ul>
+        <button type="button" id="tsuke">火をつける</button>
+      </div>
+      <p class="kekka" role="status"></p>
+    </div>
+  </section>
+
+  <footer class="n foot">
+    <div class="hotori lit" role="img" aria-label="ほとり"><span>ほ</span><span>と</span><span>り</span></div>
+    <p class="owari"><b>玉が落ちると、ほとり。</b>ほとりは、そばのこと。火が消えて暗くなっても、となりに人がいる。</p>
+    <dl>
+      <div><dt>あける月</dt><dd>十二月から三月</dd></div>
+      <div><dt>あける日</dt><dd>木曜から日曜</dd></div>
+      <div><dt>時間</dt><dd>十三時から、<span class="nb">日が暮れるまで</span></dd></div>
+      <div><dt>店先</dt><dd><span class="nb">一本から売っています。</span><span class="nb">長手130円、</span><span class="nb">すぼ手160円。</span></dd></div>
+    </dl>
+    <p class="note">「ぽとり」は架空の店です。商品・価格・営業日は制作見本のための設定で、注文はできません。火花の枝分かれは、線香花火の燃焼研究で報告されている仕組みを参考に描いています。商品の写真に見えるものは、すべてこの作品のために計算で描いた立体です。</p>
+  </footer>
+</main>
+<script src="fire.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
