@@ -14,9 +14,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6f0e6'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' font-family='serif' fill='%233b2a21'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+JP:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+JP:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('km5-played')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('played');else document.documentElement.classList.add('loading')}catch(e){document.documentElement.classList.add('played')}</script>
+<script>document.documentElement.classList.add('js');try{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('played');else document.documentElement.classList.add('loading')}catch(e){document.documentElement.classList.add('played')}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"こむぎ畑（仮の店名）","description":"田んぼと山に囲まれた町の洋菓子店（提案用の見本）","telephone":"0000-00-0000","address":{"@type":"PostalAddress","addressRegion":"兵庫県","addressLocality":"〇〇郡〇〇町","streetAddress":"0-0（仮）"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"17:00"}]}</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
   </svg>
 </div>
 
-<!-- メニュー：右上の丸いボタンだけ。押すと右から生成りの面が出る -->
+<!-- メニュー：右上の二重線の札（線2本＋MENU）。押すと右から生成りの面が出る -->
 <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く">
   <span class="mbtn-lines" aria-hidden="true"><i></i><i></i><i></i></span>
 </button>
@@ -98,7 +98,7 @@
       <p>毎朝、その日の分だけ焼いています。<br>ショーケースに並ぶのは、だいたい8種類です。</p>
     </div>
     <div class="feature">
-      <figure class="ph f-ph"><img src="./img/l/dome.jpg" srcset="./img/s/dome.jpg 600w, ./img/l/dome.jpg 1066w" sizes="(min-width: 900px) 44vw, 92vw" alt="いちごを丸ごと並べた、ドーム形のケーキ" width="1066" height="1600" loading="lazy"></figure>
+      <figure class="ph f-ph"><img src="./img/l/dome.jpg" srcset="./img/s/dome.jpg 600w, ./img/l/dome.jpg 1000w" sizes="(min-width: 900px) 44vw, 92vw" alt="いちごを丸ごと並べた、ドーム形のケーキ" width="1000" height="1000" loading="lazy"></figure>
       <div class="f-t cake-t">
         <p class="f-label">今月のおすすめ</p>
         <p class="en">Dôme aux fraises</p>
@@ -109,15 +109,15 @@
     </div>
     <ul class="shelf">
       <li>
-        <figure class="ph s1"><img src="./img/s/slice.jpg" srcset="./img/s/slice.jpg 900w, ./img/l/slice.jpg 1000w" sizes="(min-width: 900px) 28vw, 80vw" alt="いちごのショートケーキ" width="900" height="900" loading="lazy"></figure>
+        <figure class="ph s1"><img src="./img/s/slice.jpg" srcset="./img/s/slice.jpg 600w, ./img/l/slice.jpg 1000w" sizes="(min-width: 900px) 28vw, 78vw" alt="いちごのショートケーキ" width="900" height="900" loading="lazy"></figure>
         <div class="cake-t"><p class="en">Shortcake</p><h3>いちごのショートケーキ</h3><p>地元の卵で焼いた、ふんわりのスポンジ。</p><p class="pr">480<small>円</small></p></div>
       </li>
       <li>
-        <figure class="ph s2"><img src="./img/s/tartlet.jpg" srcset="./img/s/tartlet.jpg 900w, ./img/l/tartlet.jpg 1600w" sizes="(min-width: 900px) 36vw, 88vw" alt="いちごのタルト" width="900" height="600" loading="lazy"></figure>
+        <figure class="ph s2"><img src="./img/s/tartlet.jpg" srcset="./img/s/tartlet.jpg 600w, ./img/l/tartlet.jpg 800w" sizes="(min-width: 900px) 28vw, 78vw" alt="いちごのタルト" width="800" height="800" loading="lazy"></figure>
         <div class="cake-t"><p class="en">Tarte aux fraises</p><h3>いちごのタルト</h3><p>さくさくの生地に、カスタードといちご。</p><p class="pr">520<small>円</small></p></div>
       </li>
       <li>
-        <figure class="ph s3"><img src="./img/s/madeleine.jpg" sizes="(min-width: 900px) 22vw, 64vw" alt="かごに入ったマドレーヌ" width="900" height="900" loading="lazy"></figure>
+        <figure class="ph s3"><img src="./img/s/madeleine.jpg" alt="かごに入ったマドレーヌ" width="600" height="600" loading="lazy"></figure>
         <div class="cake-t"><p class="en">Madeleine</p><h3>マドレーヌ</h3><p>おみやげ用の箱もあります。</p><p class="pr">180<small>円</small></p></div>
       </li>
     </ul>
@@ -160,9 +160,10 @@
       <div class="top" aria-live="polite">
         <svg class="top-svg" viewBox="-100 -100 200 200" aria-hidden="true">
           <circle class="top-plate" r="98"/>
-          <circle class="top-cake" r="80"/>
+          <defs><clipPath id="top-clip"><circle r="80"/></clipPath></defs>
+          <image href="./img/l/top.jpg" x="-80" y="-80" width="160" height="160" clip-path="url(#top-clip)" preserveAspectRatio="xMidYMid slice"/>
+          <circle class="top-rim" r="80"/>
           <g class="top-cuts"></g>
-          <g class="top-berries"></g>
         </svg>
         <p class="top-t">上から見ると　<span class="top-n">5号</span>は<b class="top-c">6</b>切れくらい</p>
       </div>
@@ -196,17 +197,34 @@
   <section class="access" id="access" aria-labelledby="h-access">
     <h2 id="h-access" class="hd"><span class="en">Access</span>アクセス</h2>
     <div class="ac-in">
-      <svg class="map" viewBox="180 24 460 352" role="img" aria-label="略地図。〇〇インターから県道を東へ約15分。小学校の向かい。駐車場はお店の横に4台。">
-        <path class="mtn" d="M330 120 L392 58 L440 98 L500 34 L566 104 L604 80 L640 112 L640 140 L330 140 Z"/>
-        <g class="fields"><rect x="24" y="40" width="130" height="110"/><rect x="168" y="40" width="120" height="110"/><rect x="24" y="262" width="130" height="110"/><rect x="168" y="262" width="120" height="110"/><rect x="470" y="262" width="150" height="110"/></g>
-        <path class="road" d="M-10 206 H650"/><path class="road thin" d="M440 -10 V410"/>
-        <rect class="ic" x="30" y="184" width="66" height="44" rx="2"/><text class="dk" x="63" y="212">〇〇IC</text>
-        <path class="route" d="M96 206 H414"/>
-        <rect class="school" x="320" y="250" width="104" height="66" rx="2"/><text class="dk" x="372" y="289">小学校</text>
-        <rect class="park" x="462" y="146" width="48" height="36" rx="2"/><text class="pk" x="486" y="170">P 4</text>
-        <circle class="here-r" cx="440" cy="164" r="20"/><circle class="here" cx="440" cy="164" r="10"/>
-        <text class="hl" x="524" y="164">こむぎ畑</text><text class="sm" x="524" y="186">駐車場 4台</text>
-        <text class="rt" x="318" y="190">県道 〇〇号線　約15分</text><text class="ict" x="196" y="240">← 〇〇IC</text>
+      <svg class="map" viewBox="0 0 560 400" role="img" aria-label="略地図。〇〇インターから県道を東へ約15分。小学校の向かい。駐車場はお店の横に4台。">
+        <defs>
+          <pattern id="rows-h" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 4.5 H9"/></pattern>
+          <pattern id="rows-v" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M4.5 0 V9"/></pattern>
+        </defs>
+        <!-- 田んぼ：細い線の区画と、稲の列 -->
+        <g class="pad">
+          <rect x="28" y="96" width="102" height="76" fill="url(#rows-h)"/><rect x="140" y="96" width="92" height="76" fill="url(#rows-v)"/><rect x="242" y="96" width="98" height="76" fill="url(#rows-h)"/>
+          <rect x="28" y="240" width="76" height="62" fill="url(#rows-v)"/><rect x="114" y="240" width="118" height="62" fill="url(#rows-h)"/><rect x="242" y="240" width="98" height="62" fill="url(#rows-v)"/>
+          <rect x="28" y="312" width="150" height="60" fill="url(#rows-h)"/><rect x="188" y="312" width="152" height="60" fill="url(#rows-v)"/>
+          <rect x="420" y="312" width="112" height="60" fill="url(#rows-h)"/>
+        </g>
+        <!-- 山の稜線 -->
+        <path class="ridge" d="M250 64 L292 40 L322 56 L372 22 L420 52 L452 38 L532 70"/>
+        <path class="ridge lt" d="M300 72 L336 58 L362 66 L404 46 L446 64 L484 56 L532 80"/>
+        <!-- 道：県道（横）と町の道（縦） -->
+        <path class="road" d="M0 198 H560 M0 214 H372 M386 214 H560"/>
+        <path class="road" d="M372 0 V198 M386 0 V198 M372 214 V400 M386 214 V400"/>
+        <path class="route" d="M58 206 H372"/>
+        <text class="ict" x="28" y="190">← 〇〇IC</text>
+        <text class="rt" x="214" y="234">県道〇〇号線　約15分</text>
+        <!-- 小学校・駐車場・お店 -->
+        <rect class="bld" x="400" y="232" width="96" height="58"/><text class="dk" x="448" y="266">小学校</text>
+        <rect class="bld" x="458" y="146" width="34" height="34"/><text class="pk" x="475" y="169">P</text>
+        <circle class="here-r" cx="420" cy="166" r="17"/><circle class="here" cx="420" cy="166" r="7"/>
+        <text class="hl" x="404" y="124">こむぎ畑</text><text class="sm" x="500" y="169">4台</text>
+        <!-- 方位 -->
+        <g class="north" transform="translate(530 360)"><path d="M0 -16 L6 6 L0 2 L-6 6 Z"/><text y="-22">N</text></g>
       </svg>
       <dl class="ac-info">
         <div><dt>住所</dt><dd>兵庫県〇〇郡〇〇町 0-0（仮）<br>〇〇インターから車で約15分。<br>小学校の向かいです。</dd></div>
@@ -218,10 +236,10 @@
   </section>
 </main>
 
-<!-- 終わり：最初の写真に戻り、小麦色の面で締める -->
+<!-- 終わり：作っている手元の写真で、小麦色の面で締める -->
 <footer class="foot">
   <div class="foot-ph">
-    <img src="./img/l/slice-wide.jpg" srcset="./img/s/slice-wide.jpg 900w, ./img/l/slice-wide.jpg 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy">
+    <img src="./img/l/hands.jpg" srcset="./img/s/hands.jpg 900w, ./img/l/hands.jpg 1400w" sizes="100vw" alt="" width="1400" height="933" loading="lazy">
     <div class="foot-panel">
       <p class="foot-lead">今日のケーキは、<br>インスタグラムでお知らせしています。</p>
       <a class="foot-ig" href="#top">@komugibatake（仮）</a>
@@ -231,7 +249,7 @@
   <p class="giant giant-end" aria-hidden="true">Komugi</p>
   <div class="foot-small">
     <p>この見本の店名・住所・電話番号は仮のものです（ホームページ制作の提案用）。</p>
-    <p>書体：Marcellus、Noto Serif JP、Zen Kaku Gothic New（Google Fonts／SIL Open Font License）<br>写真：Unsplash（Unsplash License）— Takuya Nagaoka, Alexey Demidov, kimia kazemi, Luna Hu, amirali mirhashemian, <span class="nw">Laurene Gicquel</span>, <span class="nw">Sebastian S</span></p>
+    <p>書体：Marcellus、Noto Serif JP、Zen Kaku Gothic New（Google Fonts／SIL Open Font License）<br>写真：Unsplash（Unsplash License）— Takuya Nagaoka, Alexey Demidov, kimia kazemi, Luna Hu, amirali mirhashemian, Gavin Allanwood, <span class="nw">Laurene Gicquel</span>, <span class="nw">Sebastian S</span></p>
   </div>
 </footer>
 

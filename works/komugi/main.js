@@ -55,7 +55,6 @@
   const finishLoader = () => {
     root.classList.remove('loading');
     root.classList.add('played');
-    try { sessionStorage.setItem('km5-played', '1'); } catch (e) {}
     const ld = $('.ld');
     if (ld) setTimeout(() => ld.remove(), 50);
     startSlides();
@@ -131,12 +130,12 @@
   }
 
   /* ───── 大きさくらべ：押した大きさを、上から見た図で切り分ける ───── */
-  const top = $('.top'), cuts = $('.top-cuts'), berries = $('.top-berries');
+  const top = $('.top'), cuts = $('.top-cuts');
   const NS = 'http://www.w3.org/2000/svg';
   const drawTop = (n, d, label) => {
     if (!top) return;
     top.style.setProperty('--ds', d);
-    cuts.replaceChildren(); berries.replaceChildren();
+    cuts.replaceChildren();
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 - Math.PI / 2;
       const line = document.createElementNS(NS, 'line');
@@ -144,13 +143,6 @@
       line.setAttribute('x2', (Math.cos(a) * 80).toFixed(2)); line.setAttribute('y2', (Math.sin(a) * 80).toFixed(2));
       line.style.animationDelay = `${i * 70}ms`;
       cuts.append(line);
-      const b = a + Math.PI / n; // 一切れに、いちごがひとつ
-      const g = document.createElementNS(NS, 'g');
-      const deg = (b * 180 / Math.PI + 90).toFixed(1);
-      g.setAttribute('transform', `translate(${(Math.cos(b) * 52).toFixed(2)} ${(Math.sin(b) * 52).toFixed(2)}) rotate(${deg}) scale(1.3)`);
-      g.style.animationDelay = `${200 + i * 60}ms`;
-      g.innerHTML = '<circle class="cr" r="12"/><path class="bb" d="M0 -11 C6 -8 8.5 -1 7 4 C5.6 8.6 -5.6 8.6 -7 4 C-8.5 -1 -6 -8 0 -11Z"/><path class="lf" d="M0 6 L-4.5 9.5 M0 6 L4.5 9.5 M0 6 L0 10.5"/><ellipse class="hl" cx="-2.6" cy="-3" rx="1.6" ry="3"/>';
-      berries.append(g);
     }
     $('.top-n').textContent = label;
     $('.top-c').textContent = n;
@@ -164,6 +156,64 @@
   if (pressed) drawTop(+pressed.dataset.cut, +pressed.dataset.d, pressed.querySelector('.sz-name').textContent);
 
   
+  /* ───── 重さのあるスクロール：ホイールの量を目標にして、毎回 7% ずつ近づく（指の操作はそのまま） ───── */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) {
+    let target = scrollY, cur = scrollY, running = false, lastT = 0;
+    const maxY = () => root.scrollHeight - innerHeight;
+    const blocked = () => root.classList.contains('loading') || btn.getAttribute('aria-expanded') === 'true' || (more && more.open);
+    const scrollsInside = (el, dy) => {
+      for (; el && el !== document.body && el !== root; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) {
+          if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+        }
+      }
+      return false;
+    };
+    const step = t => {
+      const dt = lastT ? Math.min(64, t - lastT) : 16.7;
+      lastT = t;
+      cur += (target - cur) * (1 - Math.pow(1 - .07, dt / 16.7));
+      if (Math.abs(target - cur) < .5) { cur = target; running = false; lastT = 0; }
+      scrollTo({ top: cur, behavior: 'instant' });
+      if (running) requestAnimationFrame(step);
+    };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || blocked() || Math.abs(e.deltaX) > Math.abs(e.deltaY) || scrollsInside(e.target, e.deltaY)) return;
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+      if (!running) target = cur = scrollY;
+      target = Math.max(0, Math.min(maxY(), target + e.deltaY * unit));
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: false });
+    // スクロールバー・キー・メニューのリンクで動いたときは、そちらに合わせる
+    addEventListener('scroll', () => {
+      if (running && Math.abs(scrollY - cur) > 3) { running = false; lastT = 0; }
+      if (!running) target = cur = scrollY;
+    }, { passive: true });
+  }
+
+  /* ───── 写真が、ページより少しゆっくり動く（奥行き） ───── */
+  if (!reduce) {
+    const pars = $$('.ph, .foot-ph');
+    const heroPh = $('.hero-ph');
+    let queued = false;
+    const para = () => {
+      queued = false;
+      const vh = innerHeight;
+      pars.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh;
+        el.style.setProperty('--py', (p * r.height * -.07).toFixed(1) + 'px');
+      });
+      if (heroPh && scrollY < vh * 1.3) heroPh.style.setProperty('--hy', (scrollY * .3).toFixed(1) + 'px');
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(para); } }, { passive: true });
+    addEventListener('resize', para);
+    para();
+  }
+
   /* ───── 画面に入ったら（場面ごとの見出しと写真だけ） ───── */
   const targets = $$('main .hd, .sizes-h, .ph, .or-cake, .lineup');
   if (!('IntersectionObserver' in window) || reduce) {
