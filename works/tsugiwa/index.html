@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>次どこ行こう？｜旅行サイト トップページの見本</title>
+<meta name="description" content="電車の窓を眺めているうちに、次に行きたい場所が見つかる。旅行サイトの最初の画面の見本です。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090a'/%3E%3Crect x='5' y='8' width='22' height='16' rx='4' fill='%239fc3d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=LINE+Seed+JP:wght@400;700;800&display=swap">
+<link rel="preload" as="image" href="img/umi.webp?v=a112b77a" fetchpriority="high"><link rel="preload" as="image" href="img/shanai-umi.webp?v=d300ff13">
+<link rel="stylesheet" href="style.css?v=51ed945f">
+</head>
+<body>
+<!-- 旅行サイトの架空の見本です。写真：Unsplash（k8_bzz、jcs_chen、dokae、hyungman、laszlooveges）。書体：LINE Seed JP、DotGothic16（SIL OFL）。 -->
+<main id="densha" class="tonneru">
+  <div class="soto" id="soto" aria-hidden="true">
+    <div class="kei" data-i="0"><img src="img/umi.webp?v=a112b77a" alt=""><img class="ji" src="img/ji-umi.webp?v=c8e80af5" alt=""><img src="img/mae-umi.webp?v=ef6c3348" alt=""></div><div class="kei" data-i="1"><img src="img/natsu.webp?v=066bf198" alt=""><img class="ji" src="img/ji-natsu.webp?v=10a5f622" alt=""><img src="img/mae-natsu.webp?v=102f0fb8" alt=""></div><div class="kei" data-i="2"><img src="img/yuki.webp?v=45486a71" alt=""><img class="ji" src="img/ji-yuki.webp?v=0e418227" alt=""><img src="img/mae-yuki.webp?v=f7fa01ce" alt=""></div><div class="kei" data-i="3"><img src="img/fuji.webp?v=80a27827" alt=""><img class="ji" src="img/ji-fuji.webp?v=505492b1" alt=""><img src="img/mae-fuji.webp?v=60a7eb8c" alt=""></div>
+    <i class="hashira"></i>
+    <div class="ana"><i></i><i></i><i></i></div>
+  </div>
+  <div class="shanai" id="shanai" aria-hidden="true">
+    <img data-s="t" src="img/shanai-tonneru.webp?v=636a944c" alt=""><img data-s="0" src="img/shanai-umi.webp?v=d300ff13" alt=""><img data-s="1" src="img/shanai-natsu.webp?v=677314e8" alt=""><img data-s="2" src="img/shanai-yuki.webp?v=8f1391b4" alt=""><img data-s="3" src="img/shanai-fuji.webp?v=59204d89" alt="">
+  </div>
+  <header><p class="na">次どこ行こう？<small>旅行サイトの見本です</small></p><button type="button" class="sagasu" id="sagasu">さがす</button></header>
+  <h1 id="kotoba" class="hyoji" aria-live="polite"><span class="tsugi">つぎは</span><span class="saki" id="saki">宮島</span><span class="yomi" id="yomi">海</span></h1>
+  <div class="te" id="te">
+    <div class="rosen" id="rosen"></div>
+    <div class="oshi"><button type="button" class="oriru" id="oriru">ここで降りる</button><button type="button" class="tomaru" id="tomaru" aria-pressed="false">停まる</button></div>
+  </div>
+  <section class="chaku" id="chaku" aria-live="polite" hidden>
+    <p class="basho" id="basho"></p><h2 id="eki"></h2><p class="hito" id="hito"></p>
+    <div class="oshi"><button type="button" class="oriru" id="ikikata">行き方を見る</button><button type="button" class="tomaru" id="modoru">席にもどる</button></div>
+  </section>
+  <p class="shirase" id="shirase" role="status"></p>
+</main>
+<script src="rosen.js?v=0bc6aeb9"></script>
+<script src="app.js?v=96f02658"></script>
+</body>
+</html>
