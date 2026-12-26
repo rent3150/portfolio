@@ -110,6 +110,12 @@
   shu.forEach(b => b.onclick = () => shitagaki(b.dataset.kind)); $$('.ryo [data-kind]').forEach(a => a.addEventListener('click', () => shitagaki(a.dataset.kind)));
   $('#copy').onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(bun.value); ok = true } catch { bun.focus(); bun.select(); try { ok = document.execCommand('copy') } catch { } } $('#dekita').textContent = ok ? 'コピーしました。サービスのメッセージ欄に貼ってください。' : '文を選びました。長押し、または Ctrl（⌘）＋C でコピーしてください。' };
 
+  /* ================= 直した例：画面に入ったら一度だけ自分で直る。あとはボタンで行き来 ================= */
+  const soto = $('.soto'), nao = $('#nao'); let naTe = false;
+  const naosite = (on, iu) => { soto.classList.toggle('naotta', on); $('span', nao).textContent = on ? 'もう一度くずす' : '直す'; $('.kae i', soto).toggleAttribute('aria-hidden', on); $('.kae i+i', soto).toggleAttribute('aria-hidden', !on); $('#tel').setAttribute('aria-label', on ? '豆腐屋のページを開いたスマホ。文も、取り置きのボタンも、画面に収まっている' : '豆腐屋のページを開いたスマホ。文が途中で切れ、取り置きのボタンは画面の右の外にある'); if (iu) $('#naotta').textContent = on ? '直りました。取り置きのボタンが、画面の中に入りました。' : 'くずれた画面に戻しました。' };
+  nao.onclick = () => { naTe = true; naosite(!soto.classList.contains('naotta'), true) };
+  new IntersectionObserver((L, o) => L.forEach(e => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => naTe || naosite(true), 1300) } }), { threshold: .5 }).observe($('#tel'));
+
   /* ================= ページ内の移動 ================= */
   const maku = document.createElement('div'); maku.className = 'maku'; maku.setAttribute('aria-hidden', 'true'); maku.innerHTML = '<i></i><i></i><i></i>'; document.body.append(maku); let iku = false;
   const KU = { nobi: 1, kado: 2, potori: 3, works: 1, 'case-nobi': 1, 'case-hanabi': 3 };
@@ -132,7 +138,8 @@
   /* ================= はじめ ================= */
   let rw = 0, rh = 0; const naosu = () => { const w = innerWidth, h = innerHeight; if (w === rw && Math.abs(h - rh) < 1) return; if (w === rw && w < 861) { rh = h; return } /* スマホの帯の出入りでは何も変えない */ rw = w; rh = h; measure(); for (const k in M) M[k]?.size(); if (yoko) narabe(); kick() };
   addEventListener('resize', naosu); measure(); rw = innerWidth; rh = innerHeight; if (yoko) narabe(); obi();
-  const h0 = location.hash.slice(1), e0 = h0 && document.getElementById(h0); if (e0 || KU[h0]) { const go = () => { measure(); scrollTo({ top: ichi(h0, e0), behavior: 'instant' }); Y = scrollY; kick() }; history.scrollRestoration = 'manual'; go(); addEventListener('load', go) }
+  const KAE = { 'case-studio': 'nobi', 'case-cafe': 'works', 'case-yado': 'case-kirimachi' };   // 外した作品への古いリンクは、近い作品へ
+  const h1 = location.hash.slice(1), h0 = KAE[h1] || h1, e0 = h0 && document.getElementById(h0); if (e0 || KU[h0]) { const go = () => { measure(); scrollTo({ top: ichi(h0, e0), behavior: 'instant' }); Y = scrollY; kick() }; history.scrollRestoration = 'manual'; go(); addEventListener('load', go) }
   addEventListener('load', () => { measure(); for (const k in M) M[k]?.size(); kick() });
   tateru().then(kick); window.__R = { M, get ima() { return ima }, get yoko() { return yoko } }
 })();
