@@ -89,6 +89,7 @@ footer{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;color:#fff
   .t h2{font-size:clamp(22px,3.9vw,34px)}.t p,.t dl{font-size:13px;line-height:1.7;margin-top:.8em}
   .t-top{bottom:10vh}.t-mizu{bottom:6vh}.hint{display:none}footer{bottom:8px;font-size:10px}
 }
+nav a,.logo{position:relative}nav a::after,.logo::after{content:"";position:absolute;inset:-9px -7px}
 @media (max-width:560px){nav a:nth-child(2){display:none}.hint{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint i{animation:none}}
 .nogl #cv{display:none}.nogl body{background:var(--sky)}.nogl .s{height:auto!important}.nogl .pin{position:static;height:auto;padding:14vh var(--pad)}.nogl .t{position:static;opacity:1;transform:none!important;margin-bottom:12vh;color:var(--ink)}.nogl .line,.nogl .hint,.nogl .t-owari,.nogl #spoon{display:none}.nogl footer{opacity:1;position:static;color:var(--ink)}

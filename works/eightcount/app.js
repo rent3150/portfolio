@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=document.documentElement;
 if(R.classList.contains('yomi'))(async()=>{
   scrollTo(0,0);const N=$$('.ooki .n'),Y=$$('.y'),ma=t=>new Promise(r=>setTimeout(r,t)),yo=u=>{const m=new Image;m.src=u;return m.decode().catch(()=>0)};let tobi;const tobasu=new Promise(r=>tobi=r),te=['pointerdown','keydown','wheel'];te.forEach(e=>addEventListener(e,tobi,{once:true,passive:true}));
-  const G=[1,2,3,4,5,6,7].map(i=>Promise.all([yo(`img/n${i}.webp?v=39383354`),yo(`img/k${i}.webp?v=39383354`)])),zen=Promise.all([yo('img/n8.webp?v=39383354'),yo('img/logo.webp?v=39383354'),yo('img/kami.webp?v=39383354'),$('.hito').decode().catch(()=>0),document.fonts.ready]),owari=ma(5000);
+  const G=[1,2,3,4,5,6,7].map(i=>Promise.all([yo(`img/n${i}.webp?v=6465a063`),yo(`img/k${i}.webp?v=6465a063`)])),zen=Promise.all([yo('img/n8.webp?v=6465a063'),yo('img/logo.webp?v=6465a063'),yo('img/kami.webp?v=6465a063'),$('.hito').decode().catch(()=>0),document.fonts.ready]),owari=ma(5000);
   const kazoeru=async()=>{for(let i=0;i<7;i++){await Promise.race([G[i],ma(1500)]);[N,Y].forEach(L=>L.forEach((e,k)=>e.classList.toggle('ima',k===i)));await ma(300)}await Promise.race([zen,owari])};
   await Promise.race([kazoeru(),tobasu]);te.forEach(e=>removeEventListener(e,tobi));
   R.classList.replace('yomi','deta');history.scrollRestoration='auto';setTimeout(()=>R.classList.remove('deta'),1600)

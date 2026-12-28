@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho&family=WDXL+Lubrifont+JP+N&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho&display=swap">
-<link rel="stylesheet" href="style.css?v=9ee10fd8">
+<link rel="stylesheet" href="style.css?v=f4acce81">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -83,6 +83,18 @@
 
 </div></div>
 
+<!-- ==== 熱い店：エイトカウント（最初の画面をそのまま組み直した物。画面に入ると 1→8 を一度だけ数える。app.js「熱い店」） ==== -->
+<section class="atsui" id="case-eight" aria-labelledby="h-atsui">
+  <h2 id="h-atsui">熱い店には、<br class="sp">熱い顔。</h2>
+  <a href="works/eightcount/index.html" target="_blank" rel="noopener">
+    <span class="kazu" aria-hidden="true"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i><i class="k6"></i><i class="k7"></i><i class="k8"></i></span>
+    <img class="hito" src="works/eightcount/img/shu.webp" width="1500" height="1584" loading="lazy" alt="白いグローブで顔を守る、ボクシングの構えの人">
+    <h3 aria-label="エイトカウント"><i class="e1"></i><i class="e2"></i></h3>
+    <span class="ann"><b>ボクシングジム</b><span>開くと、8つ数えて<br>はじまります。</span></span>
+    <span class="miru">サイトを見る<i aria-hidden="true"></i></span><span class="vh">（新しいタブで開きます）</span>
+  </a>
+</section>
+
 <!-- ==== ほかの作例 ==== -->
 <section class="hoka" id="more" aria-labelledby="h-hoka">
   <h2 id="h-hoka">静かな店には、<br>静かな顔。</h2>
@@ -92,7 +104,7 @@
   <article class="kiri" id="case-kirimachi">
     <a href="works/kirimachi/index.html" target="_blank" rel="noopener"><picture><source media="(max-width:860px)" srcset="img/kirimachi-s.webp" width="960" height="800"><img src="img/kirimachi.webp" width="2400" height="1000" loading="lazy" alt="霧がかかった、針葉樹の山"></picture><div class="fuda"><h3>霧待</h3><p class="yomi"><span>霧の山が、部屋の窓になる。</span><span>日付ではなく、天気で予約する宿。</span><span>部屋も景色も、本物の写真。</span></p></div><span class="vh">（新しいタブで開きます）</span></a>
   </article>
-  <p class="kotowari">作品は、すべて架空のお店や催しを想定した自主制作です。見込の茶碗の写真は、クリーブランド美術館が CC0 で公開しているものです。霧待の写真は Unsplash で、写っている場所は架空の宿と関係ありません。</p>
+  <p class="kotowari">作品は、すべて架空のお店や催しを想定した自主制作です。見込の茶碗の写真は、クリーブランド美術館が CC0 で公開しているものです。エイトカウントと霧待の写真は Unsplash で、写っている人や場所は、架空のジムや宿と関係ありません。</p>
 </section>
 
 <!-- ==== 直した例。くずれた画面が、幅の指定ひとつで直る（style.css の .pe の width だけが変わる） ==== -->
@@ -146,7 +158,7 @@
     <details><summary>何を用意すればいいですか？</summary><p>表示の修正なら、ページのURLと困っている箇所を。サイト制作なら、お店の紹介、メニュー、営業時間、写真など、載せたい内容をお送りください。</p></details>
     <details><summary>サーバーへの反映もお願いできますか？</summary><p>基本はファイルでの納品です。反映が必要な場合は、方法と範囲を作業の前に確認します。</p></details>
     <details><summary>納品は、どんな形ですか？</summary><p>ZIPファイル1つです。直したファイル、お預かりした元のファイル、変更点の一覧、PCとスマホで確かめた画面が入っています。</p></details>
-    <details><summary>どこから連絡すればいいですか？</summary><p>このページをご案内したクラウドソーシングサービスの、メッセージ機能からお願いします。メールアドレスやLINEは伺っていません。</p></details>
+    <details><summary>どこから連絡すればいいですか？</summary><p>このページをご案内したクラウドソーシングサービスの、メッセージ機能からお願いします。メールアドレスやLINEは伺っていません。制作会社の方は、お送りしたメールやフォームへのご返信でお願いします。</p></details>
     <details><summary>作業や返信の時間は？</summary><p>平日の19〜24時と、土日に作業しています。返信は24時間以内です。</p></details>
     <details><summary>どんな人が、何を使って作っていますか？</summary><p>Rento（レント）です。HTML、CSS、JavaScriptで作ります。制作と確認の補助にAI（Claude Code・Codex）を使います。AIが出したものをそのまま納品することはなく、スマホでの見え方まで自分の目で確かめます。</p></details>
   </div>
@@ -176,15 +188,30 @@
     </div>
   </div>
 </section>
+<!-- ==== 制作会社の方へ（営業の文章から #partner で直接開く） ==== -->
+<section class="kaisha" id="partner" aria-labelledby="h-kaisha">
+  <h2 id="h-kaisha">制作会社の<br>方へ</h2>
+  <div>
+    <p>手が足りないときのコーディングを、小さな修正1件からお手伝いします。</p>
+    <dl>
+      <div><dt>できること</dt><dd>HTML・CSS・JavaScriptでのコーディング、スマホ対応、崩れた表示の修正、控えめな動き、ブラウザで動く立体</dd></div>
+      <div><dt>WordPress</dt><dd>自主制作で、試験用の環境に3つ作りました。公開中のサイトでの経験は、まだありません</dd></div>
+      <div><dt>作業の時間</dt><dd>平日の19〜24時と、土日。在宅で作業しています</dd></div>
+      <div><dt>AI</dt><dd>制作と確認の補助に使っています。使わない案件では、ご指示に従います。お預かりした資料は、許可なくAIに渡しません</dd></div>
+      <div><dt>進め方</dt><dd>範囲・金額・納期を決めてから始めます</dd></div>
+      <div><dt>ご連絡</dt><dd>お送りしたメールやフォームへの、ご返信でお願いします</dd></div>
+    </dl>
+  </div>
+</section>
 </main>
 
-<footer><p>Rento　小さなお店のWeb制作</p><p>掲載作品は、すべて架空の店舗による自主制作です。</p><a href="#top">いちばん上へ</a></footer>
+<footer><p>Rento　小さなお店のWeb制作</p><p>掲載作品は、すべて架空の店舗による自主制作です。</p><a href="#partner">制作会社の方へ</a><a href="#top">いちばん上へ</a></footer>
 <div class="soko" id="soko"><a href="#price">料金を見る</a><a href="#contact">相談する</a></div>
 
 <script src="bane.js?v=c65c3956" defer></script>
 <script src="tofu.js?v=d69c4d4c" defer></script>
 <script src="fire.js?v=061b639e" defer></script>
 <script src="moji.js?v=f91bafa0" defer></script>
-<script src="app.js?v=150a4d56" defer></script>
+<script src="app.js?v=017cf78b" defer></script>
 </body>
 </html>

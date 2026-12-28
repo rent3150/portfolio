@@ -135,6 +135,14 @@
   // キーボードで面の中のリンクへ来たら、その面を開く
   ma.forEach((e, i) => $('.miru', e).addEventListener('focus', () => { if (yoko && ima !== i + 1 && !iku) scrollTo({ top: sanY + TOMARU[i] * H, behavior: 'instant' }) }));
 
+  /* ================= 熱い店（エイトカウント）：近づいたら画像を読み、画面の真ん中に来たら一度だけ 1→8 と数える ================= */
+  const atsui = $('.atsui'); if (atsui) {
+    const kz = [...atsui.querySelectorAll('.kazu i')];
+    if (!calm) atsui.classList.add('matsu');
+    const chikai = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { atsui.classList.add('mi'); chikai.disconnect() } }, { rootMargin: '150% 0px' }); chikai.observe(atsui);
+    if (!calm) { const mannaka = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; mannaka.disconnect(); atsui.classList.replace('matsu', 'kazoe'); for (const [i, e] of kz.entries()) { kz[i - 1]?.classList.remove('ima'); e.classList.add('ima'); if (i < 7) await new Promise(r => setTimeout(r, 260)) } atsui.classList.remove('kazoe') }, { rootMargin: '-45% 0px -45%' }); mannaka.observe(atsui) }
+  }
+
   /* ================= はじめ ================= */
   let rw = 0, rh = 0; const naosu = () => { const w = innerWidth, h = innerHeight; if (w === rw && Math.abs(h - rh) < 1) return; if (w === rw && w < 861) { rh = h; return } /* スマホの帯の出入りでは何も変えない */ rw = w; rh = h; measure(); for (const k in M) M[k]?.size(); if (yoko) narabe(); kick() };
   addEventListener('resize', naosu); measure(); rw = innerWidth; rh = innerHeight; if (yoko) narabe(); obi();
