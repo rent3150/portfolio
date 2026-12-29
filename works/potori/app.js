@@ -31,13 +31,18 @@ function glyph(ch,px,cut){
   if(cut){if(!maru)findMaru();if(maru.mask){x.globalCompositeOperation='destination-out';x.drawImage(maru.mask,0,0,n,n)}ring={x:maru.x*px,y:maru.y*px,r:maru.r*px,px}}
   return{c,p,px,ring}}
 
+function mark(){const c=$('.mark canvas'),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w*d;c.height=h*d;const g=c.getContext('2d'),col=getComputedStyle(c).color;g.scale(d,d);g.fillStyle=col;
+  const z=h*.86;[...'ぽとり'].forEach((ch,i)=>{const G=glyph(ch,z*d*2,!i),k=z/G.px,x=1+i*z*.90,x2=G.c.getContext('2d');x2.globalCompositeOperation='source-in';x2.fillStyle=col;x2.fillRect(0,0,G.c.width,G.c.height);g.drawImage(G.c,x-G.p*k,h*.07-G.p*k,G.c.width*k,G.c.height*k);
+    if(G.ring){g.fillStyle='#ff7a1c';g.beginPath();g.arc(x+G.ring.x*k,h*.07+G.ring.y*k,G.ring.r*k,0,7);g.fill()}})}
+
 let dpr=1,q=1;
 function layout(){
   const c=$('#hi');W=root.clientWidth;H=F?c.clientHeight:innerHeight;VH=$('.hero').offsetHeight;
   const at=e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top+scrollY,w:r.width,h:r.height}};
   top={make:at(make),mata:at(mata),tozai:at(tozai),red:at(red),foot:at(foot),fall:at($('.fall'))};
   stages=$$('.st').map(e=>{const a=at(e);return a.y+a.h*.5});
-  cw=track.offsetWidth;
+  cw=track.offsetWidth;mark();
+  const mw=$('.mark').getBoundingClientRect().right;moji=$$('.lit span,.st p,.tozai h2,.tozai div,.shina h2,.shina article>div,.tori,.ask,.owari,.foot dl,.note').map(at).filter(a=>a.x<mw&&a.w);
   if(!F)return;
   const cap=W<760?1.9e6:3.1e6;dpr=Math.min(devicePixelRatio||1,Math.sqrt(cap/(W*H)),2)*q;F.size(W,H,dpr);
   const old=words;words=[];
@@ -54,7 +59,17 @@ function setCount(n){if(n===cntN)return;cntN=n;cnt.forEach(w=>F.drop(w.tex));cnt
   t.forEach((ch,i)=>{const g=glyph(ch,Math.min(700,s*dpr)),k=s/g.px;const m=(i-(t.length-1)/2)*s*(v?1.0:1.06),X=n?W/2:W*.72,Yy=n?VH*.52:VH*(v?.245:.47);cnt.push({tex:F.word(g.c),dx:(v?X:X+m)-s/2-g.p*k,dy:(v?Yy+m:Yy)-s/2-g.p*k,w:g.c.width*k,h:g.c.height*k})})}
 
 // 火の位置は、ばねでついてくる
-const b={x:0,y:0,vx:0,vy:0,init:false};let lastY=0,dirY=0,born=0,ph=0,drops=0;
+const b={x:0,y:0,vx:0,vy:0,init:false};let lastY=0,born=0,ph=0,drops=0;
+/* 上の和紙：送ると揺れ、いまいる場面の1本が長い。ロゴは、下へ送るあいだ隠れる */
+const himo=$('#himo'),hs=$$('#himo i'),noren=$('#noren');let kuY=0,sway=0,swv=0,iro='',moji=[];noren.inert=true;
+function ue(dt,t,sv){
+  swv+=((cl(-sv/Math.max(dt,.001)*.0045,-13,13)-sway)*70-swv*7)*dt;sway+=swv*dt;
+  const cur=Y<top.make.y?0:Y<top.tozai.y-VH*.5?1:Y<top.red.y-VH*.5?2:Y<top.mata.y-VH*.5?3:4;
+  hs.forEach((e,i)=>{e.style.setProperty('--r',(sway*(1+.22*i)+(calm?0:Math.sin(t*.0013+i*1.4)*.9)).toFixed(2)+'deg');e.style.setProperty('--s',cur===i?1.34:1)});
+  if(Math.abs(Y-kuY)>8){root.classList.toggle('kudari',Y>kuY);kuY=Y}
+  root.classList.toggle('kabu',moji.some(a=>a.y<Y+66&&a.y+a.h>Y+14));
+  const ir=root.classList.contains('red')?'r':root.classList.contains('day')?'d':'n';if(ir!==iro){iro=ir;mark()}}
+
 const game={on:false,t:0,ax:0,ay:0,strain:0,fall:0,fy:0,done:true,px:0,py:0};
 function step(dt,t){
   Y=scrollY;const sv=Y-lastY;lastY=Y;
@@ -62,8 +77,8 @@ function step(dt,t){
   const mk=Y-top.make.y,burnLen=VH*.95,trav=cl((mk-burnLen*1.12)/(top.make.h-VH-burnLen*1.12));
   if(mk>-VH&&mk<top.make.h)track.style.transform=`translate3d(${(-(cw-W)*trav).toFixed(1)}px,0,0)`;
   const tz=(Y+VH-top.tozai.y)/(top.tozai.h+VH);if(tz>-.1&&tz<1.2&&!calm){const am=W<=900?.09:.34;imgW.style.transform=`translate3d(0,${((.5-tz)*VH*am).toFixed(1)}px,0)`;imgE.style.transform=`translate3d(0,${((tz-.5)*VH*am).toFixed(1)}px,0)`}
-  const head=Y+36;root.classList.toggle('past',Y>VH*.7);if(Math.abs(sv)>.5){dirY=cl(dirY+sv,-60,60);root.classList.toggle('away',dirY>30&&Y>VH*.7)}root.classList.toggle('red',head>top.red.y&&head<top.mata.y);
-  const day=head>top.make.y+burnLen*.62&&head<top.red.y;root.classList.toggle('day',day);
+  const head=Y+36;root.classList.toggle('past',Y>VH*.7);root.classList.toggle('red',head>top.red.y&&head<top.mata.y);
+  const day=head>top.make.y+burnLen*.62&&head<top.red.y;root.classList.toggle('day',day);ue(dt,t,sv);
   if(!F)return;
   const n1=mk<burnLen,n2=Y+H>top.mata.y;S.clip=0;S.burn=0;
   $('#hi').style.visibility=n1||n2?'visible':'hidden';if(!n1&&!n2){b.init=false;return}
@@ -121,7 +136,14 @@ addEventListener('pointermove',e=>{if(!game.on)return;const r=$('.mata .pin').ge
   else if(game.lx!=null){game.px=cl(game.px+e.clientX-game.lx,20,W-20);game.py=cl(game.py+e.clientY-game.ly,60,VH-40);game.lx=e.clientX;game.ly=e.clientY}},{passive:true});
 addEventListener('pointerdown',e=>{game.lx=e.clientX;game.ly=e.clientY;if(F&&!game.on&&scrollY<VH*.4&&!e.target.closest('a,button'))F.burst(7)},{passive:true});
 addEventListener('pointerup',()=>{game.lx=null},{passive:true});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&game.on){game.strain=9}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(root.classList.contains('aki')){aki(false);himo.focus({preventScroll:true})}else if(game.on)game.strain=9});
+
+// のれん：上の和紙を引くと5本が降りる
+const aki=on=>{root.classList.toggle('aki',on);himo.setAttribute('aria-expanded',on);himo.setAttribute('aria-label',on?'とじる':'メニュー');noren.inert=!on;if(on)setTimeout(()=>$('a',noren).focus({preventScroll:true}),60)};
+himo.addEventListener('click',()=>{if(!game.on)aki(!root.classList.contains('aki'))});
+const goY=h=>h==='#hiru'?top.make.y+VH*1.06:h==='#mata'?top.mata.y+4:$(h).getBoundingClientRect().top+scrollY;
+$$('.noren a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goal=null;scrollTo({top:goY(a.hash),behavior:'instant'});b.init=false;setTimeout(()=>{aki(false);const s=$(a.hash);s.tabIndex=-1;s.style.outline='none';s.focus({preventScroll:true})},calm?0:90)}));
+$('.mark').addEventListener('click',e=>{e.preventDefault();goal=null;scrollTo({top:0,behavior:calm||scrollY>VH*2?'instant':'smooth'})});
 
 // 音（はじめは切ってある）。火花1つごとに短い「ぱちっ」を合成する
 let ac=null,nz=null,out=null;
@@ -138,13 +160,13 @@ $('.tori').addEventListener('submit',e=>{e.preventDefault();$('#sum').textConten
 
 // ホイールの動きに重さを出す（指の操作・キー・スクロールバーはそのまま）
 let goal=null,cur=0;
-if(!calm)addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(game.on||game.hold)return;
+if(!calm)addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(game.on||game.hold||root.classList.contains('aki'))return;
   const max=root.scrollHeight-innerHeight;if(goal===null){goal=cur=scrollY}goal=cl(goal+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),0,max)},{passive:false});
 const stopGlide=()=>{goal=null};addEventListener('keydown',stopGlide);addEventListener('pointerdown',stopGlide);addEventListener('touchstart',stopGlide,{passive:true});
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',stopGlide));
 function glide(dt){if(goal===null)return;if(Math.abs(scrollY-cur)>6){goal=null;return}cur+=(goal-cur)*(1-Math.exp(-dt*5.2));if(Math.abs(goal-cur)<.6){cur=goal;goal=null}scrollTo({top:cur,behavior:'instant'})}
 let l=0,slow=0,cntF=0;
-function loop(t){const raw=t-l,dt=cl(raw/1000,.001,.05);l=t;if(game.on&&!game.fall)game.t+=cl(raw/1000-dt,0,.5);glide(dt);step(dt,t);if(F&&$('#hi').style.visibility!=='hidden'){F.frame(dt);
+function loop(t){const raw=t-l,dt=cl(raw/1000,.001,.05);l=t;if(t-born>1900||scrollY>40)root.classList.remove('tsuku');if(game.on&&!game.fall)game.t+=cl(raw/1000-dt,0,.5);glide(dt);step(dt,t);if(F&&$('#hi').style.visibility!=='hidden'){F.frame(dt);
     // 重い機械では、描く細かさを自動で下げる
     if(t-born>2500){cntF++;slow+=raw;if(cntF===50){const a=slow/50;if(a>23&&q>.5){q*=.8;layout()}cntF=0;slow=0}}}
   requestAnimationFrame(loop)}
@@ -152,5 +174,5 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(W<7
 const fonts=Promise.all([document.fonts.load('100px "Zen Antique"','ぽほとり蕾牡丹松葉柳散り菊〇一二三四五六七八九十')]).catch(()=>{});
 Promise.race([fonts,new Promise(r=>setTimeout(r,3500))]).then(()=>{layout();born=performance.now();l=born;lastY=scrollY;if(scrollY>40)born-=9000;requestAnimationFrame(loop)});
 addEventListener('load',()=>setTimeout(layout,60));document.fonts.ready.then(()=>setTimeout(()=>W&&layout(),60));
-window.__potori={F,game,get b(){return b},layout};
+window.__potori={F,game,get b(){return b},layout,get t(){return top},get VH(){return VH},goY};
 })();

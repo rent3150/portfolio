@@ -15,20 +15,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0c0b'/%3E%3Cpath d='M16 0v14' stroke='%23c4252f' stroke-width='3'/%3E%3Ccircle cx='16' cy='20' r='7' fill='%23ffb028'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="style.css?v=f8c9773d">
+<script>document.documentElement.className='js tsuku'</script>
 </head>
 <body>
 <a class="skip" href="#hiru">火花をとばして、つくり方へ</a>
 <canvas id="hi" aria-hidden="true"></canvas>
 
-<header class="bar">
-  <a class="mark" href="#top">ぽとり</a>
-  <nav aria-label="ページ内">
-    <a href="#hiru">つくり</a><a href="#tozai">西と東</a><a href="#shina">品書き</a><a href="#mata">つける</a>
-    <button type="button" id="oto" aria-pressed="false">音</button>
-  </nav>
+<header class="ue">
+  <a class="mark" href="#top" aria-label="ぽとり、先頭へ"><canvas aria-hidden="true"></canvas></a>
+  <button type="button" class="himo" id="himo" aria-label="メニュー" aria-expanded="false" aria-controls="noren"><i></i><i></i><i></i><i></i><i></i></button>
 </header>
+<nav class="noren" id="noren" aria-label="ページ内">
+  <a href="#hibana"><span>火花</span></a>
+  <a href="#hiru"><span>つくり</span></a>
+  <a href="#tozai"><span>西と東</span></a>
+  <a href="#shina"><span>品書き</span></a>
+  <a href="#mata"><span>もう一本</span></a>
+</nav>
 
 <main id="top">
   <section class="n hero">
@@ -36,7 +40,7 @@
     <p>線香花火の店です。<br>火をつけてから落ちるまで、<br class="sp">およそ四十秒。</p>
   </section>
 
-  <section class="n st s1" data-p="0">
+  <section class="n st s1" data-p="0" id="hibana">
     <h2 class="lit" aria-label="蕾"><span>蕾</span></h2>
     <p><b>つぼみ</b>火がつくと、先が丸くふくらむ。<br>玉は小さくふるえて、まだ黙っている。</p>
   </section>
@@ -108,7 +112,7 @@
       <div class="ask">
         <h2 id="h-mata">もう一本、<br>つけますか。</h2>
         <ul><li>先の少し上を、軽くひねる。</li><li>斜め四十五度に持つ。</li><li>息をひそめて、動かさない。</li></ul>
-        <button type="button" id="tsuke">火をつける</button>
+        <div class="te"><button type="button" id="tsuke">火をつける</button><button type="button" id="oto" aria-pressed="false">音</button></div>
       </div>
       <p class="kekka" role="status"></p>
     </div>
@@ -120,13 +124,13 @@
     <dl>
       <div><dt>あける月</dt><dd>十二月から三月</dd></div>
       <div><dt>あける日</dt><dd>木曜から日曜</dd></div>
-      <div><dt>時間</dt><dd>十三時から、<span class="nb">日が暮れるまで</span></dd></div>
+      <div><dt>時間</dt><dd><span class="nb">十三時から、</span><span class="nb">日が暮れるまで</span></dd></div>
       <div><dt>店先</dt><dd><span class="nb">一本から売っています。</span><span class="nb">長手130円、</span><span class="nb">すぼ手160円。</span></dd></div>
     </dl>
     <p class="note">「ぽとり」は架空の店です。商品・価格・営業日は制作見本のための設定で、注文はできません。火花の枝分かれは、線香花火の燃焼研究で報告されている仕組みを参考に描いています。商品の写真に見えるものは、すべてこの作品のために計算で描いた立体です。</p>
   </footer>
 </main>
-<script src="fire.js"></script>
-<script src="app.js"></script>
+<script src="fire.js?v=061b639e"></script>
+<script src="app.js?v=66f40ad4"></script>
 </body>
 </html>
