@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Squeaky Clean — Window cleaning</title>
+<meta name="description" content="Window cleaning for homes and shops. From £18 a house, Monday to Saturday.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/shrikhand.woff?v=4d8516c3" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a7ff0'/%3E%3Ccircle cx='13' cy='18' r='9' fill='%23fff'/%3E%3Ccircle cx='23' cy='10' r='5' fill='%23ffd51e'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff?v=4d8516c3) format("woff");font-display:block}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff?v=4d8516c3) format("woff");font-weight:400 900;font-display:swap}
+:root{--navy:#0b1c5a;--sun:#ffd51e;--sky:#1a7ff0;--wk:14px;--dai:112px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#eaf5ff}
+body{font:500 18px/1.3 Gabarito,"Avenir Next",Arial,sans-serif;color:var(--navy);overflow:hidden;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:none;display:block}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hera{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2;will-change:transform}
+#hera svg{position:absolute;overflow:visible;filter:drop-shadow(6px 12px 7px rgba(6,20,70,.32))}
+.dai{position:fixed;z-index:3;inset:auto 0 0;height:calc(var(--dai) + env(safe-area-inset-bottom));padding:0 calc(var(--wk) + 14px) env(safe-area-inset-bottom);display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(18px,4vw,64px);background:linear-gradient(#fff,#f3f8fd 72%,#d6e3f0);box-shadow:0 -1px 0 #fff,0 -9px 16px -5px rgba(8,30,90,.34)}
+.dai .nan{white-space:nowrap;font-size:clamp(25px,2.7vw,42px);line-height:1;font-weight:800;letter-spacing:-.022em}
+.dai button{font:800 20px/1 Gabarito,Arial,sans-serif;color:var(--navy);background:var(--sun);border:0;border-radius:16px;padding:19px 26px 20px;cursor:pointer;box-shadow:inset 0 -5px 0 #eda900,inset 0 3px 0 #fff0a0;transition:transform .16s,box-shadow .16s}
+.dai button:hover{transform:translateY(-2px)}.dai button:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 #eda900,inset 0 2px 0 #fff0a0}
+.dai button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+@media (max-width:1000px){.dai .nan{font-size:23px}}.dai small{font-size:15px;opacity:.82;display:block}
+@media (max-width:760px){:root{--wk:9px;--dai:148px}body{font-size:16px}.dai{grid-template-columns:1fr auto;gap:4px 12px;align-content:center}.dai .nan{grid-column:1/-1;font-size:27px!important}.dai button{font-size:18px;padding:16px 18px 17px}}
+html:not(.gl) canvas,html:not(.gl) #hera{display:none}html:not(.gl) body{background:var(--sky)}
+html:not(.gl) h1{position:static;width:auto;height:auto;clip-path:none;padding:9vh 5vw;font:400 min(19vw,260px)/.9 Shrikhand,serif;color:var(--sun)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Squeaky Clean</h1>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="hera" aria-hidden="true"></div>
+<main class="dai">
+  <p class="nan">Window cleaning</p>
+  <p style="text-wrap:balance">From £18 a house, Monday to Saturday<small>Concept site by Rento</small></p>
+  <button type="button" id="b">Book a clean</button>
+</main>
+<script type="module" src="app.js?v=4d8516c3"></script>
+</body>
+</html>

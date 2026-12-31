@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Linger — Clear ice for slow drinks</title>
+<meta name="description" content="Two-inch cubes, balls and spears of clear ice, cut to order and packed in dry ice.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c92a14">
+<link rel="preload" href="fonts/climate.woff?v=58e9fabb" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/familjen.woff?v=58e9fabb" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c92a14'/%3E%3Cpath d='M16 5l10 5v12l-10 5-10-5V10z' fill='%23f3efe3'/%3E%3Cpath d='M16 15l10-5M16 15v12M16 15L6 10' stroke='%23c92a14' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=58e9fabb">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#order">Skip to order</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="head">
+  <a class="logo" href="#top" aria-label="Linger, back to top"><span aria-hidden="true">LINGER</span></a>
+  <nav class="rule" aria-label="Sections">
+    <i class="ticks" aria-hidden="true"></i>
+    <a href="#ice" data-at="8" style="--at:8">Cube</a>
+    <a href="#clear" data-at="16" style="--at:16">Clear</a>
+    <a href="#order" data-at="24" style="--at:24">Order</a>
+    <span class="mark" aria-hidden="true"><b></b><em>0 min</em></span>
+  </nav>
+  <a class="buy" href="#order"><span>From $24</span></a>
+</header>
+
+<main>
+  <section class="hold s0" id="top"><div class="pin">
+    <h1>LINGER</h1>
+    <div class="strip">
+      <p class="lead">Clear ice<br>for slow drinks.</p>
+      <p class="mid">Two-inch cubes, cut to order.</p>
+      <a class="cut" href="#order"><span>Order a box</span></a>
+    </div>
+  </div></section>
+
+  <section class="hold s1" id="ice"><div class="pin">
+    <h2>24 or 48 square inches</h2>
+    <div class="cap a"><p class="big">One two-inch cube.</p><p>24 square inches of cold touching your drink.</p></div>
+    <div class="cap b"><p class="big">The same ice in eight pieces.</p><p>48 square inches. That’s how a Negroni turns into pink water.</p></div>
+  </div></section>
+
+  <section class="hold s2" id="clear"><div class="pin">
+    <h2>Clear</h2>
+    <div class="cap a"><p class="big">Freezer ice goes cloudy.</p><p>It freezes from every side, so the air has nowhere to go.</p></div>
+    <div class="cap b"><p class="big">We freeze from the top.</p><p>Air and minerals sink ahead of the cold, for three days.</p></div>
+    <div class="cap c"><p class="big">Then we cut the bottom off.</p><p>What’s left has nothing in it.</p></div>
+  </div></section>
+
+  <section class="shop" id="order"><div class="pin">
+    <h2>Order</h2>
+    <form id="box" novalidate>
+      <fieldset class="kinds"><legend>Shape</legend>
+        <label><input type="radio" name="k" value="cube" checked><span><b>Cube</b><small>2 in</small></span></label>
+        <label><input type="radio" name="k" value="ball"><span><b>Ball</b><small>2½ in</small></span></label>
+        <label><input type="radio" name="k" value="spear"><span><b>Spear</b><small>5 in</small></span></label>
+      </fieldset>
+      <p class="what" id="what" aria-live="polite"><b>For a Negroni.</b> Sits square in a rocks glass.</p>
+      <div class="pay">
+        <p class="per" id="per">12 in a box</p>
+        <div class="step"><button type="button" data-n="-1" aria-label="One box less">−</button><output id="n">1</output><button type="button" data-n="1" aria-label="One box more">+</button></div>
+        <button class="cut go" type="submit"><span>Order <i id="sum">$24</i></span></button>
+      </div>
+      <p class="done" id="done" role="status"></p>
+    </form>
+  </div></section>
+
+  <section class="notes" id="notes">
+    <h2>Before the first pour</h2>
+    <dl>
+      <div><dt>Monday</dt><dd>We cut. Orders in by Sunday night go out in dry ice.</dd></div>
+      <div><dt>Wednesday</dt><dd>It’s at your door. Shipping is $9, or nothing from three boxes.</dd></div>
+      <div><dt>Freezer</dt><dd>Keep the lid on. Ice picks up the smell of whatever sits next to it.</dd></div>
+      <div><dt>Five minutes</dt><dd>Leave it on the counter before you pour. Straight from the freezer, it cracks.</dd></div>
+      <div><dt>Bars</dt><dd>From 20 boxes a week, we cut to the size of your glass.</dd></div>
+    </dl>
+  </section>
+
+  <footer class="end" id="end">
+    <p class="last">Take your time.</p>
+    <a class="cut" href="#order"><span>Order a box</span></a>
+    <p class="small">Linger is a concept brand. Design and code by Rento, 2026.</p>
+  </footer>
+</main>
+<script type="module" src="app.js?v=58e9fabb"></script>
+</body>
+</html>
