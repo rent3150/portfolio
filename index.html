@@ -4,116 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Rento｜小さなお店のWeb制作</title>
+<title>れんと｜小さなお店のWeb制作</title>
 <meta name="description" content="お店にある物を手がかりに、そのお店だけのページを作ります。スマホ表示の修正は4,500円から、1ページのサイト制作は15,000円から。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rento｜小さなお店のWeb制作">
+<meta property="og:title" content="れんと｜小さなお店のWeb制作">
 <meta property="og:description" content="店にある物で、店の顔をつくる。スマホ表示の修正から、1ページのサイト制作まで。">
-<meta property="og:image" content="https://rent3150.github.io/portfolio/img/og.jpg">
+<meta property="og:image" content="https://rent3150.github.io/portfolio/kuguru/img/og.jpg?v=55f3c40e">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff9eb3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%23ff9eb3' d='M0 0h10v30H0z'/%3E%3Cpath fill='%2370c1df' d='M10 0h10v30H10z'/%3E%3Cpath fill='%2314110f' d='M20 0h10v30H20z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho&family=WDXL+Lubrifont+JP+N&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho&display=swap">
-<link rel="stylesheet" href="style.css?v=f4acce81">
-<script>document.documentElement.classList.add('js')</script>
+<meta name="theme-color" content="#1d35c4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d35c4' d='M3 2h12v28H3zM17 2h12v28H17z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Sans+JP:wght@500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&text=%E9%9C%A7%E5%BE%85&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kuguru/style.css?v=76cf5da7">
+<script>document.documentElement.className='js';addEventListener('load',()=>setTimeout(()=>{const c=document.documentElement.classList;if(!c.contains('gl')&&!c.contains('sei'))c.add('sei')},400))</script>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
-
+<a class="skip" href="#price">料金へ移動</a>
 <header id="head">
-  <a class="logo" href="#top"><b>Rento</b><span>小さなお店のWeb制作</span></a>
-  <nav id="menyu" aria-label="ページ内">
-    <a href="#works">作品</a><a href="#price">料金</a><a href="#flow">流れ</a><a href="#faq">質問</a><a class="cta" href="#contact">相談する</a>
-  </nav>
-  <button class="hiraku" type="button" aria-expanded="false" aria-controls="menyu"><span>メニュー</span></button>
+  <a class="na" href="#top"><svg viewBox="0 0 326 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="17"><path d="M25 3V97M3 29H35.5L7 71.8M19 56L36 38Q61 12 66 37V74Q67 89 80 87Q91 85 97 70"/><path transform="translate(113)" d="M57 3L10 97M23 72L30 58Q39 42 50 48Q58 53 58 68V74Q58 90 72 89Q88 87 95 58"/><path transform="translate(226)" d="M30 3Q31 24 43 42M93 25Q46 38 25 57Q3 80 23 87Q32 90 50 90H95"/></g></svg><span>れんと</span></a>
+  <nav aria-label="ページ内"><a href="#price">料金</a><a href="#contact">相談する</a></nav>
 </header>
 
-<main id="main">
-<h1 class="vh" id="top">店にある物で、店の顔をつくる。Rento、小さなお店のWeb制作</h1>
+<main>
+<h1 class="yomi" id="top">れんと　小さなお店のWeb制作</h1>
 
-<!-- ==== 作品（3つ）。入れ替えるときは article を1つ差し替える。手順は README ==== -->
-<div class="san" id="works"><div class="pin">
+<!-- ==== 作品：布の部屋。スクロールで奥へ進む。入れ替える時は README ==== -->
+<section id="works" aria-label="作品"><div id="pin">
+  <canvas id="heya" aria-hidden="true"></canvas>
+  <ul id="fuda">
+    <li data-k="rento"><p class="hito">店にある物で、<br>店の顔をつくる。</p><p class="na2">小さなお店のWeb制作</p></li>
+    <li data-k="nobi" id="nobi"><p class="na2">ピラティススタジオ</p><a href="works/nobi/index.html" target="_blank" rel="noopener"><b>のび</b><i>サイトを見る</i></a></li>
+    <li data-k="kado" id="kado"><p class="na2">町の豆腐屋</p><a href="works/kado/index.html" target="_blank" rel="noopener"><b>かど</b><i>サイトを見る</i></a></li>
+    <li data-k="potori" id="potori"><p class="na2">線香花火の店</p><a href="works/potori/index.html" target="_blank" rel="noopener"><b>ぽとり</b><i>サイトを見る</i></a></li>
+    <li data-k="mikomi" id="case-mikomi"><p class="na2">茶碗の展覧会</p><a href="works/mikomi/index.html" target="_blank" rel="noopener"><b>見込</b><i>サイトを見る</i></a></li>
+    <li data-k="eight" id="case-eight"><p class="na2">ボクシングジム</p><a href="works/eightcount/index.html" target="_blank" rel="noopener"><b>エイトカウント</b><i>サイトを見る</i></a></li>
+    <li data-k="kiri" id="case-kirimachi"><p class="na2">霧の山の宿</p><a href="works/kirimachi/index.html" target="_blank" rel="noopener"><b>霧待</b><i>サイトを見る</i></a></li>
+  </ul>
+  <nav id="mihon" aria-label="作品"></nav>
+</div></section>
 
-  <article class="ma m1" id="nobi" data-ku="1" aria-labelledby="w1">
-    <div class="ji" data-moji="re" data-ch="れ"><span class="vh">れ：ばねで作った文字</span>
-      <a class="osu" href="#nobi" tabindex="-1" aria-hidden="true"></a>
-      <div class="hl"><p class="ku" aria-hidden="true"><span class="nobu">店に<br class="sp">ある物で、</span></p><p class="sub pc">小さなお店のWeb制作です。<br>ページを作り、崩れた表示を直します。</p></div>
-    </div>
-    <div class="setsu">
-      <p class="mono">れ<i>＝</i>ばね</p>
-      <h2 id="w1"><span class="nobu">のび</span></h2><p class="gyo">ピラティススタジオ</p>
-      <p class="hon">マシンのばねで、店名を書きました。同じ一本が背骨になり、体の動きになり、体験の六十分になります。</p>
-      <p class="mono2">時間割、料金、予約、地図まで</p>
-      <a class="miru" href="works/nobi/index.html" target="_blank" rel="noopener"><span class="vh">のびの</span>サイトを見る<i aria-hidden="true"></i><span class="vh">（新しいタブで開きます）</span></a>
-    </div>
-    <div class="naka"><video muted playsinline loop preload="none" poster="img/nobi.webp" data-src="img/nobi" width="1060" height="1000" aria-label="「のび」のページを、上から順に見ていく映像"></video></div>
-  </article>
-
-  <article class="ma m2" id="kado" data-ku="2" aria-labelledby="w2">
-    <div class="ji" data-moji="n" data-ch="ん"><span class="vh">ん：豆腐に彫って、しょうゆを流した文字</span>
-      <a class="osu" href="#kado" tabindex="-1" aria-hidden="true"></a>
-      <div class="hl"><p class="ku" aria-hidden="true">店の<br class="sp">顔を</p><p class="sub">名前の三文字は、<br class="sp">作品にした<br class="pc">三つの<br class="sp">店の物でできています。</p></div>
-    </div>
-    <div class="setsu">
-      <p class="mono">ん<i>＝</i>豆腐としょうゆ</p>
-      <h2 id="w2">かど</h2><p class="gyo">町の豆腐屋</p>
-      <p class="hon">豆腐に店名を彫って、しょうゆを流しました。包丁を入れるたびに形が変わり、一丁の豆腐が、三丁目まである町になります。</p>
-      <p class="mono2">品書き、朝の仕込み、道順まで</p>
-      <a class="miru" href="works/kado/index.html" target="_blank" rel="noopener"><span class="vh">かどの</span>サイトを見る<i aria-hidden="true"></i><span class="vh">（新しいタブで開きます）</span></a>
-    </div>
-    <div class="naka"><video muted playsinline loop preload="none" poster="img/kado.webp" data-src="img/kado" width="1060" height="1000" aria-label="「かど」のページを、上から順に見ていく映像"></video></div>
-  </article>
-
-  <article class="ma m3" id="potori" data-ku="3" aria-labelledby="w3">
-    <div class="ji" data-moji="to" data-ch="と"><span class="vh">と：線香花火のあかりで照らした文字</span>
-      <a class="osu" href="#potori" tabindex="-1" aria-hidden="true"></a>
-      <div class="hl"><p class="ku" aria-hidden="true">つくる。</p><p class="sub"><span>スマホ表示の修正</span><b>4,500</b>円〜<br><span>1ページの制作</span><b>15,000</b>円〜</p></div>
-    </div>
-    <div class="setsu">
-      <p class="mono">と<i>＝</i>線香花火のあかり</p>
-      <h2 id="w3">ぽとり</h2><p class="gyo">線香花火の店</p>
-      <p class="hon">名前を照らすのは、花火のあかりだけ。火がついてから落ちるまでが、一ページです。最後に一本、自分でつけられます。</p>
-      <p class="mono2">作り方、品書き、取り置きまで</p>
-      <a class="miru" href="works/potori/index.html" target="_blank" rel="noopener"><span class="vh">ぽとりの</span>サイトを見る<i aria-hidden="true"></i><span class="vh">（新しいタブで開きます）</span></a>
-    </div>
-    <div class="naka"><video muted playsinline loop preload="none" poster="img/potori.webp" data-src="img/potori" width="1060" height="1000" aria-label="「ぽとり」のページを、上から順に見ていく映像"></video></div>
-  </article>
-
-</div></div>
-
-<!-- ==== 熱い店：エイトカウント（最初の画面をそのまま組み直した物。画面に入ると 1→8 を一度だけ数える。app.js「熱い店」） ==== -->
-<section class="atsui" id="case-eight" aria-labelledby="h-atsui">
-  <h2 id="h-atsui">熱い店には、<br class="sp">熱い顔。</h2>
-  <a href="works/eightcount/index.html" target="_blank" rel="noopener">
-    <span class="kazu" aria-hidden="true"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i><i class="k6"></i><i class="k7"></i><i class="k8"></i></span>
-    <img class="hito" src="works/eightcount/img/shu.webp" width="1500" height="1584" loading="lazy" alt="白いグローブで顔を守る、ボクシングの構えの人">
-    <h3 aria-label="エイトカウント"><i class="e1"></i><i class="e2"></i></h3>
-    <span class="ann"><b>ボクシングジム</b><span>開くと、8つ数えて<br>はじまります。</span></span>
-    <span class="miru">サイトを見る<i aria-hidden="true"></i></span><span class="vh">（新しいタブで開きます）</span>
-  </a>
-</section>
-
-<!-- ==== ほかの作例 ==== -->
-<section class="hoka" id="more" aria-labelledby="h-hoka">
-  <h2 id="h-hoka">静かな店には、<br>静かな顔。</h2>
-  <article class="mikomi" id="case-mikomi">
-    <a href="works/mikomi/index.html" target="_blank" rel="noopener"><span class="wan"><img src="img/mikomi.webp" width="900" height="900" loading="lazy" alt="真上から見た、黒い天目茶碗の内側"></span><h3>見込</h3><p>茶碗の内側だけを見る、展覧会。<br>立体は使わず、本物の写真と余白だけで。</p><span class="vh">（新しいタブで開きます）</span></a>
-  </article>
-  <article class="kiri" id="case-kirimachi">
-    <a href="works/kirimachi/index.html" target="_blank" rel="noopener"><picture><source media="(max-width:860px)" srcset="img/kirimachi-s.webp" width="960" height="800"><img src="img/kirimachi.webp" width="2400" height="1000" loading="lazy" alt="霧がかかった、針葉樹の山"></picture><div class="fuda"><h3>霧待</h3><p class="yomi"><span>霧の山が、部屋の窓になる。</span><span>日付ではなく、天気で予約する宿。</span><span>部屋も景色も、本物の写真。</span></p></div><span class="vh">（新しいタブで開きます）</span></a>
-  </article>
-  <p class="kotowari">作品は、すべて架空のお店や催しを想定した自主制作です。見込の茶碗の写真は、クリーブランド美術館が CC0 で公開しているものです。エイトカウントと霧待の写真は Unsplash で、写っている人や場所は、架空のジムや宿と関係ありません。</p>
-</section>
-
-<!-- ==== 直した例。くずれた画面が、幅の指定ひとつで直る（style.css の .pe の width だけが変わる） ==== -->
+<!-- ==== 直した例。幅の指定ひとつで直る（.pe の width だけが変わる） ==== -->
 <section class="soto" id="case-kobo" aria-labelledby="h-soto">
   <div class="iu">
     <h2 id="h-soto">ボタンが、<br>画面の<span class="kae"><i>外</i><i aria-hidden="true">中</i></span>。</h2>
     <p>パソコンに合わせた幅が、スマホにも残っていました。<br class="pc">直すのは、その一か所だけ。</p>
-    <button type="button" class="nao" id="nao"><span>直す</span></button><p class="vh" role="status" id="naotta"></p>
-    <p class="mihon">見本のために、わざとくずした画面です。　<a href="#price">スマホ表示の修正　4,500円〜</a></p>
+    <button type="button" class="nao" id="nao"><span>直す</span></button><p class="yomi" role="status" id="naotta"></p>
+    <p class="mih">見本のために、わざとくずした画面です。</p>
   </div>
   <div class="tel" id="tel" role="img" aria-label="豆腐屋のページを開いたスマホ。文が途中で切れ、取り置きのボタンは画面の右の外にある">
     <div class="pe" aria-hidden="true">
@@ -123,24 +59,26 @@
       <p class="bun1">朝に作って、その日に売りきります。角の立った、白い豆腐です。</p>
       <p class="kau"><b>一丁 260円</b><span>取り置きする</span></p>
     </div>
-    <i class="kage" aria-hidden="true"></i><i class="waku" aria-hidden="true"></i>
+    <i class="waku" aria-hidden="true"></i>
   </div>
 </section>
 
-<!-- ==== 料金 ==== -->
+<!-- ==== 料金：竿に下げた、3枚ののれん ==== -->
 <section class="ryo" id="price" aria-labelledby="h-ryo">
   <h2 id="h-ryo">料金</h2>
+  <div class="sao">
   <ol>
-    <li><h3>スマホ表示の修正</h3><p class="yen"><b>4,500</b>円〜</p><p class="nani">はみ出した文字や画像、押せないボタンを直します。PCの表示は、そのまま。静的なページ1ページ・1か所の場合です。</p><a href="#contact" data-kind="fix">相談する</a></li>
-    <li><h3>1ページのサイト制作</h3><p class="yen"><b>15,000</b>円〜</p><p class="nani">お店の紹介、メニュー、営業時間、予約への案内を1ページに。スマホ対応と、修正2回まで。約1週間が目安です。</p><a href="#contact" data-kind="site">相談する</a></li>
-    <li><h3>作業の自動化</h3><p class="yen"><em>お見積もり</em></p><p class="nani">毎月の集計や転記、メールの通知を、Googleスプレッドシート（GAS）やPythonで自動にします。</p><a href="#contact" data-kind="auto">相談する</a></li>
+    <li class="n1"><div><h3>スマホ表示の修正</h3><p class="yen"><b>4,500</b>円〜</p><p class="nani">はみ出した文字や画像、押せないボタンを直します。PCの表示は、そのまま。静的なページ<span class="nb">1ページ・1か所</span>の場合です。</p><a href="#sodan" data-kind="fix">相談する</a></div></li>
+    <li class="n2"><div><h3>1ページのサイト制作</h3><p class="yen"><b>15,000</b>円〜</p><p class="nani">お店の紹介、メニュー、営業時間、予約への案内を1ページに。スマホ対応と、修正2回まで。<span class="nb">約1週間</span>が目安です。</p><a href="#sodan" data-kind="site">相談する</a></div></li>
+    <li class="n3"><div><h3>作業の自動化</h3><p class="yen"><em>お見積もり</em></p><p class="nani">毎月の集計や転記、メールの通知を、Googleスプレッドシート（GAS）やPythonで自動にします。</p><a href="#sodan" data-kind="auto">相談する</a></div></li>
   </ol>
+  </div>
   <p class="chui">「のび」「かど」「ぽとり」のような立体の絵や動きは、15,000円には含まれません。内容を聞いて、別にお見積もりします。金額と納期は、いつも作業の前に確定します。お見積もりは無料です。</p>
 </section>
 
 <!-- ==== 流れ ==== -->
 <section class="naga" id="flow" aria-labelledby="h-naga">
-  <h2 id="h-naga"><span class="nobu">ご依頼の流れ</span></h2>
+  <h2 id="h-naga">ご依頼の流れ</h2>
   <div class="haba" id="haba" aria-hidden="true"></div>
   <ol>
     <li><h3>相談</h3><p>気になる所を、メッセージで送ってください。ページのURLや、お店の写真があると早く進みます。</p></li>
@@ -160,34 +98,34 @@
     <details><summary>納品は、どんな形ですか？</summary><p>ZIPファイル1つです。直したファイル、お預かりした元のファイル、変更点の一覧、PCとスマホで確かめた画面が入っています。</p></details>
     <details><summary>どこから連絡すればいいですか？</summary><p>このページをご案内したクラウドソーシングサービスの、メッセージ機能からお願いします。メールアドレスやLINEは伺っていません。制作会社の方は、お送りしたメールやフォームへのご返信でお願いします。</p></details>
     <details><summary>作業や返信の時間は？</summary><p>平日の19〜24時と、土日に作業しています。返信は24時間以内です。</p></details>
-    <details><summary>どんな人が、何を使って作っていますか？</summary><p>Rento（レント）です。HTML、CSS、JavaScriptで作ります。制作と確認の補助にAI（Claude Code・Codex）を使います。AIが出したものをそのまま納品することはなく、スマホでの見え方まで自分の目で確かめます。</p></details>
+    <details><summary>どんな人が、何を使って作っていますか？</summary><p>れんと（Rento）です。HTML、CSS、JavaScriptのページを、AI（Claude Code・Codex）と一緒に作ります。方向と仕上がりは自分で決め、スマホでの見え方まで、自分の目で確かめてから納品します。</p></details>
   </div>
 </section>
 
-<!-- ==== 相談：つぎは、あなたの店の名前 ==== -->
-<section class="tsugi" id="contact" aria-labelledby="h-tsugi" data-mono="tofu">
-  <div class="ban" id="ban" data-ch="あなたの店" aria-hidden="true"></div>
-  <div class="ue">
-    <h2 id="h-tsugi">つぎは、<br>あなたの店の名前。</h2>
+<!-- ==== 相談：見ている人の店の名前が、のれんに染まる（布は、上の部屋と同じ描き手を引っこして使う） ==== -->
+<section class="tsugi" id="contact" aria-labelledby="h-tsugi">
+  <div class="pin2" id="pin2" data-ch="あなたの店"><i class="take" aria-hidden="true"></i>
     <form id="namae" class="namae">
-      <div class="ire"><label for="mise">お店の名前を入れてみてください</label><input id="mise" name="mise" type="text" maxlength="6" autocomplete="off" placeholder="六文字まで" enterkeyhint="done"></div>
-      <fieldset class="mono-e"><legend>何で書くか</legend><div><label><input type="radio" name="mono" value="tofu" checked><span>豆腐としょうゆ</span></label><label><input type="radio" name="mono" value="hi"><span>線香花火</span></label></div></fieldset>
+      <h2 id="h-tsugi">つぎは、あなたの店の名前。</h2>
+      <label class="yomi" for="mise">お店の名前</label><input id="mise" name="mise" type="text" maxlength="6" autocomplete="off" placeholder="お店の名前（六文字まで）" enterkeyhint="done">
       <p class="chotto">入れた文字は、保存も送信もしません。</p>
     </form>
+    <fieldset id="iro"><legend class="yomi">染める色</legend></fieldset>
   </div>
-  <div class="shita">
-    <div class="osoe"><h3>相談の文を、<br>ここで用意できます。</h3><p>種類を選んで、書き込んで、コピー。あとは、このページをご案内したサービスのメッセージ欄に貼るだけです。このページからは送信されません。</p><p>返信は24時間以内。お見積もりは無料です。</p></div>
-    <div class="kaku">
-      <div class="shu" role="group" aria-label="相談の種類"><button type="button" data-kind="fix" aria-pressed="false">表示の修正</button><button type="button" data-kind="site" aria-pressed="true">サイト制作</button><button type="button" data-kind="auto" aria-pressed="false">自動化</button><button type="button" data-kind="other" aria-pressed="false">まだ決めていない</button></div>
-      <label class="vh" for="bun">相談の下書き</label>
-      <textarea id="bun" rows="6">【ご相談】1ページのサイト制作
+</section>
+<section class="shita" id="sodan" aria-labelledby="h-sodan">
+  <div class="osoe"><h2 id="h-sodan">相談の文を、<br>ここで用意できます。</h2><p>種類を選んで、書き込んで、コピー。あとは、このページをご案内したサービスのメッセージ欄に貼るだけです。このページからは送信されません。</p><p>返信は24時間以内。お見積もりは無料です。</p></div>
+  <div class="kaku">
+    <div class="shu" role="group" aria-label="相談の種類"><button type="button" data-kind="fix" aria-pressed="false">表示の修正</button><button type="button" data-kind="site" aria-pressed="true">サイト制作</button><button type="button" data-kind="auto" aria-pressed="false">自動化</button><button type="button" data-kind="other" aria-pressed="false">まだ決めていない</button></div>
+    <label class="yomi" for="bun">相談の下書き</label>
+    <textarea id="bun" rows="6">【ご相談】1ページのサイト制作
 お店の名前・業種：
 載せたい内容（メニュー・営業時間など）：
 ご希望の時期：</textarea>
-      <button type="button" class="copy" id="copy">下書きをコピーする</button><p class="dekita" role="status" id="dekita"></p>
-    </div>
+    <button type="button" class="copy" id="copy">下書きをコピーする</button><p class="dekita" role="status" id="dekita"></p>
   </div>
 </section>
+
 <!-- ==== 制作会社の方へ（営業の文章から #partner で直接開く） ==== -->
 <section class="kaisha" id="partner" aria-labelledby="h-kaisha">
   <h2 id="h-kaisha">制作会社の<br>方へ</h2>
@@ -197,7 +135,7 @@
       <div><dt>できること</dt><dd>HTML・CSS・JavaScriptでのコーディング、スマホ対応、崩れた表示の修正、控えめな動き、ブラウザで動く立体</dd></div>
       <div><dt>WordPress</dt><dd>自主制作で、試験用の環境に3つ作りました。公開中のサイトでの経験は、まだありません</dd></div>
       <div><dt>作業の時間</dt><dd>平日の19〜24時と、土日。在宅で作業しています</dd></div>
-      <div><dt>AI</dt><dd>制作と確認の補助に使っています。使わない案件では、ご指示に従います。お預かりした資料は、許可なくAIに渡しません</dd></div>
+      <div><dt>AI</dt><dd>AIと一緒に作っています。方向と仕上がりの判断と、スマホでの確認は自分でします。AIを使ってはいけない案件では、ご指示に従います。お預かりした資料は、許可なくAIに渡しません</dd></div>
       <div><dt>進め方</dt><dd>範囲・金額・納期を決めてから始めます</dd></div>
       <div><dt>ご連絡</dt><dd>お送りしたメールやフォームへの、ご返信でお願いします</dd></div>
     </dl>
@@ -205,13 +143,11 @@
 </section>
 </main>
 
-<footer><p>Rento　小さなお店のWeb制作</p><p>掲載作品は、すべて架空の店舗による自主制作です。</p><a href="#partner">制作会社の方へ</a><a href="#top">いちばん上へ</a></footer>
-<div class="soko" id="soko"><a href="#price">料金を見る</a><a href="#contact">相談する</a></div>
+<footer><p class="kotowari">作品は、すべて架空のお店や催しを想定した自主制作です。見込の茶碗の写真は、クリーブランド美術館が CC0 で公開しているものです。エイトカウントと霧待の写真は Unsplash で、写っている人や場所は、架空のジムや宿と関係ありません。</p><p><a href="#partner">制作会社の方へ</a><a href="#top">いちばん上へ</a></p></footer>
 
-<script src="bane.js?v=c65c3956" defer></script>
-<script src="tofu.js?v=d69c4d4c" defer></script>
-<script src="fire.js?v=061b639e" defer></script>
-<script src="moji.js?v=f91bafa0" defer></script>
-<script src="app.js?v=017cf78b" defer></script>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="nijimi" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".11 .07" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<script src="kuguru/ji.js?v=d87b94db"></script><script src="kuguru/nuno.js?v=f5be12ce"></script><script src="kuguru/hikari.js?v=fb4c1e3f"></script><script src="kuguru/heya.js?v=eedd917d"></script>
+<script src="kuguru/mono/bane.js?v=ea7af246"></script><script src="kuguru/mono/tofu.js?v=d0d8693c"></script><script src="kuguru/mono/fire.js?v=c482ad00"></script>
+<script src="kuguru/sakuhin.js?v=43c5916b"></script><script src="kuguru/app.js?v=8acaad86"></script><script src="kuguru/shita.js?v=37a00be3"></script>
 </body>
 </html>
