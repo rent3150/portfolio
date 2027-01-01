@@ -141,9 +141,9 @@ html:not(.js) .pin2,.sei .pin2{background:url(img/ori.webp?v=55acb147) 0 0/300px
   .sao ol{grid-template-columns:1fr;row-gap:0}.sao li+li{margin-top:-8px}.sao li:not(:first-child)::before{display:none}.sao li:nth-child(1){z-index:3}.sao li:nth-child(2){z-index:2}.sao li>div{padding:46px 26px 54px}.sao li+li>div{padding-top:40px}.yen{height:auto;margin:14px 0 20px}.yen b{font-size:min(19vw,120px)}.yen em{font-size:30px}.ryo li a{padding-top:1.2em}
   .naga ol{grid-template-columns:1fr;row-gap:22px}
   .shitsu,.kaisha,.shita{display:block}.shitsu>h2,.kaisha>h2{margin-bottom:28px}.kaisha h2 br{display:none}.kaisha dl>div{grid-template-columns:1fr;gap:.2em}.kaku{margin-top:34px}.copy{width:100%}
-  .namae{width:auto;right:var(--m)}.namae input{font-size:18px}#iro{bottom:23.4%}#iro input:checked+u{height:40px}#iro label{height:46px}
+  .namae{width:auto;right:var(--m)}.namae h2{color:var(--c);text-shadow:0 0 .3em var(--h),0 0 .6em var(--h),0 0 1em var(--h)}.namae input{font-size:18px}#iro{bottom:max(23.4%,calc(136px + var(--bar) + env(safe-area-inset-bottom)))}#iro input:checked+u{height:40px}#iro label{height:46px}
   footer{display:block}footer p+p{margin-top:18px}footer a{margin:0 2em 0 0}
 }
-@media(max-width:860px) and (max-height:720px) and (orientation:portrait){#iro{bottom:136px}}
+@media(max-width:860px) and (max-height:720px) and (orientation:portrait){#iro{bottom:calc(136px + var(--bar) + env(safe-area-inset-bottom))}}
 @media(max-height:500px) and (orientation:landscape){.namae{width:min(24em,52vw);right:auto}.namae h2{color:var(--c);transition:color .5s}.namae input{padding:.35em .6em;margin:.35em 0}#iro{bottom:calc(var(--m)*.95 + var(--bar) + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}

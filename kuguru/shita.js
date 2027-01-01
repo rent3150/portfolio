@@ -4,6 +4,10 @@
   const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, ss = x => (x = cl(x), x * x * (3 - 2 * x)), mix = (a, b, t) => a + (b - a) * t, K = () => root.classList.contains('gl') && window.Kg;
   const head = $('#head'), works = $('#works'), pin2 = $('#pin2');
 
+  /* ---- 改行：言葉の切れ目で折る指定（auto-phrase）がない Safari などでは、切れ目に印を入れる ---- */
+  if (!CSS.supports('word-break', 'auto-phrase') && window.Intl?.Segmenter) { const sg = new Intl.Segmenter('ja', { granularity: 'word' });
+    for (const e of $$('p,dd')) { const T = document.createTreeWalker(e, 4), L = []; while (T.nextNode()) L.push(T.currentNode); for (const t of L) { const f = document.createDocumentFragment(); let b = ''; for (const { segment: s } of sg.segment(t.data)) { if (b && (/[、。！？]$/.test(b) && !/^[、。！？」）]/.test(s) || /[ぁ-ん」）]$/.test(b) && !/(^|[^ぁ-ん])[おご]$/.test(b) && /^[一-龠々ァ-ヶA-Za-z0-9「（]/.test(s))) { f.append(b, document.createElement('wbr')); b = '' } b += s } f.append(b); t.replaceWith(f) } e.style.wordBreak = 'keep-all'; e.style.overflowWrap = 'anywhere' } }
+
   /* ---- 上の帯：布の部屋では隅の文字だけ。下のページでは生成りの帯になり、下へ読むあいだは隠れる ---- */
   let ly = scrollY; const obi = () => { const y = scrollY, a = works.getBoundingClientRect().bottom > 190, r = pin2.getBoundingClientRect(), b = r.top < 40 && r.bottom > Math.min(320, innerHeight * .45), nu = a || b; head.classList.toggle('men', !nu); if (nu) head.classList.remove('kakure'); else if (Math.abs(y - ly) > 5) head.classList.toggle('kakure', y > ly); ly = y };
   addEventListener('scroll', obi, { passive: true }); obi();
