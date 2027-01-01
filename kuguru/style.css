@@ -1,0 +1,149 @@
+/* 上は布の部屋（文字は四隅だけ）、下は生成りの布。1枚の布の続きに見せる */
+:root{--c:#fff;--h:#1d35c4;--m:clamp(18px,2.1vw,34px);--pad:clamp(20px,5.2vw,104px);--kin:#ebe6db;--sumi:#1f1b17;--ai:#2039c9;--beni:#d8231f;--kiri:#cdd5d2;--bar:calc(100lvh - 100svh)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#d8d4ca}
+body{font:500 clamp(14px,.98vw,18px)/1.9 "IBM Plex Sans JP",system-ui,sans-serif;color:var(--sumi);letter-spacing:.03em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+p,dd,h2{word-break:auto-phrase}a{color:inherit;text-decoration:none}ul,ol{list-style:none}i,em{font-style:normal}img{display:block;max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;background:none;border:0}fieldset{border:0;min-width:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.yomi,.na span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:60;background:var(--sumi);color:#fff;padding:10px 16px}.skip:focus{top:12px}
+
+/* ==== 上の帯 ==== */
+#head{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;color:var(--c);font-size:13px;letter-spacing:.04em;line-height:1.6;opacity:0;transition:opacity .8s,transform .45s cubic-bezier(.3,0,.1,1),color .4s;pointer-events:none}
+#head>*{pointer-events:auto}
+.gl.hajime #head,.sei #head,html:not(.js) #head{opacity:1}#head.kakure{transform:translateY(-105%)}
+.na{padding:calc(var(--m)*.9) var(--m)}.na svg{display:block;height:clamp(20px,1.75vw,26px);width:auto}
+#head nav{font-weight:600;padding-right:var(--m)}#head nav a{display:inline-block;padding:calc(var(--m)*.9) 0 14px;margin-left:clamp(20px,2.2vw,36px);text-shadow:0 0 .4em var(--h),0 0 .4em var(--h),0 0 .9em var(--h);transition:text-shadow .3s}
+.peji #head nav a,#head.men nav a{text-shadow:none}
+#head nav a::after,#fuda i::after{content:"";display:block;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#head nav a:hover::after{transform:scaleX(1);transform-origin:left}
+#head.men{color:var(--sumi);background:url(img/ori.webp?v=55acb147) 0 0/300px,var(--kin);background-blend-mode:multiply}
+
+/* ==== 布の部屋 ==== */
+#works{position:relative;height:calc(100vh*5.71);height:calc(100lvh*5.71)}
+#pin,.pin2{height:100vh;height:100lvh;overflow:hidden;overflow:clip;color:var(--c);font-size:13px;line-height:1.6;letter-spacing:.04em}
+#pin{position:sticky;top:0}
+#heya{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#fuda li>*{text-shadow:0 0 .4em var(--h),0 0 .4em var(--h),0 0 .9em var(--h)}
+.js #fuda li{position:absolute;left:var(--m);bottom:calc(var(--m)*.95 + var(--bar) + env(safe-area-inset-bottom));z-index:2;visibility:hidden;transition:visibility 0s .3s}
+#fuda li>*{display:block;transition:transform .3s cubic-bezier(.6,0,.9,.4),opacity .25s}
+.js #fuda li>*{opacity:0;transform:translateY(14px)}
+.js.gl #fuda li.on{visibility:visible;transition:visibility 0s}
+.js.gl #fuda li.on>*{opacity:1;transform:none;transition:transform .7s cubic-bezier(.15,.85,.2,1),opacity .45s}
+#fuda li.on>*:nth-child(2){transition-delay:.07s}
+#fuda b{font-weight:600;font-size:clamp(21px,1.75vw,27px);line-height:1.25;letter-spacing:.02em;margin-right:1.1em}
+#fuda a{display:flex;align-items:baseline;padding-top:2px}#fuda i{font-weight:600}#fuda i::after{transform:none;transform-origin:left}
+@media(hover:hover){#fuda a:hover i::after{animation:hiku .55s cubic-bezier(.3,.7,.2,1)}}@keyframes hiku{from{transform:scaleX(0)}}
+.hito,.namae h2{font-weight:600;font-size:clamp(17px,1.5vw,23px);line-height:1.5;letter-spacing:.03em}.hito{margin-bottom:.35em}
+#mihon,#iro{position:absolute;right:calc(var(--m) - 5px);bottom:calc(var(--m)*.95 + var(--bar) + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:flex-end}
+#mihon button,#iro label{width:25px;height:62px;padding:0 5px;display:flex;align-items:flex-start;position:relative;cursor:pointer}
+#mihon u,#iro u{display:block;width:100%;height:30px;background:var(--s);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);transition:height .6s cubic-bezier(.2,.9,.2,1)}
+#mihon button:hover u,#iro label:hover u{height:40px}#mihon button.on u,#iro input:checked+u{height:58px}
+#iro input{position:absolute;inset:0;opacity:0;cursor:pointer}#iro input:focus-visible+u{outline:2px solid var(--c);outline-offset:4px}
+#mihon span{position:absolute;right:5px;bottom:100%;white-space:nowrap;font-weight:600;opacity:0;transform:translateY(5px);transition:.25s;pointer-events:none}
+#mihon button:hover span,#mihon button:focus-visible span{opacity:1;transform:none}
+#mihon{opacity:0;transition:opacity .8s}.gl.hajime #mihon{opacity:1}
+.gl:not(.hajime) #fuda li.on>*{opacity:0!important;transform:translateY(14px)!important}
+
+/* 外の部屋。明るい霧の上なので、濃い字に */
+.soto2 #fuda,.soto2 #mihon{--c:#1b2825;--h:#d3dad8;color:var(--c)}#pin::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--kiri) 92%);opacity:0;transition:opacity .9s;pointer-events:none}#pin.soto2::after{opacity:1}
+
+/* ==== 下のページ：生成りの布 ==== */
+.soto,.ryo,.naga,.shitsu,.shita,.kaisha{position:relative;padding:clamp(84px,9vw,170px) var(--pad);background:url(img/ori.webp?v=55acb147) 0 0/300px,linear-gradient(in oklab,var(--u),var(--s));background-blend-mode:multiply}main>section+section{margin-top:-2px}
+/* 1枚の長い布を、下へ行くほど染め分ける（ぼかし染め）。となりの区画と、色がつながる */
+.soto{--u:var(--kiri);--s:#f1e8d4}.ryo{--u:#f1e8d4;--s:#f6dfa2}.naga{--u:#f6dfa2;--s:#ffc936}.shitsu{--u:#ffc936;--s:#ff9d8c}.shita{--u:color-mix(in oklab,var(--some,#1d35c4) 40%,#eaf6f8);--s:#d9e6de}.kaisha{--u:#d9e6de;--s:#f1e8d4}
+.nb{white-space:nowrap}main h2{font-weight:700;line-height:1.35;letter-spacing:.01em}.ryo>h2,.naga>h2,.shitsu>h2,.kaisha>h2,.osoe h2{font-size:clamp(26px,2.9vw,54px)}
+.soto h2,.yen b{filter:url(#nijimi)}
+
+/* 直した例。上は霧の色から始まる */
+.soto{--p:clamp(262px,23.5vw,440px);display:grid;grid-template-columns:1fr calc(var(--p)*1.7);column-gap:var(--pad);align-items:center;overflow:clip;padding-top:clamp(130px,15vw,280px)}
+.soto::before{content:"";position:absolute;inset:0 0 auto;height:clamp(200px,34vw,620px);background:linear-gradient(var(--kiri),color-mix(in srgb,var(--kiri) 45%,transparent) 45%,transparent);pointer-events:none}
+.soto>*{position:relative}
+.soto h2{white-space:nowrap;font-size:clamp(34px,5.3vw,104px);line-height:1.25;letter-spacing:-.02em}.kae{display:inline-grid;height:1.25em;overflow:clip;vertical-align:bottom}.kae i{grid-area:1/1;transition:transform .5s cubic-bezier(.6,0,.2,1)}.kae i+i{transform:translateY(105%);color:var(--beni)}.naotta .kae i{transform:translateY(-105%)}.naotta .kae i+i{transform:none}
+.iu>p{margin-top:1.5em;text-wrap:pretty}.nao{margin-top:1.8em;font-weight:700;font-size:clamp(17px,1.4vw,26px);line-height:1.4;padding:.8em 0;width:10em;text-align:center;color:#fff;background:var(--ai);outline:1.5px dashed rgba(255,255,255,.55);outline-offset:-7px}.nao:hover{background:#1629a6}.nao:focus-visible{outline:2px solid var(--sumi);outline-offset:4px}html:not(.js) .nao{display:none}
+.iu .mih{font-size:.86em;margin-top:1.5em}
+.tel{width:var(--p);height:calc(var(--p)*1.72);--r:calc(var(--p)*.1)}
+.pe{-webkit-mask:linear-gradient(90deg,#000 0 var(--p),rgba(0,0,0,.24) 0);mask:linear-gradient(90deg,#000 0 var(--p),rgba(0,0,0,.24) 0);width:170%;height:100%;background:#f7c42f;transition:width .95s cubic-bezier(.65,0,.15,1);font-size:calc(var(--p)*.05);line-height:1.7;letter-spacing:0;overflow:hidden;border-radius:var(--r) 0 0 var(--r)}.naotta .pe{width:100%}
+.obi1{display:flex;justify-content:space-between;padding:calc(var(--p)*.07) calc(var(--p)*.075) 0;font-weight:700}.obi1 b{font:400 1.12em/1.5 "Dela Gothic One",sans-serif}
+.pe img{width:100%;height:calc(var(--p)*.8);object-fit:cover}
+.na1{font:400 calc(var(--p)*.19)/1.1 "Dela Gothic One",sans-serif;padding:0 calc(var(--p)*.07)}.bun1{padding:.7em calc(var(--p)*.075) 0;font-weight:700;min-height:4.1em}
+.kau{display:flex;justify-content:space-between;align-items:center;padding:.9em calc(var(--p)*.075) 0;white-space:nowrap}.kau b{font-weight:700;font-size:1.15em}.kau span{background:var(--sumi);color:#fff;font-weight:700;padding:.75em 1.15em;line-height:1.3}
+.waku{position:absolute;inset:-2px;border:calc(var(--p)*.035) solid var(--sumi);border-radius:calc(var(--r)*1.15)}
+
+/* 料金：竿に下げた3枚ののれん */
+.ryo{padding-top:clamp(76px,5.4vw,96px)}
+.sao{--sh:clamp(11px,1vw,18px);position:relative;margin:clamp(30px,3.4vw,64px) calc(var(--pad)*-1) 0;padding:0 var(--pad)}
+.sao::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:var(--sh);background:linear-gradient(#6d5636,#c9a873 22%,#a98754 52%,#5d4527);box-shadow:0 14px 18px -6px rgba(60,45,25,.30)}
+.sao ol{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(6px,.7vw,14px);perspective:1500px;perspective-origin:50% 0}
+.sao li{--k:url(img/kire1.webp?v=289f0b59);position:relative;z-index:1;padding-top:calc(var(--sh) + 5px);transform-origin:50% 0;transform:rotateX(calc(var(--yu,0)*1deg));will-change:transform;filter:drop-shadow(10px 18px 14px rgba(60,45,25,.24))}
+.sao li>div{position:relative;height:100%;display:flex;flex-direction:column;padding:clamp(54px,5.4vw,100px) clamp(22px,2.5vw,48px) clamp(50px,4.6vw,86px);background:url(img/ori.webp?v=55acb147) 0 0/260px,var(--b);background-blend-mode:multiply;color:var(--t);-webkit-mask:var(--k) 0 0/100% 100%;mask:var(--k) 0 0/100% 100%}
+.sao li>div::before{content:"";position:absolute;inset:0;background:var(--k) 0 0/100% 100%,var(--kg);background-blend-mode:screen;mix-blend-mode:multiply;pointer-events:none}
+.sao li>div::after{content:"";position:absolute;inset:-9px 13px 26px;border:1.5px dashed currentColor;opacity:.34;pointer-events:none}
+.sao li>div>*{position:relative}
+/* 竿を通す、布の輪 */
+.sao li::before{content:"";position:absolute;z-index:2;left:.6%;right:.6%;top:-3px;height:calc(var(--sh) + 14px);background:linear-gradient(rgba(0,0,0,.22),rgba(255,255,255,.16) 30%,rgba(0,0,0,.10) 62%,rgba(0,0,0,.26)),var(--b);-webkit-mask:linear-gradient(90deg,#000 0 76%,transparent 76%) 0 0/calc(100%/6.76) 100%;mask:linear-gradient(90deg,#000 0 76%,transparent 76%) 0 0/calc(100%/6.76) 100%}
+.n1{--b:#2c47dc;--t:#fff;--kg:#0a1f9a}.n2{--b:#ff8da4;--t:#4d0a1c;--kg:#a8152f}.sao .n2{--k:url(img/kire2.webp?v=4cc9d834)}.n3{--b:#3b322b;--t:#f7d9a8;--kg:#241408}.sao .n3{--k:url(img/kire3.webp?v=def4dd6c)}
+.ryo h3{font-weight:600;font-size:clamp(17px,1.5vw,28px);line-height:1.5}
+.yen{font-weight:600;white-space:nowrap;line-height:1;margin:clamp(14px,1.7vw,32px) 0 clamp(16px,1.9vw,36px);height:clamp(60px,6.9vw,128px);display:flex;align-items:flex-end}.yen b{font-weight:700;font-size:clamp(60px,7.1vw,132px);letter-spacing:-.055em;line-height:.86;margin:0 .1em 0 -.03em}.yen em{font-weight:700;font-size:clamp(28px,2.9vw,54px)}
+.nani{line-height:1.9;text-wrap:pretty}.ryo li a{align-self:flex-start;margin-top:auto;font-weight:600;font-size:1.06em;padding:1.5em 0 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}.ryo li a:hover{animation:hiku2 .55s cubic-bezier(.3,.7,.2,1)}@keyframes hiku2{from{background-size:0 1.5px}}
+.chui{margin-top:clamp(36px,3.6vw,70px);max-width:46em;text-wrap:pretty}
+
+/* 流れ */
+.naga{padding-top:clamp(50px,5vw,96px)}
+.haba{position:relative;height:clamp(140px,15.5vw,290px);margin:0 calc(var(--pad)*-1)}.haba canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.naga ol{counter-reset:n;display:grid;grid-template-columns:repeat(5,1fr);column-gap:clamp(18px,2.6vw,52px)}
+.naga h3{font-size:clamp(18px,1.55vw,29px);font-weight:700;line-height:1.5}.naga li{counter-increment:n}.naga h3::before{content:counter(n);color:var(--beni);margin-right:.55em}.naga li p{margin-top:.5em;line-height:1.85;text-wrap:pretty}
+
+/* 質問。仕切りは縫い目 */
+.shitsu{display:grid;grid-template-columns:4fr 8fr;column-gap:var(--pad);--nui:repeating-linear-gradient(90deg,color-mix(in srgb,var(--sumi) 62%,transparent) 0 9px,transparent 9px 14px)}
+details{background:var(--nui) 0 0/100% 1.5px no-repeat}details:last-child{background:var(--nui) 0 0/100% 1.5px no-repeat,var(--nui) 0 100%/100% 1.5px no-repeat}
+summary{cursor:pointer;font-weight:600;font-size:1.08em;padding:1.15em 2.6em 1.15em 0;position:relative;list-style:none;line-height:1.6}summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:4px;top:50%;width:15px;height:2px;margin-top:-1px;background:currentColor;transition:transform .3s}summary::after{transform:rotate(90deg)}details[open] summary::after{transform:none}
+details p{padding:0 2.6em 1.6em 0;max-width:42em}
+
+/* ==== 相談：のれんに、店の名前 ==== */
+.tsugi{position:relative}.take{position:absolute;z-index:3;inset:0 0 auto;height:clamp(12px,1.15vw,20px);background:linear-gradient(#6d5636,#c9a873 22%,#a98754 52%,#5d4527);box-shadow:0 10px 16px -4px rgba(30,20,10,.45)}.pin2{position:relative;background:#d8d4ca}
+.namae{position:absolute;left:var(--m);bottom:calc(var(--m)*.95 + var(--bar) + env(safe-area-inset-bottom));z-index:2;width:min(24em,46vw);transition:color .5s}
+.namae h2{color:#26231e;white-space:nowrap}.chotto{text-shadow:0 0 .4em var(--h),0 0 .9em var(--h)}
+.namae input{display:block;width:100%;margin:.55em 0 .5em;font-weight:600;font-size:clamp(18px,1.5vw,24px);line-height:1.3;padding:.5em .7em;border:0;border-radius:0;background:rgba(255,255,255,.94);color:var(--sumi)}.namae input::placeholder{color:#6f6860;font-weight:500;font-size:.82em}.namae input:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.chotto{font-size:12px}
+.shita{display:grid;grid-template-columns:5fr 7fr;column-gap:var(--pad)}.osoe p{margin-top:1.1em;max-width:27em}
+.shu{display:flex;flex-wrap:wrap;gap:8px}.shu button{font-weight:600;padding:.55em 1.1em;box-shadow:inset 0 0 0 1.5px var(--sumi)}.shu button[aria-pressed=true]{background:var(--sumi);color:#fff}
+textarea{display:block;width:100%;margin-top:12px;padding:1em 1.1em;border:1.5px solid var(--sumi);border-radius:0;background:#fffdf8;line-height:1.9;resize:vertical;font-size:max(16px,1em)}
+.copy{margin-top:14px;background:var(--ai);color:#fff;font-weight:700;padding:1em 2.4em;outline:1.5px dashed rgba(255,255,255,.55);outline-offset:-6px}.copy:hover{background:#1629a6}.copy:focus-visible{outline:2px solid var(--sumi);outline-offset:4px}.dekita{min-height:1.9em;font-weight:600;margin-top:.6em}
+.kaisha{display:grid;grid-template-columns:5fr 7fr;column-gap:var(--pad);padding-top:clamp(20px,3vw,60px)}
+.kaisha>div>p{font-weight:600}.kaisha dl{margin:1.6em 0 0}.kaisha dl>div{display:grid;grid-template-columns:8.5em 1fr;gap:1em;padding:1em 0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--sumi) 50%,transparent) 0 9px,transparent 9px 14px) 0 0/100% 1px no-repeat}.kaisha dt{font-weight:600}
+footer{background:url(img/ori.webp?v=55acb147) 0 0/300px,#1d35c4;background-blend-mode:multiply;color:#fff;display:flex;gap:2em 5em;justify-content:space-between;align-items:flex-end;padding:clamp(34px,3.6vw,66px) var(--pad);font-size:12.5px;line-height:1.9}.kotowari{max-width:56em}footer a{margin-left:2em;padding:.7em 0;font-weight:600;text-decoration:underline;text-underline-offset:.4em;white-space:nowrap}footer p+p{white-space:nowrap}
+
+/* 遠くへ移るときの、のれん */
+.maku{position:fixed;inset:0;z-index:40;display:none;pointer-events:none}.maku.on{display:block}.maku i{position:absolute;top:0;height:104%;width:25.4%;transform:translateY(-104%);background:#2c47dc}.maku i::before{content:"";position:absolute;inset:0;background:var(--k) 0 0/100% 100%;mix-blend-mode:multiply}
+.maku i:nth-child(1){left:-.2%;--k:url(img/kire1.webp?v=289f0b59)}.maku i:nth-child(2){left:24.8%;--k:url(img/kire2.webp?v=4cc9d834)}.maku i:nth-child(3){left:49.8%;--k:url(img/kire3.webp?v=def4dd6c)}.maku i:nth-child(4){left:74.8%;--k:url(img/kire1.webp?v=289f0b59)}
+
+/* ==== 布が描けない時・JSが動かない時：同じ色の布を、下へ並べる ==== */
+html:not(.js) #works,.sei #works{height:auto}html:not(.js) #pin,.sei #pin{position:static;height:auto}
+html:not(.js) #heya,html:not(.js) #mihon,.sei #heya,.sei #mihon,html:not(.js) #iro,.sei #iro{display:none}
+#fuda li:nth-child(1){--k:#1d35c4;--t:#fff}#fuda li:nth-child(2){--k:#ff86a0;--t:#4d0a1c}#fuda li:nth-child(3){--k:#5fc0e4;--t:#06283a}#fuda li:nth-child(4){--k:#17120f;--t:#f5cf98}#fuda li:nth-child(5){--k:#e9e4d9;--t:#2a2823}#fuda li:nth-child(6){--k:#d6321a;--t:#fff}#fuda li:nth-child(7){--k:#59635f;--t:#fff}
+html:not(.js) #fuda li,.sei #fuda li{position:relative!important;left:auto;bottom:auto;visibility:visible!important;min-height:58vh;padding:26vh var(--m) var(--m);background:var(--k);color:var(--t)}
+html:not(.js) #fuda li>*,.sei #fuda li>*{opacity:1!important;transform:none!important;text-shadow:none}
+html:not(.js) #fuda b,.sei #fuda b{font-size:clamp(56px,13vw,190px);line-height:1.1;letter-spacing:-.02em;display:block}html:not(.js) #fuda li:nth-child(6) b,.sei #fuda li:nth-child(6) b{font-size:clamp(38px,9.6vw,150px)}html:not(.js) #fuda a,.sei #fuda a{display:block}html:not(.js) #fuda i,.sei #fuda i{display:inline-block;margin-top:14px}
+html:not(.js) #fuda .hito,.sei #fuda .hito{font-size:clamp(34px,6.4vw,92px);line-height:1.3;letter-spacing:-.01em}
+html:not(.js) #fuda li:nth-child(n+5),.sei #fuda li:nth-child(n+5){background-repeat:no-repeat;background-position:right var(--m) center;background-size:auto 76%}
+html:not(.js) #fuda li:nth-child(5),.sei #fuda li:nth-child(5){background-image:url(img/chawan.webp?v=2e477e46)}html:not(.js) #fuda li:nth-child(6),.sei #fuda li:nth-child(6){background-image:url(img/glove.webp?v=66a10b55);background-position:right calc(var(--m)*3) top}html:not(.js) #fuda li:nth-child(7),.sei #fuda li:nth-child(7){background:url(img/yama.webp?v=d7042548) 70% 100%/cover}
+html:not(.js) #head,.sei #head{position:absolute;color:#fff}
+html:not(.js) .pin2,.sei .pin2{background:url(img/ori.webp?v=55acb147) 0 0/300px,#1d35c4;background-blend-mode:multiply;height:80vh;--c:#fff;color:#fff}html:not(.js) .namae h2,.sei .namae h2{color:#fff}html:not(.js) .pin2::before,.sei .pin2::before{content:attr(data-ch);position:absolute;left:0;right:0;top:26%;text-align:center;font:400 min(14vw,150px)/1 "Dela Gothic One",sans-serif}
+
+@media(max-width:860px){
+  body{font-size:14.5px}.pc{display:none}
+  #mihon button,#iro label{width:23px;height:54px;padding:0 4px}#mihon u,#iro u{height:24px}#mihon button.on u,#iro input:checked+u{height:48px}
+  #fuda a{display:block}#fuda b{display:block;margin:0}#fuda i{display:inline-block}
+  .soto{--p:min(56vw,300px);display:flex;flex-direction:column;align-items:flex-start;padding-top:min(34vw,220px)}.iu{display:contents}.soto h2{font-size:min(12.6vw,86px)}.tel{order:1;margin:34px 0 0 6px}.iu>p,.nao{order:2}.iu>p{margin-top:30px}.nao{margin-top:20px}.iu .mih{margin-top:18px}
+  .sao ol{grid-template-columns:1fr;row-gap:0}.sao li+li{margin-top:-8px}.sao li:not(:first-child)::before{display:none}.sao li:nth-child(1){z-index:3}.sao li:nth-child(2){z-index:2}.sao li>div{padding:46px 26px 54px}.sao li+li>div{padding-top:40px}.yen{height:auto;margin:14px 0 20px}.yen b{font-size:min(19vw,120px)}.yen em{font-size:30px}.ryo li a{padding-top:1.2em}
+  .naga ol{grid-template-columns:1fr;row-gap:22px}
+  .shitsu,.kaisha,.shita{display:block}.shitsu>h2,.kaisha>h2{margin-bottom:28px}.kaisha h2 br{display:none}.kaisha dl>div{grid-template-columns:1fr;gap:.2em}.kaku{margin-top:34px}.copy{width:100%}
+  .namae{width:auto;right:var(--m)}.namae input{font-size:18px}#iro{bottom:23.4%}#iro input:checked+u{height:40px}#iro label{height:46px}
+  footer{display:block}footer p+p{margin-top:18px}footer a{margin:0 2em 0 0}
+}
+@media(max-width:860px) and (max-height:720px) and (orientation:portrait){#iro{bottom:136px}}
+@media(max-height:500px) and (orientation:landscape){.namae{width:min(24em,52vw);right:auto}.namae h2{color:var(--c);transition:color .5s}.namae input{padding:.35em .6em;margin:.35em 0}#iro{bottom:calc(var(--m)*.95 + var(--bar) + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
