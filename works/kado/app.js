@@ -16,7 +16,7 @@
   S.wet = .8; S.glyph = 1; S.fill = 0;
 
   /* ---- 店名の型と、地面の文字 ---- */
-  let port = false;
+  let port = false, moji = 0;
   const stamp = () => F.glyph((x, w, h) => {
     x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     if (port) { x.translate(w / 2, h / 2); x.rotate(-Math.PI / 2); x.font = h * .70 + 'px ' + FONT; x.fillText('か', 0, -w * .065); x.fillText('ど', 0, w * .355) }
@@ -62,6 +62,7 @@
     const C = port ? PORT : LAND, at = (s, u) => sec[s].y + sec[s].h * u;
     keys = [['top', 0, 'top'], ['top', 1, 'top2'], ['kado', .05, 'kadoA'], ['kado', 1, 'kadoB'], ['mizu', .02, 'mizuA'], ['mizu', 1, 'mizuB'], ['kiru', .0, 'k1'], ['kiru', .34, 'k2'], ['kiru', .64, 'k3'], ['kiru', 1, 'k4'], ['machi', .10, 'mA'], ['machi', .50, 'mB'], ['machi', .66, 'miA'], ['machi', 1, 'miB'], ['taberu', -.5, 'tabe'], ['taberu', 1, 'tabe']].map(([s, u, c]) => [at(s, u), C[c]]);
     // 横に細い画面では、すこし引く
+    { const b = $('.t-top b'), q = b.closest('.pin').getBoundingClientRect(); moji = b.getBoundingClientRect().top - q.top }
     fit = port ? Math.max(1, .5 / (vw / vh)) : Math.max(1, 1.52 / (vw / vh)); wide = port ? 1 : cl((vw / vh) / 1.6, .75, 1.35)
   }
   let fit = 1, wide = 1, ready = false, padX = 40;
@@ -133,6 +134,8 @@
       if (end) { const C = port ? PORT : LAND; c = C.tabe.map((v, i) => mix(v, C.owari[i], ss(shake))) }
       const intr = !end && intro < 3.2 ? ss((intro - 1.15) / 1.9) : 1; fz = mix(1, fit, intr);
       [S.yaw, S.pitch, S.dist, S.fov, S.tx, S.ty, S.tz, S.ox, S.oy] = c; S.dist *= fz * (port || end ? 1 : mix(1, cl(1.62 / (vw / vh), .80, 1), 1 - ss((y - sec.top.y) / sec.top.h))); S.ox *= S.ox > 0 && !port ? Math.max(1.06, wide) : wide;
+      // 縦に短い画面（iPhone の Safari など）で「ど」の下が説明の文に重なる分だけ、絵を上げる
+      if (port && !end) { const H = cv.clientHeight; S.oy -= cl(.5 + .374 / fit + (14 - moji) / H, 0, .09) * ss((intro - 1.15) / 1.9) * (1 - ss((y - sec.top.y) / sec.top.h)) }
       const heroY = !end && y < sec.kado.y ? 1 : 0;
 
       /* 水 */
