@@ -62,7 +62,7 @@
     const C = port ? PORT : LAND, at = (s, u) => sec[s].y + sec[s].h * u;
     keys = [['top', 0, 'top'], ['top', 1, 'top2'], ['kado', .05, 'kadoA'], ['kado', 1, 'kadoB'], ['mizu', .02, 'mizuA'], ['mizu', 1, 'mizuB'], ['kiru', .0, 'k1'], ['kiru', .34, 'k2'], ['kiru', .64, 'k3'], ['kiru', 1, 'k4'], ['machi', .10, 'mA'], ['machi', .50, 'mB'], ['machi', .66, 'miA'], ['machi', 1, 'miB'], ['taberu', -.5, 'tabe'], ['taberu', 1, 'tabe']].map(([s, u, c]) => [at(s, u), C[c]]);
     // 横に細い画面では、すこし引く
-    { const b = $('.t-top b'), q = b.closest('.pin').getBoundingClientRect(); moji = b.getBoundingClientRect().top - q.top }
+    { const t = $('.t-top'); moji = t.offsetTop + $('.t-top b').offsetTop } // 出てくる演出のずれ（transform）を含めずに測る
     fit = port ? Math.max(1, .5 / (vw / vh)) : Math.max(1, 1.52 / (vw / vh)); wide = port ? 1 : cl((vw / vh) / 1.6, .75, 1.35)
   }
   let fit = 1, wide = 1, ready = false, padX = 40;
